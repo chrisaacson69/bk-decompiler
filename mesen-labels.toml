@@ -2491,3 +2491,41 @@
 "0xB06D" = { name = "count_same_liege", comment = "count of 49 prefectures whose officer serves the same liege as arg1" }
 "0xB094" = { name = "cmd_give", comment = "GIVE: give Gold to an officer to raise loyalty (+13)" }
 "0xB1ED" = { name = "cmd_solicit_menu", comment = "SOLICIT menu: Incite / Give" }
+
+[prg.bank4]
+# --- bank 4 HEROES/ALLY COMMANDS ($A000): treaty/invite/brotherhood/exile/promote/orders/hire+give men ---
+"0xA003" = { name = "cmd_dispatch", comment = "dispatch heroes/ally command via table $B7A4[mem_7AB4] on prefecture mem_7AB2" }
+"0xA020" = { name = "build_neighbor_officer_list", comment = "collect officers from the 11 neighbor prefectures ($7238) passing filter arg3" }
+"0xA062" = { name = "select_officer_portrait", comment = "officer-portrait selection UI (sprites + grid_select); return chosen char" }
+"0xA147" = { name = "can_invite_officer", comment = "invite candidate: recruitable/leader + target prefecture has castle room" }
+"0xA1E9" = { name = "draw_invite_list", comment = "draw the invite-candidate list (name + officer count)" }
+"0xA2BD" = { name = "can_treaty_with", comment = "treaty candidate: a leader (position 3), not this one, not recruitable" }
+"0xA2E2" = { name = "count_active_neighbors", comment = "count of the 11 neighbor prefecture slots ($7238) that are active" }
+"0xA306" = { name = "resolve_invite_prefecture", comment = "resolve inviting a prefecture: transfer its officers, clear its state" }
+"0xA54E" = { name = "negotiate_invite", comment = "invite negotiation: pay Gold, stat check, then resolve_invite_prefecture" }
+"0xA5EF" = { name = "cmd_invite_lair", comment = "INVITE TO LAIR: invite a neighboring prefecture (all its officers)" }
+"0xA75C" = { name = "cmd_ally", comment = "ALLY menu: Treaty / Invite-to-Lair" }
+"0xA7D8" = { name = "draw_ally_list", comment = "draw the ally/treaty candidate list (name + region flag)" }
+"0xA875" = { name = "get_relation", comment = "relation status between two prefectures (matrix $72C1[a*11+b])" }
+"0xA8B7" = { name = "has_no_relation", comment = "true if the two prefectures have no relation set" }
+"0xA8C9" = { name = "cmd_treaty", comment = "TREATY: form a treaty/alliance with another prefecture (pay Gold, roll)" }
+"0xAAEA" = { name = "count_same_liege", comment = "count of 49 prefectures serving the same liege as arg1" }
+"0xAB11" = { name = "count_wanderers", comment = "count wandering officers (position 6/7) whose home is prefecture arg1" }
+"0xAB59" = { name = "check_brotherhood_accept", comment = "brotherhood acceptance roll (stat vs threshold)" }
+"0xAB9A" = { name = "brother_rank", comment = "elder(7)/younger(6) by age (+2) comparison" }
+"0xABAF" = { name = "draw_officer_portrait", comment = "draw officer arg1 map-cell portrait + name (2x)" }
+"0xABD3" = { name = "cmd_brotherhood", comment = "SWEAR BROTHERHOOD: bond with an officer (loyalty->100, set rank)" }
+"0xAE31" = { name = "find_exile_prefecture", comment = "find a neighbor/random prefecture with room (<35 officers) for an exile" }
+"0xAE8D" = { name = "cmd_exile", comment = "EXILE: banish an officer to another prefecture" }
+"0xB001" = { name = "cmd_promote", comment = "PROMOTE: change an officer hierarchy (Chieftain/Fellow rank +17)" }
+"0xB129" = { name = "cmd_orders", comment = "ORDERS: set an officer/prefecture AI order ($7290)" }
+"0xB1FF" = { name = "cmd_heroes", comment = "HEROES menu: Promote / Exile / Orders" }
+"0xB25F" = { name = "draw_give_men_row", comment = "draw one give-men list row (name + men value)" }
+"0xB28A" = { name = "draw_men_list", comment = "draw the 13-row give/hire-men officer list (name + Men +16)" }
+"0xB2FA" = { name = "select_men_target", comment = "paged give-men officer selection (grid + page flip)" }
+"0xB3DF" = { name = "distribute_men", comment = "interactively redistribute Men (+16) among officers" }
+"0xB4B2" = { name = "max_all_men", comment = "set every officer Men (+16) to 100" }
+"0xB4DE" = { name = "cmd_hire_men", comment = "HIRE MEN: buy soldiers with Gold, raise officer Men (+16) + support" }
+"0xB5FD" = { name = "cmd_give_men", comment = "GIVE MEN: redistribute Men among officers" }
+"0xB648" = { name = "select_men_donors", comment = "select donor/receiver officers (toggle +17.6) for a men transfer" }
+"0xB756" = { name = "cmd_organize", comment = "ORGANIZE menu: Hire Men / Give Men / Ships" }

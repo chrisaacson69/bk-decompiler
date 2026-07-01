@@ -112,7 +112,7 @@ documented here):
 | `+4` | serves/parent index + deploy flags (hi nibble) | insert sets `+4 = container idx`; `& 240` = deployed |
 | **`+5`** | **battle soldiers/troops** | 62 sites: drained by attacks, `<40`→replenish, `troops_to_units` |
 | `+7/+8/+9` | the 3 stats (Dex / Wis / **Str**) | `officer_stat(rec,idx)` = `byte[rec+idx+7]` (see ext record) |
-| **`+16`** | **People / follower pool** | `officer_rating = +5/5 + +16`; `officer_consume_16`; capture drains it |
+| **`+16`** | **Men** (officer soldiers, Max 100) | Hire/Give Men adjust it (`max_all_men` sets 100); `officer_rating = +5/5 + +16`; capture drains it |
 | `+17` | flags / **Position** | bit7 captured/active; bits0-5 = position (3/6/7 = player-controlled) |
 
 ### RAM record WORD fields (in `koeivm/vm_decompile.py`, generic-honest until specifics)
