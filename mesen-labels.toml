@@ -8,6 +8,8 @@
 # (.70-.90, verify), 14 BK-specific (<.70, read). VM/table anchors below are recon-verified (docs/00).
 
 [ram]
+# --- bank-11 battle AI state ---
+"0x7ED2" = { name = "target_cells", comment = "AI battle target-cell list: (x,y) word pairs, 255-terminated (pathfinding/sort)" }
 # --- bank-9 tactical battle engine state (walk 2026-07-01) ---
 "0x77DC" = { name = "battle_winner", comment = "winning side (0/1)" }
 "0x77DD" = { name = "battle_result", comment = "battle result: 255=ongoing, else decided" }
@@ -2327,3 +2329,117 @@
 "0x9A80" = { name = "select_move_target", comment = "cursor move-target direction selection (mem_7F44)" }
 "0x9BB5" = { name = "confirm_prompt", comment = "yes/no confirm prompt $9FB1" }
 "0x9BD8" = { name = "move_cursor_dir", comment = "move cursor from (arg1,arg2) in direction arg3; return new cell terrain/occupancy" }
+
+[prg.bank10]
+# --- bank 10 BATTLE CONTROLLER (player battle command UI; $A000, co-resident w/ bank 9 engine) ---
+"0xA003" = { name = "battle_ui_dispatch", comment = "dispatch on battle_ui_arg -> the battle command/UI routine" }
+"0xA078" = { name = "prompt_duel_if_adjacent", comment = "if enemy adjacent, prompt + do_duel" }
+"0xA0A5" = { name = "do_move_officer", comment = "move an officer multiple steps: pay cell cost, escape check, terrain rules" }
+"0xA189" = { name = "cmd_battle_attack", comment = "player ATTACK command menu (move+attack over N steps)" }
+"0xA1EA" = { name = "select_adjacent_enemy", comment = "pick a direction to an adjacent enemy unit; return that unit" }
+"0xA21C" = { name = "do_duel_command", comment = "DUEL: select adjacent enemy (not on castle), run cmd_duel" }
+"0xA258" = { name = "redraw_battle_grid", comment = "redraw all reachable cells, reposition cursor, install anim hook" }
+"0xA299" = { name = "restore_after_battle_ui", comment = "restore main screen after a full-screen battle sub-UI" }
+"0xA2B9" = { name = "confirm_surrender", comment = "draw map, confirm surrender; on yes call_in_bank surrender handler" }
+"0xA320" = { name = "do_charge_command", comment = "CHARGE: pick target direction, resolve_charge_attack" }
+"0xA399" = { name = "do_duel", comment = "duel: select adjacent enemy, animate clash, resolve_duel" }
+"0xA3D3" = { name = "ai_eval_move_flags", comment = "AI: set candidate-action flags (attack/reinforce/regroup) for a unit" }
+"0xA443" = { name = "cmd_battle_actions", comment = "player ACTION menu: duel / charge / surrender / attack (4 options)" }
+"0xA527" = { name = "cmd_battle_replenish", comment = "REPLENISH command: confirm, replenish_troops" }
+"0xA54E" = { name = "any_adjacent_targeted", comment = "true if any of the 6 adjacent cells is fire/target-marked" }
+"0xA57C" = { name = "place_unit_manual", comment = "player manually places a unit in its zone (read_move_input)" }
+"0xA5F5" = { name = "draw_officer_status_line", comment = "draw an officer serve/loyalty status line (if flagged)" }
+"0xA644" = { name = "deploy_menu", comment = "deployment menu: pick a slot, recruit/place officers" }
+"0xA7A8" = { name = "do_ranged_command", comment = "RANGED command: confirm, resolve_ranged_attack" }
+"0xA7CA" = { name = "do_move_command", comment = "MOVE command: pick direction, spend stamina, try_move_to_cell" }
+"0xA856" = { name = "ai_eval_action_flags2", comment = "AI: set candidate-action flags (ranged/regroup/reinforce) variant" }
+"0xA8CC" = { name = "cmd_battle_move", comment = "player MOVE menu: move / ranged / reinforce (3 options)" }
+"0xA9AE" = { name = "draw_officer_panel", comment = "draw the deploy officer detail panel (name, stats, arms/skill)" }
+"0xAB97" = { name = "focus_officer", comment = "position screen + cursor on an officer" }
+"0xABAE" = { name = "deploy_select_ui", comment = "deploy officer-selection UI (grid header + select_deploy_slot)" }
+"0xAC07" = { name = "merge_ptr_arrays", comment = "append ptr-array arg2 onto arg1 (NUL-term)" }
+"0xAC30" = { name = "cmd_battle_transfer", comment = "TRANSFER command: move officers between the two sides deployments" }
+"0xAE83" = { name = "confirm_dispatch", comment = "draw message, yes/no confirm dispatch" }
+"0xAE9B" = { name = "select_reinforce_source", comment = "select a reinforcement source prefecture from candidates ($7F0A)" }
+"0xAF57" = { name = "draw_retreat_prompt", comment = "draw action prompt + retreat text $BA92" }
+"0xAF67" = { name = "cmd_battle_retreat", comment = "RETREAT/REINFORCE command: withdraw or bring reinforcements" }
+"0xB002" = { name = "redeploy_units", comment = "manually re-place all of a side units in its zone" }
+"0xB0C7" = { name = "deploy_reinforcements", comment = "deploy reinforcement officers onto the battle map" }
+"0xB292" = { name = "draw_battle_info", comment = "draw battle info: leader troops, status totals, turn, fire/AI icons" }
+"0xB326" = { name = "draw_battle_window", comment = "open/move the battle command window (turn, prefecture, leader)" }
+"0xB443" = { name = "battle_message_scroll", comment = "scrollable battle message/log viewer" }
+"0xB520" = { name = "show_battle_targets", comment = "flash all target-marked cells (2 passes)" }
+"0xB5FB" = { name = "battle_flash_effect", comment = "full-screen flash effect + jingle (syscall 30)" }
+"0xB66A" = { name = "scroll_battle_map", comment = "scroll the battle map horizontally per move_target_dir" }
+
+[prg.bank11]
+# --- bank 11 BATTLE AI + MAP SETUP ($A000, co-resident w/ bank 9 engine) ---
+"0xA003" = { name = "battle_ui_dispatch2", comment = "dispatch battle_ui_arg: AI-side move (9/0) / post-move (16) / threat query (17)" }
+"0xA047" = { name = "place_officer_random", comment = "place officer at a random free cell in its zone" }
+"0xA0B7" = { name = "try_deploy_adjacent", comment = "try to deploy officer adjacent to a target officer (best cell in zone)" }
+"0xA117" = { name = "score_cell_neighbors", comment = "sum defensive value ($BA5A[terrain]) of the 6 adjacent cells" }
+"0xA14B" = { name = "find_best_castle", comment = "find the free castle cell (type 8) with the best neighbor score" }
+"0xA1A9" = { name = "deploy_officer_smart", comment = "deploy officer at best castle, else random in zone" }
+"0xA1CF" = { name = "ai_deploy_and_announce", comment = "AI deploy one officer + draw name/prompt" }
+"0xA1FC" = { name = "ai_deploy_side1", comment = "AI: deploy all of side-1 officers" }
+"0xA25F" = { name = "find_best_zone_cell", comment = "find the best free cell in zone arg1 (cost + neighbor score)" }
+"0xA2B9" = { name = "deploy_side0", comment = "deploy all of side-0 officers" }
+"0xA319" = { name = "draw_battle_map", comment = "draw every cell terrain tile (redraw the map)" }
+"0xA33B" = { name = "load_zone_grid", comment = "RLE-decode the zone/owner grid ($7C94) from bank 245" }
+"0xA3BE" = { name = "load_terrain_scenario", comment = "map terrain grid via scenario table; set fire-icon sprite data" }
+"0xA41C" = { name = "load_terrain_bank246", comment = "expand terrain nibbles from bank 246 into the terrain grid" }
+"0xA47A" = { name = "load_battle_map", comment = "load terrain + zone + owner grids" }
+"0xA489" = { name = "init_officer_battle", comment = "reset officer battle fields (+3/+4) for both sides" }
+"0xA4F8" = { name = "alloc_battle_buffers", comment = "alloc sprite VRAM buffers, init battle windows" }
+"0xA572" = { name = "init_battle", comment = "battle init: load map, clear grids, alloc sprites, reset state, roll fire mode" }
+"0xA5DA" = { name = "ai_reinforce", comment = "AI: find a prefecture to reinforce from and bring its officer in" }
+"0xA661" = { name = "attack_adjacent_castle", comment = "attack an enemy occupying an adjacent castle cell" }
+"0xA6BC" = { name = "do_special_at_officer", comment = "set cursor to officer cell, do target/special move" }
+"0xA6D7" = { name = "attack_enemy_in_dir", comment = "attack the enemy in some direction from the work cell" }
+"0xA702" = { name = "ai_attack_scan", comment = "AI: scan directions for attackable enemies (2 passes; callback $BAB4)" }
+"0xA7A5" = { name = "castle_adjacent", comment = "is a castle tile (type 8) adjacent to the work cell" }
+"0xA7CB" = { name = "ai_move_and_attack", comment = "AI: main unit action — move toward + attack an enemy" }
+"0xA842" = { name = "target_weakest_castle", comment = "pick the least-defended adjacent castle to target" }
+"0xA881" = { name = "target_zone_enemy", comment = "target an enemy unit in zone arg1 worth attacking" }
+"0xA8EF" = { name = "pick_ai_target", comment = "pick the AI unit move/attack target (multi-strategy fallback)" }
+"0xA985" = { name = "ai_plan_charge", comment = "AI strategy plan: charge/reinforce-castle then attack" }
+"0xA9A1" = { name = "ai_plan_assault", comment = "AI strategy plan: full assault (move+attack, castle)" }
+"0xA9E1" = { name = "ai_plan_hold", comment = "AI strategy plan: hold + reinforce if last officer" }
+"0xAA50" = { name = "ai_plan_defend", comment = "AI strategy plan: defend the leader" }
+"0xAA9E" = { name = "ai_plan_burn", comment = "AI strategy plan: fire/special (strategy 6) then engage" }
+"0xAAFF" = { name = "ai_plan_assassinate", comment = "AI strategy plan: rush the enemy leader (bank2 pathfind)" }
+"0xAB69" = { name = "ai_plan_reinforce", comment = "AI strategy plan: reinforce then charge" }
+"0xAB85" = { name = "ai_find_safe_cell", comment = "find a low-threat cell (adjacent enemies < People/2) to move to" }
+"0xABEB" = { name = "ai_maybe_flee", comment = "AI: decide flee/hold vs engage (strategy 2, troop compare)" }
+"0xAC94" = { name = "is_deployed_or_stuck", comment = "officer is deployed (flag +4) or has room to advance" }
+"0xACBC" = { name = "ai_dispatch_reinforcement", comment = "AI (side 1): send a reinforcing officer if odds are bad" }
+"0xADF9" = { name = "ai_try_ranged", comment = "AI: attempt a ranged attack if skill>=40 and roll passes" }
+"0xAE3E" = { name = "ai_should_hold", comment = "AI: whether the officer should hold (leader / low value)" }
+"0xAE8F" = { name = "ai_retreat_if_crowded", comment = "AI: retreat if own officers exceed castle capacity" }
+"0xAEBF" = { name = "ai_leader_action", comment = "AI leader action: reinforce / withdraw / retreat-to-castle" }
+"0xAF5E" = { name = "ai_decide_action", comment = "AI: decide the officer action (hold/leader/ranged/reinforce)" }
+"0xAF9D" = { name = "ai_officer_turn", comment = "AI officer turn: draw, decide action, dispatch by ai_strategy ($BAB8)" }
+"0xAFEC" = { name = "above_avg_troops", comment = "officer People(+16) >= side-average troops" }
+"0xB01D" = { name = "worth_attacking", comment = "is target arg1 worth attacking (defender-side power vs its rating)" }
+"0xB072" = { name = "ai_advance_attack", comment = "AI: advance-attack (action 3/0 depending on last-officer)" }
+"0xB09B" = { name = "ai_melee", comment = "AI melee: pick duel(2)/charge(4)/attack(0) vs enemy, execute" }
+"0xB0D1" = { name = "officer_can_advance", comment = "officer has 0 People and stamina room to advance (Dex-scaled)" }
+"0xB0F7" = { name = "ally_adjacent", comment = "a same-side unit is adjacent to the free officer" }
+"0xB136" = { name = "is_last_officer", comment = "cur_officer is the last entry in the move list" }
+"0xB161" = { name = "threat_at", comment = "battle-power threat reachable from cell (mark_reachable + sum_battle_power)" }
+"0xB17F" = { name = "enemy_adjacent_untargeted", comment = "an adjacent enemy sits on an untargeted cell" }
+"0xB1C4" = { name = "ai_ranged_or_replenish", comment = "ranged attack if adjacent enemy & skill, else replenish troops" }
+"0xB1FB" = { name = "execute_attack", comment = "execute attack type arg1 (duel/charge/multi/duel-cmd/move) via bank 2" }
+"0xB299" = { name = "action_precondition", comment = "check precondition for AI action type arg1 (adjacency/turn/fire)" }
+"0xB36D" = { name = "should_engage_target", comment = "evaluate whether target arg1 is worth engaging (per ai_strategy)" }
+"0xB42E" = { name = "try_ai_action", comment = "attempt AI action type arg1: scan directions, pick target, execute_attack" }
+"0xB5AA" = { name = "on_target_cell", comment = "the work cell is target-marked" }
+"0xB5BC" = { name = "try_capture_move", comment = "move onto a target-marked cell to capture (else side-1 withdraw)" }
+"0xB62E" = { name = "try_move_to_target", comment = "move to the chosen target cell (bank2 move $B0ED)" }
+"0xB666" = { name = "try_charge_castle", comment = "charge onto a castle cell if reachable (bank2 $B0C2)" }
+"0xB697" = { name = "sort_target_cells", comment = "sort the target-cell list by threat/distance ($7D3C values)" }
+"0xB77E" = { name = "build_enemy_cell_list", comment = "build target_cells from enemy-occupied cells, then sort" }
+"0xB7CF" = { name = "try_any_attack", comment = "try AI attack actions 2/4/1 in order" }
+"0xB7F2" = { name = "pick_fallback_target", comment = "pick a fallback move target toward a castle/zone" }
+"0xB862" = { name = "find_approach_cell", comment = "find best cell to approach target unit at (arg1,arg2)" }
+"0xB95C" = { name = "build_target_list", comment = "build target_cells within move range for pathfinding/sort" }
