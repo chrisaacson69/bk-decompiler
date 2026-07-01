@@ -2568,3 +2568,45 @@
 "0xB034" = { name = "ai_transfer_officer", comment = "AI: move an officer from one prefecture to another (blend support)" }
 "0xB10B" = { name = "ai_send_supplies", comment = "AI: send Gold/Food from one prefecture to another" }
 "0xB1B1" = { name = "ai_consolidate", comment = "AI: consolidate/reinforce (transfer officer + supplies to a neighbor)" }
+
+[prg.bank6]
+# --- bank 6 VIEW / SOLICIT / FIGHT ($A000): officer+prefecture info screens, view menus, war/rest ---
+"0xA003" = { name = "cmd_dispatch", comment = "dispatch View/Solicit command via table $B60A/$B610[mem_7AB4]" }
+"0xA039" = { name = "solicit_food", comment = "solicit Food (+8) via an officer (Wisdom persuade); return 18" }
+"0xA06F" = { name = "solicit_metal", comment = "solicit Metal (+12) via an officer; return 19" }
+"0xA0A4" = { name = "cmd_solicit", comment = "SOLICIT: pick Food/Metal, pick officer, roll persuade" }
+"0xA1AD" = { name = "set_view_palette", comment = "save/restore palette + msgbox text mode for a detail screen" }
+"0xA1D7" = { name = "count_officer_relations", comment = "count set relation-matrix entries for an officer region ($72C1)" }
+"0xA216" = { name = "draw_relations_overview", comment = "draw the E.List relations overview (11 neighbor portraits + relation)" }
+"0xA34F" = { name = "draw_officer_info", comment = "OFFICER DETAIL screen: draws +5 troops,+7/8/9 stats,+16 Men,ext +20/21/22 (labels $B7xx)" }
+"0xA59A" = { name = "draw_prefecture_row", comment = "draw a prefecture list row (modes 0/1/2: econ / officers+support / etc)" }
+"0xA670" = { name = "draw_officer_row", comment = "draw an officer list row (modes 0-3: name+pos / loy+men+troops / stats / moral)" }
+"0xA7D8" = { name = "draw_sort_tab", comment = "draw a sort/column header tab button" }
+"0xA7F5" = { name = "view_list_screen", comment = "paged H.List/P.List viewer: build list, sort tabs, page flip, draw rows" }
+"0xAB42" = { name = "view_hero_detail_l0", comment = "VIEW detail: flip through officers (raw list link) showing draw_officer_info" }
+"0xABAC" = { name = "view_hero_detail_n2", comment = "VIEW detail: flip through officers (next2 link)" }
+"0xAC13" = { name = "view_hero_detail_n4", comment = "VIEW detail: flip through officers (next4 link)" }
+"0xAC7F" = { name = "view_hero_list_l0", comment = "VIEW list: paged officer table (raw list link)" }
+"0xACAA" = { name = "view_hero_list_n2", comment = "VIEW list: paged officer table (next2 link)" }
+"0xACD5" = { name = "view_hero_list_n4", comment = "VIEW list: paged officer table (next4 link)" }
+"0xAD00" = { name = "cmd_view_other", comment = "VIEW OTHER: inspect another prefecture, flip officers" }
+"0xAD8D" = { name = "cmd_view_relations", comment = "VIEW relations/E.List: draw the relations overview screen" }
+"0xADC1" = { name = "cmd_view_people", comment = "VIEW people (P.List): mode-1 recruitable-population list" }
+"0xADF4" = { name = "view_submenu_hero", comment = "VIEW hero submenu: select officer -> dispatch list_select(13,8) via $BA89" }
+"0xAEEC" = { name = "view_submenu_prefecture", comment = "VIEW prefecture submenu: dispatch list_select(13,6) via $BA9B" }
+"0xAF2A" = { name = "cmd_view", comment = "VIEW top menu: Home/Hero/People/... dispatch list_select(12,4) via $BAA7" }
+"0xAFDB" = { name = "cmd_save_game", comment = "SAVE: verify KOEI disk signature, confirm, write save (sub_B2B4)" }
+"0xB070" = { name = "cmd_set_speed", comment = "config message/animation speed (delay_unit)" }
+"0xB0B0" = { name = "find_player_slot", comment = "find an officer region in the player-slot table $7231 (0..6, else 255)" }
+"0xB0E6" = { name = "release_officer", comment = "set officer type 5 (free) unless it is arg2 subordinate" }
+"0xB0FF" = { name = "release_prefecture_officers", comment = "free all officers (position 6/7) serving a released prefecture" }
+"0xB14C" = { name = "game_over_screen", comment = "draw the defeat/end screen and hang (infinite fade loop)" }
+"0xB19B" = { name = "cmd_surrender", comment = "SURRENDER/abdicate: release officers, clear player slots, watch AI" }
+"0xB236" = { name = "draw_army_totals", comment = "render the army composition prompt (mem_BAC2/4/6 totals)" }
+"0xB25E" = { name = "cmd_fight_menu", comment = "FIGHT menu: dispatch grid_select(3) via $BCAD (War/Beasts)" }
+"0xB357" = { name = "sum_list_men", comment = "sum officer Men (+16) over an officer-pointer list" }
+"0xB377" = { name = "absorb_prefecture", comment = "merge a defeated prefecture: transfer officers + gold/food to attacker" }
+"0xB44B" = { name = "launch_attack_neighbor", comment = "assemble army from a prefecture and start a battle (sub_9102)" }
+"0xB4BA" = { name = "cmd_war", comment = "WAR: attack a neighbor prefecture (empty->absorb, held->battle mem_71FA=1)" }
+"0xB569" = { name = "cmd_rest", comment = "REST/recover: raise battle troops (+5) toward capacity (+6); return 29" }
+"0xB5D7" = { name = "view_from_battle", comment = "VIEW a prefecture while in a battle context (mem_7AB0 guard)" }
