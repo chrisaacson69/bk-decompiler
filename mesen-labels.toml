@@ -8,6 +8,18 @@
 # (.70-.90, verify), 14 BK-specific (<.70, read). VM/table anchors below are recon-verified (docs/00).
 
 [ram]
+# --- bank-16 app-lib state (walk 2026-07-01) ---
+"0x71F4" = { name = "turn_counter", comment = "turn/month counter" }
+"0x7290" = { name = "officer_flag_7290", comment = "per-officer (49) flag byte array" }
+"0x77DA" = { name = "status_active", comment = "officer status panel active (draw_status_panel)" }
+"0x79B8" = { name = "menu_cursor_col", comment = "grid_select cursor X" }
+"0x79BA" = { name = "menu_cursor_row", comment = "grid_select cursor Y" }
+"0x79BC" = { name = "menu_init_flag", comment = "grid_select: cursor already initialized" }
+"0x7A0C" = { name = "sel_map_cell", comment = "currently selected/highlighted map cell" }
+"0x7A42" = { name = "saved_sprite_handle", comment = "saved bg sprite VRAM handle (select_officer_grid)" }
+"0x7A44" = { name = "sprite_state", comment = "current sprite draw state (7 bytes: tile,row,chr-ptr,attr-ptr,id)" }
+"0x7A60" = { name = "sprite_vram_ptr", comment = "sprite-VRAM bump-allocator pointer (alloc_sprite_vram)" }
+"0x7A62" = { name = "saved_palette_handle", comment = "saved palette VRAM handle" }
 # --- bank-30 text/UI library state (walk 2026-07-01) ---
 "0x6005" = { name = "char_array", comment = "character/person record array (255 x 18 bytes); indexed by (ptr-6005)/18" }
 "0x71E1" = { name = "char_flags_base", comment = "per-character flag/link records (255, stride 18, walked backward from 0x71E1)" }
@@ -1103,6 +1115,40 @@
 "0xBD37" = { name = "msg_apprehended_by_evil_gao_qiu", comment = "apprehended by Evil Gao Qiu!" }
 
 [prg.bank16]
+# --- bank 16 APPLICATION LIBRARY bytecode (14 callers): UI selectors, officer/record ops, map render (walk) ---
+"0xA003" = { name = "officer_ext_11", comment = "bank27 officer[(arg1-733A)/24] extended byte +11" }
+"0xA029" = { name = "officer_ext_26", comment = "bank27 officer extended byte +26" }
+"0xA04F" = { name = "officer_ext_list", comment = "copy 8-byte list from bank27 officer +18 to [arg2]" }
+"0xA06F" = { name = "resolve_recruit", comment = "resolve recruit/persuade of officer arg1 (from stats +5/+13), draw outcome; return success" }
+"0xA1A2" = { name = "recruit_officer_ui", comment = "recruit UI: save palette, prompt window, resolve_recruit, restore" }
+"0xA22F" = { name = "reorg_officer_subs", comment = "rebuild officer arg1 subordinate list; promote/demote (set_officer_type), handle succession" }
+"0xA486" = { name = "grid_select", comment = "grid menu: count arg1, origin arg2/arg3, step arg4/arg5, cols arg6; D-pad + sprite cursor; return index (-1=cancel)" }
+"0xA5F2" = { name = "list_select", comment = "scrolling list menu (10-row window, paging); string table arg1 at $BD18; return index" }
+"0xA776" = { name = "sprite_oom", comment = "sprite-VRAM exhausted handler (opaque)" }
+"0xA77C" = { name = "alloc_sprite_vram", comment = "bump-allocate arg1 bytes of sprite VRAM ($7A60); return old ptr or 0 if >= $C000" }
+"0xA79B" = { name = "set_sprite_vram_ptr", comment = "sprite_vram_ptr = arg1 (reset allocator)" }
+"0xA7A5" = { name = "draw_sprite_meta", comment = "draw metasprite arg1 at (arg2,arg3) via syscall 24; alloc VRAM for CHR/attr per arg4/arg5" }
+"0xA842" = { name = "redraw_sprite", comment = "redraw current sprite state ($7A44) via syscall 8 blit rows" }
+"0xA8CB" = { name = "officers_compatible", comment = "arg1!=arg2 && arg2 active && different deref-field (valid recruit target)" }
+"0xA8EE" = { name = "select_officer_grid", comment = "officer-portrait selection grid (28-wide navigate, callback arg3 filter); return officer ptr" }
+"0xAAF4" = { name = "officer_rating", comment = "officer[+5]/5 + officer[+16]" }
+"0xAB06" = { name = "officer_consume_16", comment = "deduct arg2 from officer[+16]; on underflow borrow from officer[+5] (saturating)" }
+"0xAB44" = { name = "swap_words", comment = "swap word[arg1] and word[arg2]" }
+"0xAB54" = { name = "list_array_remove", comment = "remove/shift entry arg2 in officer work-array ($7945/$7947), dir by arg3" }
+"0xABA9" = { name = "sort_ptrs_by_16", comment = "selection sort officer-ptr array $7947 by field +16 (descending)" }
+"0xABFF" = { name = "add_carry100", comment = "record[arg1+arg2+10] += arg3; carry into +7 at 100" }
+"0xAC2F" = { name = "officer_stat_meets", comment = "((officer[+13]+50)*officer[+5])/150 >= arg2" }
+"0xAC4A" = { name = "collect_officers", comment = "collect roster ($77ED) officers filtered by +2 flags into $7947; return count" }
+"0xAC95" = { name = "sum_officer_field", comment = "sum officer field (+16 if arg2&1, +5 if arg2&2) over collected list" }
+"0xACD6" = { name = "find_roster_node", comment = "find $77ED roster node whose value == arg1" }
+"0xAD05" = { name = "refresh_screen", comment = "redraw screen: clear, draw status panel, msgbox, fade in" }
+"0xAD20" = { name = "draw_status_bar", comment = "draw top status/date bar (turn_counter, scenario)" }
+"0xAD5A" = { name = "draw_officer_status", comment = "draw officer arg1 status icon in the status panel (bank27 data)" }
+"0xADF7" = { name = "draw_status_panel", comment = "set status_active; draw the 49-officer status panel (draw_officer_status each)" }
+"0xAE38" = { name = "swap_palette_ctx", comment = "save/restore palette around a blit" }
+"0xAE73" = { name = "compose_map_tile", comment = "compose a 5-part map metasprite from bank244 tile data (arg3 packed spec, 5 cases); syscall 8" }
+"0xB366" = { name = "draw_map_cell", comment = "draw map cell arg3 at (arg1,arg2): <100 from bank242 tile table, else compose_map_tile" }
+"0xB3E1" = { name = "draw_char_map_cell", comment = "draw the map cell at character arg3 location (bank27 +$8014)" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB455" = { name = "msg_good_example", comment = "good example." }
 "0xB474" = { name = "msg_beyond_doubt", comment = "beyond doubt." }
