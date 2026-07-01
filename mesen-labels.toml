@@ -168,6 +168,9 @@
 "0x7F43" = { name = "ai_scratch_7", comment = "bank11 AI planning scratch" }
 
 [prg.bank31]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xF35C" = { name = "tbl_officer_fate_msg", comment = "officer fate message pointers (died/prisoner/etc; officer_fate_msg)" }
+"0xF499" = { name = "tbl_beast_name", comment = "beast/creature name strings (Fight Beasts)" }
 # --- bank 30 TEXT/UI/WIDGET library bytecode (fixed $C000-$DFFF, resolves in every bank) — batch 1 ---
 # (batch 2: record-management -- officer/char accessors, list insert/unlink, sort, palette/timing/music)
 "0xCBA2" = { name = "poll_hook_stub", comment = "empty RETURN; per-poll hook called in blink_wait_input loop" }
@@ -678,6 +681,16 @@
 [prg.data]
 
 [prg.bank0]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0x9368" = { name = "tbl_mainmenu_str", comment = "title main-menu option strings" }
+"0x938F" = { name = "tbl_menu_box_geom", comment = "menu-box geometry table (x,y,w,h per index)" }
+"0x93CD" = { name = "tbl_savemsg_str", comment = "save-status message pointers" }
+"0x95B3" = { name = "tbl_playercount_str", comment = "player-count option strings" }
+"0x961C" = { name = "tbl_scenario_str", comment = "scenario name strings" }
+"0x9816" = { name = "tbl_scenario_officers", comment = "per-scenario 7 starting-officer char ids (14 bytes/scenario)" }
+"0x9AF8" = { name = "tbl_victory_gfx", comment = "victory-title CHR/attr pointers" }
+"0x9B04" = { name = "tbl_victory_pal", comment = "victory-title palette pointers" }
+"0x9B0A" = { name = "tbl_victory_fmt", comment = "victory-title format strings" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0x9397" = { name = "msg_player_choose_which_character", comment = "Player %d,  choose which character?" }
 "0x945E" = { name = "msg_c0game_level_c2", comment = "C0Game Level: C2%d" }
@@ -867,6 +880,9 @@
 "0xBF4D" = { name = "msg_accepted", comment = "accepted." }
 
 [prg.bank3]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xBAF6" = { name = "dispatch_cmd", comment = "Fight/Service/Make/Move/Solicit command dispatch (by cur_command)" }
+"0xBEB9" = { name = "dispatch_make", comment = "MAKE submenu dispatch (Ships/Weapons)" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xBB00" = { name = "msg_do_which", comment = "Do which?" }
 "0xBB12" = { name = "msg_beasts", comment = "Beasts" }
@@ -940,6 +956,10 @@
 "0xBF49" = { name = "msg_metal_bf49", comment = "metal" }
 
 [prg.bank4]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xB7A4" = { name = "dispatch_cmd", comment = "Heroes/Ally command dispatch (by cur_command)" }
+"0xBD84" = { name = "dispatch_heroes", comment = "HEROES submenu dispatch (Promote/Exile/Orders)" }
+"0xBE7E" = { name = "dispatch_organize", comment = "ORGANIZE/Ally submenu dispatch" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xB7AA" = { name = "msg_do_which", comment = "Do which?" }
 "0xB7CC" = { name = "msg_heroes", comment = "Heroes" }
@@ -1025,6 +1045,9 @@
 "0xBE26" = { name = "msg_change_who", comment = "Change who?" }
 
 [prg.bank5]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xB24C" = { name = "dispatch_cmd", comment = "town/economy command dispatch (by cur_command)" }
+"0xB3C5" = { name = "dispatch_market", comment = "Market sub-action dispatch" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xB284" = { name = "msg_return", comment = "Return%s%s" }
 "0xB29A" = { name = "msg_travel", comment = "Travel" }
@@ -1145,6 +1168,13 @@
 "0xBF94" = { name = "msg_loyalty_has_become", comment = "Loyalty has become %d." }
 
 [prg.bank6]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xB60A" = { name = "dispatch_view", comment = "VIEW command dispatch (cmds 0-2)" }
+"0xB610" = { name = "dispatch_solicit", comment = "SOLICIT command dispatch (cmds 3-5)" }
+"0xBA89" = { name = "dispatch_view_hero", comment = "VIEW hero submenu dispatch" }
+"0xBA9B" = { name = "dispatch_view_pref", comment = "VIEW prefecture submenu dispatch" }
+"0xBAA7" = { name = "dispatch_view_menu", comment = "VIEW top-menu dispatch" }
+"0xBCAD" = { name = "dispatch_fight", comment = "FIGHT menu dispatch (War/Beasts)" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xB616" = { name = "msg_do_which", comment = "Do which?" }
 "0xB638" = { name = "msg_s_has_beenraised_by", comment = "s has beenraised by %d." }
@@ -2522,6 +2552,12 @@
 "0xBCAB" = { name = "msg_hong", comment = "Hong" }
 
 [prg.bank9]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0x9D74" = { name = "tbl_terrain_move_cost", comment = "per-terrain move-cost/word table" }
+"0x9E4E" = { name = "tbl_scenario_battle", comment = "per-scenario battle parameter" }
+"0x9E7C" = { name = "tbl_scenario_battle2", comment = "per-scenario battle parameter 2" }
+"0x9EBA" = { name = "tbl_ai_action_lo", comment = "AI action-choice table (by category)" }
+"0x9EC4" = { name = "tbl_ai_action_hi", comment = "AI action-count table (by category)" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0x9D02" = { name = "msg_yourorders_for", comment = "yourorders for" }
 "0x9D21" = { name = "msg_c3isexhausted", comment = "C3isexhausted!" }
@@ -2676,6 +2712,9 @@
 "0xB66A" = { name = "scroll_battle_map", comment = "scroll the battle map horizontally per move_target_dir" }
 
 [prg.bank11]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xBAB4" = { name = "dispatch_ai_pred", comment = "battle-AI predicate table" }
+"0xBAB8" = { name = "dispatch_ai_planner", comment = "per-strategy battle-AI planner table (ai_strategy 0-7)" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xBA6A" = { name = "msg_c2hasarrivedwithreinforce_ments", comment = "C2hasarrivedwithreinforce-ments." }
 "0xBAC8" = { name = "msg_tactics", comment = "tactics" }
@@ -3195,6 +3234,11 @@
 "0x9F53" = { name = "place_defeated_wanderer", comment = "place a defeated wanderer officer" }
 
 [prg.bank1]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0x9EEA" = { name = "tbl_cmd_mode", comment = "set_command_and_run: syscall-mode table" }
+"0x9F02" = { name = "tbl_cmd_id", comment = "set_command_and_run: command-id table" }
+"0x9F5B" = { name = "tbl_cmd_stat_gain", comment = "per-command stat-experience gains (apply_command_exp; 3 bytes/cmd)" }
+"0x9FCD" = { name = "tbl_cmd_body_cost", comment = "per-command Body cost (apply_command_body)" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0x9BA8" = { name = "msg_s_stturn_in_exilet", comment = "s'sTturn in ExileT" }
 "0x9BC3" = { name = "msg_rotation", comment = "Rotation %2d" }
@@ -3313,6 +3357,14 @@
 "0xAF30" = { name = "officer_becomes_prisoner", comment = "a wandering bandit (55) surrenders/becomes prisoner (33)" }
 
 [prg.bank14]
+# --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
+"0xB115" = { name = "tbl_incite_str", comment = "incite-citizens prompt strings" }
+"0xB26F" = { name = "tbl_pop_title", comment = "popularity-milestone title strings" }
+"0xB2C6" = { name = "tbl_pop_title_fmt", comment = "popularity-milestone message formats" }
+"0xB467" = { name = "tbl_edict_str", comment = "popularity/edict event strings" }
+"0xB5B5" = { name = "tbl_edict_fmt", comment = "edict event message formats" }
+"0xB705" = { name = "tbl_pref_reveal_order", comment = "prefecture reveal order (ending)" }
+"0xB767" = { name = "tbl_deadline_str", comment = "time-limit/deadline message strings" }
 # --- bank 14 WORLD-UPDATE ENGINE ($8000-lib): advance_month -> tax/upkeep/decay, census+migration, officer aging/
 #     desertion/defection/promotion/sworn-brotherhood, Imperial Edict + time-limit victory, calamity dispatch; coresident bank 15 ($A000 events) ---
 "0x8003" = { name = "world_turn_entry", comment = "map bank 15 (syscall 239) and run advance_month" }
