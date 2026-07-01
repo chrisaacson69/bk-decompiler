@@ -2529,3 +2529,42 @@
 "0xB5FD" = { name = "cmd_give_men", comment = "GIVE MEN: redistribute Men among officers" }
 "0xB648" = { name = "select_men_donors", comment = "select donor/receiver officers (toggle +17.6) for a men transfer" }
 "0xB756" = { name = "cmd_organize", comment = "ORGANIZE menu: Hire Men / Give Men / Ships" }
+
+[prg.bank8]
+# --- bank 8 STRATEGIC AI ($A000): per-prefecture AI turn (develop/expand/diplomacy/attack); co-resident bank 1 ---
+"0xA003" = { name = "ai_turn_entry", comment = "strategic AI: process prefecture mem_7AB2 turn" }
+"0xA010" = { name = "officer_home_region", comment = "region index of an officer (C169 of subordinate char)" }
+"0xA02F" = { name = "rank_le", comment = "arg1 <= region-priority[$726F+arg2]" }
+"0xA043" = { name = "ai_find_best_neighbor", comment = "scan neighbor prefectures by filter arg2 (+ optional scorer arg3); return best" }
+"0xA0D1" = { name = "is_attack_target", comment = "neighbor prefecture is a valid attack target" }
+"0xA110" = { name = "is_incite_target", comment = "neighbor prefecture is a valid incite target (support high, diff liege)" }
+"0xA144" = { name = "is_recruit_target", comment = "neighbor prefecture is a valid recruit target" }
+"0xA19C" = { name = "ai_find_attack_target", comment = "find best neighbor to attack" }
+"0xA1AB" = { name = "ai_find_recruit_target", comment = "find best neighbor to recruit from" }
+"0xA1BA" = { name = "ai_find_incite_target", comment = "find best neighbor to incite" }
+"0xA1CB" = { name = "ai_try_incite", comment = "AI: incite a neighbor (or attack if strong enough)" }
+"0xA231" = { name = "ai_try_expand", comment = "AI expansion: recruit / incite / attack a neighbor" }
+"0xA2D7" = { name = "ai_develop", comment = "AI domestic development: service/hire/build/reward + supply" }
+"0xA38F" = { name = "ai_solicit_passer", comment = "AI: solicit a passing officer (bank1 $9A50) to join" }
+"0xA3D7" = { name = "ai_prefecture_turn", comment = "AI MAIN: draw card, develop, expand, diplomacy for a prefecture" }
+"0xA42C" = { name = "apply_farm_food", comment = "spend Gold, add Food (+8)" }
+"0xA44A" = { name = "ai_make_weapons", comment = "convert Metal->Gold (marketplace) or solicit Gold via a passing officer" }
+"0xA4F2" = { name = "ai_get_food", comment = "AI: solicit or buy Food (+8) when low" }
+"0xA58F" = { name = "ai_manage_supply", comment = "AI upkeep: sell weapons + get food when reserves low" }
+"0xA5BB" = { name = "ai_domestic_action", comment = "AI: incite own citizens or run a service action (farm/flood/build)" }
+"0xA66D" = { name = "ai_hire_men", comment = "AI: hire soldiers (+16) for the lowest-Men officer with Gold" }
+"0xA792" = { name = "ai_flood_control", comment = "AI: flood-control service (raise support +19)" }
+"0xA832" = { name = "ai_build", comment = "AI: build/develop action (mark developed via +17.6)" }
+"0xA8BC" = { name = "ai_reward_officers", comment = "AI: reward officers (loyalty/troops) or recruit-gift a wanderer" }
+"0xA97C" = { name = "ai_recruit_wanderer", comment = "AI: recruit an available wandering officer into the prefecture" }
+"0xAAD3" = { name = "clear_bribe_flag", comment = "mem_79CA = 0" }
+"0xAADD" = { name = "ai_offer_bribe", comment = "AI offers the player a bribe (gold) via a prompt" }
+"0xAC48" = { name = "ai_boost_defense", comment = "AI: recruit an officer to raise prefecture defense (+20)" }
+"0xAC75" = { name = "is_deployable_officer", comment = "officer eligible to send on an attack (rank/Men/health)" }
+"0xACD1" = { name = "ai_launch_attack", comment = "AI: assemble an army from a prefecture and start a battle (mem_71FA=1)" }
+"0xAE7D" = { name = "prefecture_leader_region", comment = "region index of a prefecture leader (subordinate)" }
+"0xAE9C" = { name = "ai_challenge_duel", comment = "AI: challenge a neighbor leader to a duel (resolve_unit_attack)" }
+"0xAF74" = { name = "ai_find_consolidate", comment = "find a neighbor prefecture to consolidate officers into" }
+"0xB034" = { name = "ai_transfer_officer", comment = "AI: move an officer from one prefecture to another (blend support)" }
+"0xB10B" = { name = "ai_send_supplies", comment = "AI: send Gold/Food from one prefecture to another" }
+"0xB1B1" = { name = "ai_consolidate", comment = "AI: consolidate/reinforce (transfer officer + supplies to a neighbor)" }
