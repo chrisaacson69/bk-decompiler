@@ -15,6 +15,42 @@
 "0x0050" = { name = "syscall_id", comment = "BIOS syscall id, read by dispatch $F8ED (asl -> table $F917)" }
 
 [prg.bank31]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$E000; base to verify in walk) ---
+"0xF398" = { name = "msg_minister", comment = "Minister" }
+"0xF3A1" = { name = "msg_magistrate", comment = "Magistrate" }
+"0xF3AC" = { name = "msg_official", comment = "Official" }
+"0xF3B5" = { name = "msg_good_fellow", comment = "Good Fellow" }
+"0xF3C1" = { name = "msg_chieftain", comment = "Chieftain" }
+"0xF3CB" = { name = "msg_bandit", comment = "Bandit" }
+"0xF3D2" = { name = "msg_elder_brother", comment = "Elder Brother" }
+"0xF3E0" = { name = "msg_younger_brother", comment = "Younger Brother" }
+"0xF3F0" = { name = "msg_dead", comment = "Dead" }
+"0xF3F5" = { name = "msg_criminal", comment = "Criminal" }
+"0xF3FE" = { name = "msg_priest", comment = "Priest" }
+"0xF405" = { name = "msg_fisherman", comment = "Fisherman" }
+"0xF40F" = { name = "msg_laborer", comment = "Laborer" }
+"0xF417" = { name = "msg_doctor", comment = "Doctor" }
+"0xF41E" = { name = "msg_merchant", comment = "Merchant" }
+"0xF427" = { name = "msg_innkeeper", comment = "Innkeeper" }
+"0xF431" = { name = "msg_artisan", comment = "Artisan" }
+"0xF439" = { name = "msg_scholar", comment = "Scholar" }
+"0xF441" = { name = "msg_richman", comment = "Richman" }
+"0xF449" = { name = "msg_master", comment = "Master" }
+"0xF450" = { name = "msg_lady", comment = "Lady" }
+"0xF455" = { name = "msg_courtesan", comment = "Courtesan" }
+"0xF45F" = { name = "msg_hunter", comment = "Hunter" }
+"0xF466" = { name = "msg_wrestler", comment = "Wrestler" }
+"0xF46F" = { name = "msg_officer", comment = "Officer" }
+"0xF477" = { name = "msg_trader", comment = "Trader" }
+"0xF47E" = { name = "msg_dancer", comment = "Dancer" }
+"0xF485" = { name = "msg_wizard", comment = "Wizard" }
+"0xF48C" = { name = "msg_bully", comment = "Bully" }
+"0xF492" = { name = "msg_outlaw", comment = "Outlaw" }
+"0xF4A1" = { name = "msg_tiger", comment = "tiger" }
+"0xF4A7" = { name = "msg_wolf", comment = "wolf" }
+"0xF4AC" = { name = "msg_bear", comment = "bear" }
+"0xF4B1" = { name = "msg_leopard", comment = "leopard" }
+"0xFA60" = { name = "msg_ehlh", comment = "eHlh" }
 # --- recon-verified structural anchors (bytecode entries + data tables; not native-JSR subs) ---
 "0xE0E6" = { name = "os_main", comment = "OS main; itself bytecode (jsr vm_entry + inline operands); target of JMP $E000" }
 "0xEE3F" = { name = "syscall_invoke_struct", comment = "22-byte param copy ($02)->$004E then fake-BRK jmp ($FFF8) @ $EE52 (NA2 $EE29 analog); reached from bytecode" }
@@ -334,3 +370,1542 @@
 "0xFCEB" = { name = "syscall_21_rts_stub", comment = "syscall id21: bare RTS no-op stub (== NA2 id21)" }
 
 [prg.data]
+
+[prg.bank0]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$8000; base to verify in walk) ---
+"0x936C" = { name = "msg_begin_a_new_game", comment = "Begin a New Game" }
+"0x937D" = { name = "msg_load_a_saved_game", comment = "Load a Saved Game" }
+"0x93A2" = { name = "msg_choose_which_character", comment = "  choose which character?" }
+"0x949C" = { name = "msg_set_game_at_what_level", comment = "Set game at what level?" }
+"0x94CA" = { name = "msg_body", comment = "Body" }
+"0x94CF" = { name = "msg_strength", comment = "Strength" }
+"0x94D8" = { name = "msg_dexterity", comment = "Dexterity" }
+"0x94E2" = { name = "msg_wisdom", comment = "Wisdom" }
+"0x94E9" = { name = "msg_integrity", comment = "Integrity" }
+"0x94F3" = { name = "msg_mercy", comment = "Mercy" }
+"0x94F9" = { name = "msg_courage", comment = "Courage" }
+"0x9501" = { name = "msg_player", comment = "Player %d" }
+"0x9514" = { name = "msg_please_press_the_a_button", comment = "Please press the A button" }
+"0x952E" = { name = "msg_is_this_all_right", comment = "Is this all right" }
+"0x95DB" = { name = "msg_how_many_players", comment = "How many players?" }
+"0x960D" = { name = "msg_please_wait", comment = "Please wait..." }
+"0x9674" = { name = "msg_exiled_to_the_frontier", comment = "exiled to the frontier" }
+"0x96DC" = { name = "msg_wife_and_is_forced_to", comment = "wife and is forced to flee" }
+"0x9743" = { name = "msg_leads_to_his_capture", comment = "leads to his capture" }
+"0x97AB" = { name = "msg_and_falls_in_battle", comment = "and falls in battle" }
+"0x97C3" = { name = "msg_choose_which_scenario", comment = "Choose which scenario?" }
+"0x97E2" = { name = "msg_select_which_option", comment = "Select which option?" }
+"0x9809" = { name = "msg_8_all_right", comment = "=8(all right" }
+"0x986A" = { name = "msg_1_made_in_japan", comment = "=1)MADE IN JAPAN" }
+"0x987B" = { name = "msg_play_another_game", comment = "Play another game" }
+"0x9897" = { name = "msg_was", comment = " was" }
+"0x98AD" = { name = "msg_shall_prevail", comment = "shall prevail." }
+"0x98BC" = { name = "msg_taken_prisoner", comment = "taken prisoner." }
+"0x98CC" = { name = "msg_has", comment = " has" }
+"0x98DF" = { name = "msg_over_my_death", comment = "over my death." }
+"0x98EE" = { name = "msg_been_conquered", comment = "been conquered." }
+"0x991E" = { name = "msg_song_dynasty", comment = "Song Dynasty?" }
+"0x993C" = { name = "msg_the_emperor", comment = "the Emperor!" }
+"0x996D" = { name = "msg_by_the_northern_barbarians", comment = "by the Northern Barbarians!" }
+"0x999B" = { name = "msg_my_champion", comment = "my champion." }
+"0x9A1F" = { name = "msg_6_come_to_an_end", comment = "=6(come to an end." }
+"0x9A39" = { name = "msg_9_push_any_button", comment = "=9(Push Any Button" }
+"0x9B2F" = { name = "msg_has_begun", comment = "%s has begun." }
+"0x9B58" = { name = "msg_the_end_of_the_long", comment = "the end of the long war." }
+"0x9B8B" = { name = "msg_your_rest_is_well_deserved", comment = "your rest is well deserved." }
+"0x9BA8" = { name = "msg_2_in_the_year", comment = "=2'In the year %4d," }
+"0x9BBC" = { name = "msg_restored", comment = "%s restored" }
+"0x9BC9" = { name = "msg_6_peace_to_the_country", comment = "=6$peace to the country by" }
+"0x9BE5" = { name = "msg_8_defeating_the_evil_gao", comment = "=8'defeating the Evil Gao Qiu." }
+
+[prg.bank2]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xA7E6" = { name = "msg_canceled", comment = "Canceled" }
+"0xA7FF" = { name = "msg_position", comment = "/Position" }
+"0xA82C" = { name = "msg_7ship", comment = "=#7Ship" }
+"0xA861" = { name = "msg_give_ship_to_who", comment = "Give ship to who?" }
+"0xA873" = { name = "msg_take_who_s_ship", comment = "Take who's ship?" }
+"0xA884" = { name = "msg_give_ship_to_who_a884", comment = "Give ship to who?" }
+"0xA896" = { name = "msg_change", comment = "Change" }
+"0xA8E9" = { name = "msg_skill", comment = "Skill %6d" }
+"0xA955" = { name = "msg_you_don_t_have_the", comment = "You don't have the money." }
+"0xA982" = { name = "msg_provisions_to_go_to_war", comment = "provisions to go to war." }
+"0xA9B4" = { name = "msg_due_to_heavy_snow", comment = "due to heavy snow." }
+"0xA9DF" = { name = "msg_imperial_edict", comment = "Imperial Edict." }
+"0xAA0B" = { name = "msg_this_time", comment = "this time." }
+"0xAA2C" = { name = "msg_more_men", comment = "more men." }
+"0xAA37" = { name = "msg_you_have_no_men_to", comment = "You have no men to assign." }
+"0xAA53" = { name = "msg_you_have_no_ships_to", comment = "You have no ships to assign." }
+"0xAA71" = { name = "msg_you_have_no_men", comment = "You have no men." }
+"0xAA98" = { name = "msg_any_higher", comment = "any higher." }
+"0xAAA5" = { name = "msg_you_have_no_food_to", comment = "You have no food to give." }
+"0xAAC0" = { name = "msg_there_are_no_heroes", comment = "There are no heroes." }
+"0xAAD6" = { name = "msg_there_are_no_people", comment = "There are no people." }
+"0xAAEC" = { name = "msg_there_are_no_exiles", comment = "There are no exiles." }
+"0xAB02" = { name = "msg_you_have_no_allies", comment = "You have no allies." }
+"0xAB17" = { name = "msg_you_have_no_territories", comment = "You have no territories." }
+"0xAB31" = { name = "msg_you_have_no_men_ab31", comment = "You have no men." }
+"0xAB5C" = { name = "msg_raised_any_higher", comment = "raised any higher." }
+"0xAB70" = { name = "msg_you_don_t_have_the_ab70", comment = "You don't have the metal." }
+"0xABA3" = { name = "msg_skill_aba3", comment = "skill." }
+"0xABBF" = { name = "msg_heavy_snow", comment = "heavy snow." }
+"0xABDB" = { name = "msg_more_than_this", comment = "more than this." }
+"0xABEC" = { name = "msg_there_is_nothing_to_move", comment = "There is nothing to move." }
+"0xAC1F" = { name = "msg_move", comment = "move." }
+"0xAC3C" = { name = "msg_to_move_to", comment = "to move to." }
+"0xAC5F" = { name = "msg_do_this", comment = "do this." }
+"0xAC7A" = { name = "msg_fellows_left", comment = "Fellows left." }
+"0xACA3" = { name = "msg_in_your_invitation", comment = "in your invitation." }
+"0xACB8" = { name = "msg_you_have_no_home_prefecture", comment = "You have no Home Prefecture." }
+"0xACF0" = { name = "msg_listen_to_you", comment = "listen to you." }
+"0xAD15" = { name = "msg_more_heroes", comment = "more heroes." }
+"0xAD23" = { name = "msg_there_are_no_rumors_around", comment = "There are no rumors around." }
+"0xAD56" = { name = "msg_the_winter", comment = "the winter." }
+"0xAD7B" = { name = "msg_the_limit", comment = "the limit" }
+"0xAD9D" = { name = "msg_become_your_sworn_brother", comment = "become your sworn brother." }
+"0xADCC" = { name = "msg_to_exile", comment = "to exile." }
+"0xADD7" = { name = "msg_there_is_no_one_to", comment = "There is no one to promote." }
+"0xAE0C" = { name = "msg_to_be_chieftain", comment = "to be chieftain." }
+"0xAE39" = { name = "msg_over_your_sworn_brother", comment = "over your sworn brother." }
+"0xAE53" = { name = "msg_you_cannot_issue_orders", comment = "You cannot issue orders." }
+"0xAE6D" = { name = "msg_there_is_nowhere_to_attack", comment = "There is nowhere to attack." }
+"0xAE8A" = { name = "msg_they_have_no_gold_to", comment = "They have no gold to give." }
+"0xAEB5" = { name = "msg_with_which_to_ally", comment = "with which to ally." }
+"0xBE36" = { name = "msg_prisoner", comment = "prisoner!" }
+"0xBE51" = { name = "msg_prisoner_be51", comment = "prisoner!" }
+"0xBED2" = { name = "msg_fight", comment = " Fight" }
+"0xBEEC" = { name = "msg_challenge", comment = "challenge!" }
+"0xBF0A" = { name = "msg_challenge_bf0a", comment = "challenge!" }
+"0xBF2C" = { name = "msg_declined", comment = "declined." }
+"0xBF4D" = { name = "msg_accepted", comment = "accepted." }
+
+[prg.bank3]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xBB08" = { name = "msg_do_which", comment = "Do which?" }
+"0xBB2F" = { name = "msg_expedition", comment = "expedition?" }
+"0xBB49" = { name = "msg_7_take_who_to_battle", comment = "=7'Take who to battle?" }
+"0xBB78" = { name = "msg_one_of_ours", comment = "one of ours!" }
+"0xBB95" = { name = "msg_with_that_prefecture", comment = "with that prefecture." }
+"0xBBE6" = { name = "msg_with_you", comment = "with you" }
+"0xBBF0" = { name = "msg_went_on_an_expedition", comment = "went on an expedition." }
+"0xBC54" = { name = "msg_in_the_hunt", comment = "in the hunt." }
+"0xBC73" = { name = "msg_hunted_down_the", comment = "hunted down the %s." }
+"0xBC99" = { name = "msg_hunted_down_the_s", comment = "hunted down the %ss." }
+"0xBCAE" = { name = "msg_wolve", comment = "wolve" }
+"0xBCBE" = { name = "msg_do_which_bcbe", comment = "Do which?" }
+"0xBCCE" = { name = "msg_flood_control", comment = "<Flood Control>" }
+"0xBCDE" = { name = "msg_farm", comment = "<Farm>" }
+"0xBCE5" = { name = "msg_build", comment = "<Build>" }
+"0xBCF3" = { name = "msg_flood", comment = "Flood" }
+"0xBCF9" = { name = "msg_land", comment = "Land" }
+"0xBCFE" = { name = "msg_wealth", comment = "Wealth" }
+"0xBD08" = { name = "msg_is_now", comment = "%s is now %d." }
+"0xBD31" = { name = "msg_here", comment = "here." }
+"0xBD3F" = { name = "msg_do_which_bd3f", comment = "Do which?" }
+"0xBD4D" = { name = "msg_ships", comment = "<Ships>" }
+"0xBD55" = { name = "msg_arms", comment = "<Arms>" }
+"0xBD5C" = { name = "msg_change", comment = "Change" }
+"0xBD66" = { name = "msg_everyone_already_has_a_ship", comment = "Everyone already has a ship!" }
+"0xBD83" = { name = "msg_make_how_many_ships", comment = "Make how many ships" }
+"0xBDD3" = { name = "msg_metal", comment = "metal" }
+"0xBDDC" = { name = "msg_arms_is_now", comment = "Arms is now %d." }
+"0xBDF3" = { name = "msg_do_which_bdf3", comment = "Do which?" }
+"0xBE03" = { name = "msg_hero", comment = "<Hero>" }
+"0xBE0A" = { name = "msg_supplies", comment = "<Supplies>" }
+"0xBE15" = { name = "msg_go_into_exile", comment = "<Go into Exile>" }
+"0xBE25" = { name = "msg_gold", comment = "Gold" }
+"0xBE2A" = { name = "msg_food", comment = "Food" }
+"0xBE30" = { name = "msg_7_move_who", comment = "=7'Move who?" }
+"0xBE62" = { name = "msg_in_that_prefecture", comment = "in that prefecture." }
+"0xBE76" = { name = "msg_metal_be76", comment = "Metal" }
+"0xBE9F" = { name = "msg_7_take_who_with_you", comment = "=7'Take who with you?" }
+"0xBECA" = { name = "msg_do_which_beca", comment = "Do which?" }
+"0xBED8" = { name = "msg_gold_bed8", comment = "<Gold>" }
+"0xBEDF" = { name = "msg_metal_bedf", comment = "<Metal>" }
+"0xBF02" = { name = "msg_the_limit", comment = "the limit." }
+"0xBF10" = { name = "msg_you_didn_t_receive_anything", comment = "You didn't receive anything." }
+"0xBF30" = { name = "msg_you_received", comment = "You received %d %s." }
+"0xBF44" = { name = "msg_gold_bf44", comment = "gold" }
+"0xBF49" = { name = "msg_metal_bf49", comment = "metal" }
+
+[prg.bank4]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB7B1" = { name = "msg_do_which", comment = "Do which?" }
+"0xB7BB" = { name = "msg_invite_to_lair", comment = "<Invite to Lair>" }
+"0xB7D1" = { name = "msg_heroes", comment = "=#*Heroes" }
+"0xB7E0" = { name = "msg_8heroes", comment = "=#8Heroes" }
+"0xB828" = { name = "msg_send_the_gold", comment = "Send the gold" }
+"0xB84D" = { name = "msg_invite_who_to_the_lair", comment = "Invite who to the Lair?" }
+"0xB865" = { name = "msg_send_who_as_a_messenger", comment = "Send who as a messenger?" }
+"0xB892" = { name = "msg_our_invitation", comment = "our invitation." }
+"0xB8B5" = { name = "msg_our_invitation_b8b5", comment = "our invitation." }
+"0xB8CB" = { name = "msg_terr", comment = "=#,Terr" }
+"0xB8D8" = { name = "msg_terr_b8d8", comment = "=#:Terr" }
+"0xB8E5" = { name = "msg_treaty", comment = "<Treaty>" }
+"0xB8EE" = { name = "msg_ally_with_who", comment = "Ally with who?" }
+"0xB913" = { name = "msg_meaningless", comment = "meaningless." }
+"0xB920" = { name = "msg_extend_alliance", comment = "Extend alliance" }
+"0xB930" = { name = "msg_send_who_as_a_messenger_b930", comment = "Send who as a messenger?" }
+"0xB96C" = { name = "msg_to_ally_with_us", comment = "to ally with us." }
+"0xB99C" = { name = "msg_broken_down", comment = "broken down." }
+"0xB9B2" = { name = "msg_swear_brotherhood", comment = "Swear Brotherhood" }
+"0xB9C4" = { name = "msg_exile", comment = "Exile" }
+"0xB9CA" = { name = "msg_promote", comment = "Promote" }
+"0xB9D2" = { name = "msg_issue_orders", comment = "Issue Orders" }
+"0xB9E8" = { name = "msg_choose_which", comment = "Choose which?" }
+"0xB9FC" = { name = "msg_entrust", comment = "Entrust" }
+"0xBA04" = { name = "msg_development", comment = "Development" }
+"0xBA10" = { name = "msg_expansion", comment = "Expansion" }
+"0xBA7F" = { name = "msg_the_song_dynasty", comment = "the Song Dynasty." }
+"0xBA9F" = { name = "msg_our_destiny", comment = "our destiny." }
+"0xBABC" = { name = "msg_your_true_brother", comment = "your true brother." }
+"0xBAE2" = { name = "msg_my_future", comment = "my future." }
+"0xBAF3" = { name = "msg_let_s_do_our_best", comment = "let's do our best." }
+"0xBB18" = { name = "msg_die_together", comment = "die together." }
+"0xBB42" = { name = "msg_sworn_brothers", comment = "%d sworn brothers." }
+"0xBB5A" = { name = "msg_choose_who", comment = "Choose who?" }
+"0xBB76" = { name = "msg_your_sworn_brother", comment = "your sworn brother." }
+"0xBBAD" = { name = "msg_elder", comment = "elder" }
+"0xBBB3" = { name = "msg_younger", comment = "younger" }
+"0xBBBE" = { name = "msg_loyalty_is_too_low", comment = "Loyalty is too low." }
+"0xBBE7" = { name = "msg_not_interested", comment = "not interested." }
+"0xBC1E" = { name = "msg_sworn_eternal_brotherhood", comment = "sworn eternal brotherhood" }
+"0xBC42" = { name = "msg_brother_and_sister", comment = "brother and sister" }
+"0xBC78" = { name = "msg_exile_who", comment = "Exile who?" }
+"0xBC9F" = { name = "msg_this_hero", comment = "this hero" }
+"0xBCB5" = { name = "msg_sent_into_exile", comment = "sent into exile." }
+"0xBCDB" = { name = "msg_promote_who", comment = "Promote who?" }
+"0xBD71" = { name = "msg_issue_what_orders", comment = "Issue what orders?" }
+"0xBD97" = { name = "msg_do_which_bd97", comment = "Do which?" }
+"0xBDE1" = { name = "msg_8men", comment = "=#8Men" }
+"0xBE08" = { name = "msg_3_change", comment = "=3#Change" }
+"0xBE17" = { name = "msg_tremaining", comment = "TRemaining:%4d" }
+"0xBE26" = { name = "msg_change_who", comment = "Change who?" }
+
+[prg.bank5]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB25E" = { name = "msg_market", comment = "Market" }
+"0xB265" = { name = "msg_downtown", comment = "Downtown" }
+"0xB26E" = { name = "msg_smithy", comment = "Smithy" }
+"0xB275" = { name = "msg_shipyard", comment = "Shipyard" }
+"0xB2A5" = { name = "msg_go_where", comment = "Go where?" }
+"0xB2C3" = { name = "msg_rumor", comment = "Rumor" }
+"0xB2CC" = { name = "msg_tchoose_which", comment = "TChoose which?" }
+"0xB30D" = { name = "msg_fur", comment = "  Fur" }
+"0xB313" = { name = "msg_do_what", comment = "Do what?" }
+"0xB345" = { name = "msg_weapons", comment = "weapons" }
+"0xB350" = { name = "msg_arms_is_now", comment = "Arms is now %d." }
+"0xB377" = { name = "msg_buy_how_many_ships", comment = "Buy how many ships" }
+"0xB427" = { name = "msg_i_have_my_work", comment = "I have my work." }
+"0xB448" = { name = "msg_to_leave_here", comment = "to leave here." }
+"0xB467" = { name = "msg_one_such_as_you", comment = "one such as you." }
+"0xB484" = { name = "msg_call_me_a_bandit", comment = "call me a bandit." }
+"0xB4A1" = { name = "msg_submit_to_you", comment = "submit to you." }
+"0xB4BC" = { name = "msg_had_better_leave", comment = "had better leave." }
+"0xB4DB" = { name = "msg_bother_with_me", comment = "bother with me." }
+"0xB4F9" = { name = "msg_just_fine", comment = "just fine." }
+"0xB513" = { name = "msg_to_bully_me", comment = "to bully me?" }
+"0xB52D" = { name = "msg_leave_me_alone", comment = "leave me alone." }
+"0xB54E" = { name = "msg_you_are_cretin", comment = "you are, cretin!" }
+"0xB56B" = { name = "msg_someone_else", comment = "someone else?" }
+"0xB587" = { name = "msg_just_go_home", comment = "just go home?" }
+"0xB5A0" = { name = "msg_follow_you", comment = "follow you!" }
+"0xB5D2" = { name = "msg_to_serve_you", comment = "to serve you." }
+"0xB5F0" = { name = "msg_my_use_to_you", comment = "my use to you." }
+"0xB60E" = { name = "msg_to_join_you", comment = "to join you." }
+"0xB62B" = { name = "msg_only_my_best", comment = "only my best!" }
+"0xB647" = { name = "msg_you_to_do_this", comment = "you to do this." }
+"0xB665" = { name = "msg_your_hands", comment = "your hands." }
+"0xB67D" = { name = "msg_someone_like_me", comment = "someone like me!" }
+"0xB68E" = { name = "msg_i_m_your_man", comment = "I'm your man!" }
+"0xB6A8" = { name = "msg_like_a_dog", comment = "like a dog!" }
+"0xB6C0" = { name = "msg_please_you", comment = "please you!" }
+"0xB6D9" = { name = "msg_bidding", comment = "bidding." }
+"0xB706" = { name = "msg_when_you_see_it", comment = "when you see it!" }
+"0xB724" = { name = "msg_want_just_ask", comment = "want, just ask!" }
+"0xB742" = { name = "msg_some_butt", comment = "some butt!" }
+"0xB76E" = { name = "msg_for_me", comment = "for me." }
+"0xB784" = { name = "msg_who_s_the_best", comment = "who's the best." }
+"0xB799" = { name = "msg_tthe_rate_is", comment = "TThe Rate is %d.%d" }
+"0xB7AD" = { name = "msg_2_people_total", comment = "=2-%3d People Total" }
+"0xB7C1" = { name = "msg_the", comment = "%2d The %s" }
+"0xB800" = { name = "msg_you", comment = "you." }
+"0xB815" = { name = "msg_position", comment = "/Position" }
+"0xB848" = { name = "msg_decided_to_join_your_band", comment = "decided to join your band." }
+"0xB885" = { name = "msg_recruit_who", comment = "Recruit who?" }
+"0xB8D6" = { name = "msg_divine_who_s_thoughts", comment = "Divine who's thoughts?" }
+"0xB904" = { name = "msg_listen_to_rumors", comment = "Listen to rumors" }
+"0xB932" = { name = "msg_buy_how_much", comment = "Buy how much" }
+"0xB974" = { name = "msg_sell_how_much", comment = "Sell how much" }
+"0xB988" = { name = "msg_integrity", comment = "Integrity" }
+"0xB992" = { name = "msg_mercy", comment = "Mercy" }
+"0xB998" = { name = "msg_courage", comment = "Courage" }
+"0xB9DD" = { name = "msg_one_just_now", comment = "one just now." }
+"0xBA22" = { name = "msg_more_popular", comment = "more popular." }
+"0xBA62" = { name = "msg_you_must_expand", comment = "You must expand." }
+"0xBAA1" = { name = "msg_one_to_join_just_yet", comment = "one to join just yet." }
+"0xBAEE" = { name = "msg_now", comment = "now." }
+"0xBB19" = { name = "msg_were_more_popular", comment = "were more popular...." }
+"0xBB5F" = { name = "msg_to_cross_very_soon", comment = "to cross very soon." }
+"0xBBAE" = { name = "msg_task", comment = "task." }
+"0xBBD4" = { name = "msg_your_success_is_assured", comment = "Your success is assured." }
+"0xBC7D" = { name = "msg_welcome", comment = "welcome!" }
+"0xBC93" = { name = "msg_again", comment = "again." }
+"0xBD0A" = { name = "msg_money", comment = "money." }
+"0xBD28" = { name = "msg_money_bd28", comment = "money!" }
+"0xBD41" = { name = "msg_fun_of_me", comment = "fun of me." }
+"0xBD57" = { name = "msg_very_much", comment = "very much." }
+"0xBE14" = { name = "msg_soon", comment = "soon!" }
+"0xBE5F" = { name = "msg_gold", comment = "%d gold." }
+"0xBE6E" = { name = "msg_train", comment = "<Train>" }
+"0xBE79" = { name = "msg_skill_is_now", comment = "Skill is now %d." }
+"0xBEC1" = { name = "msg_both_increased", comment = "both increased." }
+"0xBED9" = { name = "msg_are_you_sure", comment = "Are you sure" }
+"0xBEEA" = { name = "msg_everyone_is_well_rested", comment = "Everyone is well rested." }
+"0xBF0B" = { name = "msg_do_which", comment = "Do which?" }
+"0xBF30" = { name = "msg_any_further", comment = "any further." }
+"0xBF4C" = { name = "msg_food", comment = "food" }
+"0xBF54" = { name = "msg_support_is_now", comment = "Support is now %d." }
+"0xBF67" = { name = "msg_give_to_who", comment = "Give to who?" }
+"0xBF74" = { name = "msg_give_how_much", comment = "Give how much" }
+"0xBF94" = { name = "msg_loyalty_has_become", comment = "Loyalty has become %d." }
+
+[prg.bank6]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB61D" = { name = "msg_do_which", comment = "Do which?" }
+"0xB62B" = { name = "msg_food", comment = "<Food>" }
+"0xB632" = { name = "msg_fur", comment = "<Fur>" }
+"0xB646" = { name = "msg_raised_by", comment = "raised by %d." }
+"0xB654" = { name = "msg_food_b654", comment = "Food" }
+"0xB6F0" = { name = "msg_years", comment = "Years" }
+"0xB707" = { name = "msg_years_b707", comment = "Years" }
+"0xB718" = { name = "msg_1name", comment = "=#1Name" }
+"0xB72A" = { name = "msg_1position", comment = "=%1Position" }
+"0xB759" = { name = "msg_1serves", comment = "='1Serves" }
+"0xB8B5" = { name = "msg_no_gold_food_met_fur", comment = "No Gold Food Met Fur Cas Sup" }
+"0xB8D2" = { name = "msg_no_ruler_fld_lan_wea", comment = "No Ruler     Fld Lan Wea Peo" }
+"0xB8EF" = { name = "msg_no_her_men_arm_ski", comment = "No Her Men  Arm Ski  Shi Smi" }
+"0xB90C" = { name = "msg_name_position_age_sex", comment = "Name      Position   Age Sex" }
+"0xB929" = { name = "msg_name_loy_men_bod_shpste", comment = "Name      Loy Men Bod ShpSte" }
+"0xB946" = { name = "msg_name_str_dex_wis_shpste", comment = "Name      Str Dex Wis ShpSte" }
+"0xB963" = { name = "msg_name_int_mer_cou_shpste", comment = "Name      Int Mer Cou ShpSte" }
+"0xB9AA" = { name = "msg_look_at_what", comment = "Look at what?" }
+"0xB9B9" = { name = "msg_tview_which_prefecture", comment = "TView which prefecture" }
+"0xB9D0" = { name = "msg_view", comment = "<View>" }
+"0xB9DB" = { name = "msg_your_home_prefecture", comment = "<Your Home Prefecture>" }
+"0xB9F2" = { name = "msg_other_prefectures", comment = "<Other Prefectures>" }
+"0xBA0E" = { name = "msg_heroes", comment = "Heroes>" }
+"0xBA16" = { name = "msg_people", comment = "People>" }
+"0xBA1E" = { name = "msg_exiles", comment = "Exiles>" }
+"0xBA26" = { name = "msg_prefectures", comment = "Prefectures>" }
+"0xBA33" = { name = "msg_data_on", comment = "<Data on " }
+"0xBA3D" = { name = "msg_view_who", comment = "View who?" }
+"0xBA47" = { name = "msg_look_at_another_hero", comment = "Look at another hero" }
+"0xBA7B" = { name = "msg_prefectures_ba7b", comment = "prefectures" }
+"0xBAB1" = { name = "msg_finished_viewing", comment = "Finished viewing" }
+"0xBAC8" = { name = "msg_save", comment = "Save" }
+"0xBACD" = { name = "msg_wait", comment = "Wait" }
+"0xBAD2" = { name = "msg_quit", comment = "Quit" }
+"0xBAE0" = { name = "msg_select_which", comment = "Select which?" }
+"0xBB61" = { name = "msg_data_is_for_a_d", comment = "Data is for %s,%4d A.D." }
+"0xBB79" = { name = "msg_currently_not_able_to_save", comment = "Currently not able to save." }
+"0xBB96" = { name = "msg_sure_you_want_to_save", comment = "Sure you want to save" }
+"0xBBCE" = { name = "msg_hcurrent_state", comment = "HCurrent state %d" }
+"0xBC2A" = { name = "msg_1_made_in_japan", comment = "=1)MADE IN JAPAN" }
+"0xBC5A" = { name = "msg_quit_bc5a", comment = "quit" }
+"0xBC7A" = { name = "msg_watch_computer_play", comment = "Watch computer play" }
+"0xBC8F" = { name = "msg_thanks_for_playing", comment = "=/'Thanks for Playing" }
+"0xBD00" = { name = "msg_a_ruler", comment = "a ruler." }
+"0xBD11" = { name = "msg_are_you_sure", comment = "Are you sure" }
+"0xBD22" = { name = "msg_everyone_is_well_rested", comment = "Everyone is well rested." }
+
+[prg.bank10]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB6D9" = { name = "msg_attack", comment = "Attack" }
+"0xB6F5" = { name = "msg_are_wild", comment = "are wild!" }
+"0xB731" = { name = "msg_the_enemy", comment = "the enemy!" }
+"0xB740" = { name = "msg_regular", comment = "Regular" }
+"0xB748" = { name = "msg_charge", comment = "Charge" }
+"0xB7AB" = { name = "msg_castle", comment = "castle!" }
+"0xB7C4" = { name = "msg_sure", comment = "sure" }
+"0xB7F7" = { name = "msg_archery", comment = "Archery" }
+"0xB7FF" = { name = "msg_magic", comment = "Magic" }
+"0xB805" = { name = "msg_duel", comment = "Duel" }
+"0xB82F" = { name = "msg_do_which", comment = "do which?" }
+"0xB84F" = { name = "msg_sure_b84f", comment = "sure" }
+"0xB870" = { name = "msg_where", comment = "where?" }
+"0xB87D" = { name = "msg_preparing", comment = "preparing." }
+"0xB89C" = { name = "msg_for_help", comment = "for help?" }
+"0xB8AE" = { name = "msg_sure_b8ae", comment = "sure" }
+"0xB8C3" = { name = "msg_fireball", comment = "fireball!" }
+"0xB8E6" = { name = "msg_fireball_b8e6", comment = "fireball." }
+"0xB8F6" = { name = "msg_fireball_b8f6", comment = "Fireball" }
+"0xB8FF" = { name = "msg_put_out", comment = "Put Out" }
+"0xB907" = { name = "msg_reinforce", comment = "Reinforce" }
+"0xB937" = { name = "msg_do_which_b937", comment = "do which?" }
+"0xB974" = { name = "msg_attacking", comment = "Attacking" }
+"0xB97E" = { name = "msg_defending", comment = "Defending" }
+"0xB988" = { name = "msg_serves", comment = "Serves" }
+"0xB9E6" = { name = "msg_who", comment = "who?" }
+"0xBA02" = { name = "msg_which", comment = "which?" }
+"0xBA12" = { name = "msg_viewing", comment = "viewing" }
+"0xBA22" = { name = "msg_sure_ba22", comment = "sure" }
+"0xBA37" = { name = "msg_hero_y_n", comment = "hero(Y/N)?" }
+"0xBA6C" = { name = "msg_flee_where", comment = "Flee where" }
+"0xBA77" = { name = "msg_everyone", comment = "Everyone" }
+"0xBA80" = { name = "msg_hero", comment = "Hero" }
+"0xBAB0" = { name = "msg_prefecture", comment = "prefecture" }
+"0xBADD" = { name = "msg_flee_to", comment = "flee to!" }
+"0xBB0F" = { name = "msg_where_bb0f", comment = "where?" }
+"0xBB1F" = { name = "msg_to_battle", comment = "to battle?" }
+"0xBBC7" = { name = "msg_rest", comment = " Rest" }
+"0xBBDC" = { name = "msg_view", comment = " View" }
+
+[prg.bank13]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB2A9" = { name = "msg_brother", comment = "Brother %s," }
+"0xB2B5" = { name = "msg_we_have_routed", comment = "we have routed" }
+"0xB2C4" = { name = "msg_s_men", comment = "%s's men!" }
+"0xB2CE" = { name = "msg_is_ours", comment = "%s is ours!" }
+"0xB2DA" = { name = "msg_brother_b2da", comment = "Brother %s," }
+"0xB2E6" = { name = "msg_s_army", comment = "%s's army" }
+"0xB2F0" = { name = "msg_was_too_strong", comment = "was too strong." }
+"0xB300" = { name = "msg_brother_b300", comment = "Brother %s," }
+"0xB30C" = { name = "msg_i_regret_to_inform", comment = "I regret to inform" }
+"0xB31F" = { name = "msg_you_that_we_have_lost", comment = "you that we have lost." }
+"0xB336" = { name = "msg_has", comment = "%s has" }
+"0xB33D" = { name = "msg_fallen_into_enemy_hands", comment = "fallen into enemy hands." }
+"0xB356" = { name = "msg_brother_b356", comment = "Brother %s," }
+"0xB362" = { name = "msg_s_army_b362", comment = "%s's army" }
+"0xB36C" = { name = "msg_has_been_routed", comment = "has been routed." }
+"0xB395" = { name = "msg_has_taken_the_prefecture", comment = "has taken the prefecture!" }
+"0xB3CB" = { name = "msg_s_attack", comment = "%s's attack." }
+"0xB433" = { name = "msg_your_disposal", comment = "your disposal." }
+"0xB455" = { name = "msg_the_worst", comment = "the worst." }
+"0xB471" = { name = "msg_shame_known", comment = "shame known." }
+"0xB490" = { name = "msg_not_with_us", comment = "not with us...." }
+"0xB4AE" = { name = "msg_battle_only", comment = "battle only!" }
+"0xB4C7" = { name = "msg_lost", comment = "lost...." }
+"0xB4E2" = { name = "msg_to_victory", comment = "to victory...." }
+"0xB503" = { name = "msg_your_mercy", comment = "your mercy." }
+"0xB51B" = { name = "msg_you_going_to_do", comment = "you going to do?" }
+"0xB53E" = { name = "msg_isn_t_it", comment = "isn't it?" }
+"0xB556" = { name = "msg_tie_me_up", comment = "tie me up!" }
+"0xB588" = { name = "msg_in_my_nature", comment = "in my nature." }
+"0xB5A5" = { name = "msg_favor_one_day", comment = "favor one day." }
+"0xB5C4" = { name = "msg_pay_you_back", comment = "pay you back." }
+"0xB5E6" = { name = "msg_my_brother", comment = "my brother!" }
+"0xB5FD" = { name = "msg_for_saving_me", comment = "for saving me." }
+"0xB60E" = { name = "msg_thanks_brother", comment = "Thanks brother!" }
+"0xB630" = { name = "msg_well_together", comment = "well together!" }
+"0xB648" = { name = "msg_forget_this", comment = "forget this!" }
+"0xB65E" = { name = "msg_betray_you", comment = "betray you!" }
+"0xB676" = { name = "msg_thank_you", comment = "Thank you!" }
+"0xB694" = { name = "msg_i_m_yours", comment = "I'm yours." }
+"0xB6C8" = { name = "msg_to_refuse", comment = "to refuse." }
+"0xB6E5" = { name = "msg_are_incompatible", comment = "are incompatible." }
+"0xB700" = { name = "msg_sooner_die", comment = "sooner die!" }
+"0xB71C" = { name = "msg_be_worth_living", comment = "be worth living." }
+"0xB73E" = { name = "msg_i_lose_face", comment = "I lose face." }
+"0xB757" = { name = "msg_join_you_never", comment = "join you! Never!" }
+"0xB77A" = { name = "msg_pill_to_swallow", comment = "pill to swallow." }
+"0xB79E" = { name = "msg_very_helpful", comment = "very helpful." }
+"0xB7BD" = { name = "msg_of_you_already", comment = "of you already." }
+"0xB7E6" = { name = "msg_yourself", comment = "yourself!" }
+"0xB802" = { name = "msg_of_it_all", comment = "of it all...." }
+"0xB837" = { name = "msg_to_my_fate", comment = "to my fate...." }
+"0xB856" = { name = "msg_this_indignity", comment = "this indignity!" }
+"0xB870" = { name = "msg_i_have_my_life", comment = "I have my life." }
+"0xB891" = { name = "msg_embarrassment", comment = "embarrassment." }
+"0xB8AE" = { name = "msg_hold_me_for_long", comment = "hold me for long!" }
+"0xB8D0" = { name = "msg_upper_hand_now", comment = "upper hand now." }
+"0xB8EF" = { name = "msg_save_me", comment = "save me!" }
+"0xB906" = { name = "msg_in_no_time", comment = "in no time." }
+"0xB925" = { name = "msg_let_me_go", comment = "Let me go!" }
+"0xB932" = { name = "msg_don_t_tie_me_up", comment = "Don't tie me up!" }
+"0xB952" = { name = "msg_being_tied_up", comment = "being tied up!" }
+"0xB990" = { name = "msg_such_mercy", comment = "such mercy." }
+"0xB9AE" = { name = "msg_life_to_charity", comment = "life to charity!" }
+"0xB9DB" = { name = "msg_repay_you_this", comment = "repay you this." }
+"0xB9FB" = { name = "msg_meet_again", comment = "meet again." }
+"0xBA15" = { name = "msg_seeing_you", comment = "seeing you." }
+"0xBA2C" = { name = "msg_brother_ba2c", comment = "brother!" }
+"0xBA3F" = { name = "msg_my_gratitude", comment = "my gratitude." }
+"0xBA60" = { name = "msg_so_nice_to_me", comment = "so nice to me?" }
+"0xBA7A" = { name = "msg_let_me_go_ba7a", comment = "let me go!" }
+"0xBA87" = { name = "msg_you_re_a_dear", comment = "You're a dear!" }
+"0xBAC3" = { name = "msg_to_my_fate_bac3", comment = "to my fate." }
+"0xBAE3" = { name = "msg_with_courage", comment = "with courage." }
+"0xBB00" = { name = "msg_for_death", comment = "for death." }
+"0xBB19" = { name = "msg_blow_be_clean", comment = "blow be clean!" }
+"0xBB41" = { name = "msg_someday", comment = "someday." }
+"0xBB51" = { name = "msg_so_close", comment = "so close...." }
+"0xBB70" = { name = "msg_my_dying_breath", comment = "my dying breath!" }
+"0xBB8F" = { name = "msg_defeat_is_steep", comment = "defeat is steep!" }
+"0xBBA8" = { name = "msg_let_me_live", comment = "let me live!" }
+"0xBBC4" = { name = "msg_to_die", comment = "to die!" }
+"0xBBDF" = { name = "msg_a_woman_s_life", comment = "a woman's life." }
+"0xBC09" = { name = "msg_prisoners", comment = "prisoners." }
+"0xBC8A" = { name = "msg_evil_gao_qiu", comment = "Evil Gao Qiu!" }
+"0xBCBD" = { name = "msg_preposterous", comment = "Preposterous!" }
+"0xBCE4" = { name = "msg_your_many_crimes", comment = "your many crimes." }
+"0xBD0F" = { name = "msg_judge_evil_gao_qiu", comment = "judge Evil Gao Qiu?" }
+"0xBD35" = { name = "msg_for_evil_gao_qiu", comment = "for Evil Gao Qiu!" }
+"0xBD57" = { name = "msg_judge_you_guilty", comment = "judge you guilty." }
+"0xBD6D" = { name = "msg_brother_bd6d", comment = "Brother %s," }
+"0xBD79" = { name = "msg_we_have_taken", comment = "we have taken" }
+"0xBD87" = { name = "msg_prisoner", comment = "%2d %s prisoner." }
+"0xBD98" = { name = "msg_hero", comment = "hero" }
+"0xBD9D" = { name = "msg_heroes", comment = "heroes" }
+"0xBDA5" = { name = "msg_3_1_recruit_3_exile", comment = "=3&1:Recruit   3:Exile" }
+"0xBDBD" = { name = "msg_5_2_imprison_4_execute", comment = "=5&2:Imprison  4:Execute" }
+"0xBDF8" = { name = "msg_joined_your_band", comment = "joined your band." }
+"0xBE11" = { name = "msg_no_desire_to_join_us", comment = "no desire to join us." }
+"0xBE2E" = { name = "msg_become_a_prisoner", comment = "become a prisoner." }
+"0xBE58" = { name = "msg_prisoners_be58", comment = "prisoners!" }
+"0xBE6A" = { name = "msg_been_exiled", comment = "been exiled." }
+"0xBE77" = { name = "msg_it_is_done", comment = "It is done." }
+"0xBE84" = { name = "msg_died", comment = "died" }
+"0xBE89" = { name = "msg_become_a_prisoner_be89", comment = "become a prisoner" }
+"0xBECC" = { name = "msg_s_hands", comment = "%s's hands!" }
+
+[prg.bank15]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB0E4" = { name = "msg_power_in", comment = "power in %s." }
+"0xB109" = { name = "msg_give_which", comment = "Give which?" }
+"0xB119" = { name = "msg_give_money", comment = "<Give Money>" }
+"0xB126" = { name = "msg_give_food", comment = "<Give Food>" }
+"0xB133" = { name = "msg_give_how_much", comment = "Give how much" }
+"0xB181" = { name = "msg_appease_them", comment = "appease them" }
+"0xB1CD" = { name = "msg_a_riot_and_died", comment = "a riot and died." }
+"0xB2B1" = { name = "msg_this", comment = "this" }
+"0xB2C0" = { name = "msg_crush", comment = "crush" }
+"0xB2DC" = { name = "msg_insect_to_me", comment = "insect to me!" }
+"0xB2FD" = { name = "msg_your_place", comment = "your place!" }
+"0xB315" = { name = "msg_bandit_s_head", comment = "bandit's head!" }
+"0xB324" = { name = "msg_evil_gao_qiu", comment = "Evil Gao Qiu %s %s!" }
+"0xB3DD" = { name = "msg_lian_shan_bo", comment = "Lian Shan Bo." }
+"0xB454" = { name = "msg_emperor_hui_zhong", comment = "Emperor Hui Zhong " }
+"0xB4A0" = { name = "msg_emperor_hui_zhong_worried", comment = "Emperor Hui Zhong worried." }
+"0xB4D9" = { name = "msg_brother", comment = "brother %s." }
+"0xB4FF" = { name = "msg_from", comment = "from %s." }
+"0xB523" = { name = "msg_s_efforts", comment = "%s's efforts." }
+"0xB557" = { name = "msg_his_champion", comment = "his champion." }
+"0xB584" = { name = "msg_the_one", comment = "the one." }
+"0xB5A9" = { name = "msg_so_long", comment = "%s so long." }
+"0xB5E5" = { name = "msg_villain", comment = "villain?" }
+"0xB613" = { name = "msg_about", comment = "about?" }
+"0xB63D" = { name = "msg_in_this_bandit", comment = "in this bandit." }
+"0xB672" = { name = "msg_evil_gao_qiu_b672", comment = "Evil Gao Qiu." }
+"0xB69B" = { name = "msg_a_hero_as_him", comment = "a hero as him." }
+"0xB6CD" = { name = "msg_evil_gao_qiu_b6cd", comment = "Evil Gao Qiu!" }
+"0xB6F8" = { name = "msg_this_one", comment = "this one...." }
+"0xB798" = { name = "msg_indeed", comment = "indeed." }
+"0xB7C2" = { name = "msg_they_will_become", comment = "they will become!" }
+"0xB7F0" = { name = "msg_prepare_for_war", comment = "Prepare for war!" }
+"0xB83D" = { name = "msg_empire_s_wealth", comment = "Empire's wealth." }
+"0xB869" = { name = "msg_on_the_northern_borders", comment = "on the northern borders." }
+"0xB8B3" = { name = "msg_all_is_lost", comment = "All is lost!" }
+"0xB96D" = { name = "msg_imperial_edict", comment = "Imperial Edict." }
+"0xB98C" = { name = "msg_received_the_imperial_edict", comment = "received the Imperial Edict." }
+"0xBA02" = { name = "msg_to_evil_gao_qiu", comment = "to Evil Gao Qiu." }
+"0xBA13" = { name = "msg_gold", comment = "gold" }
+"0xBA18" = { name = "msg_food", comment = "food" }
+"0xBA76" = { name = "msg_of_evil_gao_qiu", comment = "of Evil Gao Qiu!" }
+"0xBAC7" = { name = "msg_everyone_is_dancing", comment = "Everyone is dancing!" }
+"0xBAFA" = { name = "msg_has_blocked_the_roads", comment = "has blocked the roads." }
+"0xBB31" = { name = "msg_the_flood_waters_are_rising", comment = "The flood waters are rising!" }
+"0xBB75" = { name = "msg_the_people_are_dying", comment = "The people are dying!" }
+"0xBBBF" = { name = "msg_something_must_be_done", comment = "Something must be done!" }
+"0xBC0B" = { name = "msg_something_must_be_done_bc0b", comment = "Something must be done!" }
+"0xBC23" = { name = "msg_wolve", comment = "wolve" }
+"0xBC61" = { name = "msg_recruit", comment = "Recruit" }
+"0xBC6B" = { name = "msg_please_recruit_me", comment = "Please recruit me!" }
+"0xBCCE" = { name = "msg_joined_your_band", comment = "joined your band." }
+"0xBCFD" = { name = "msg_home_in_shame", comment = "home in shame." }
+"0xBD37" = { name = "msg_apprehended_by_evil_gao_qiu", comment = "apprehended by Evil Gao Qiu!" }
+
+[prg.bank16]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB455" = { name = "msg_good_example", comment = "good example." }
+"0xB474" = { name = "msg_beyond_doubt", comment = "beyond doubt." }
+"0xB492" = { name = "msg_only_hope", comment = "only hope." }
+"0xB4C0" = { name = "msg_i_can_do", comment = "I can do!" }
+"0xB4FC" = { name = "msg_choice_do_i", comment = "choice do I?" }
+"0xB509" = { name = "msg_if_i_gotta", comment = "If I gotta...." }
+"0xB529" = { name = "msg_i_ll_try", comment = "I'll try...." }
+"0xB544" = { name = "msg_called_for", comment = "called for." }
+"0xB560" = { name = "msg_to_work_now", comment = "to work now." }
+"0xB578" = { name = "msg_enough_today", comment = "enough today." }
+"0xB594" = { name = "msg_tired", comment = "tired." }
+"0xB5AD" = { name = "msg_i_m_tired", comment = "I'm tired." }
+"0xB5C5" = { name = "msg_take_a_break", comment = "take a break." }
+"0xB5E0" = { name = "msg_feast_instead", comment = "feast instead!" }
+"0xB5FF" = { name = "msg_today", comment = "today." }
+"0xB606" = { name = "msg_i_m_dog_tired", comment = "I'm dog-tired." }
+"0xB622" = { name = "msg_tired_of_this", comment = "tired of this!" }
+"0xB631" = { name = "msg_you_are_ruthless", comment = "You are ruthless." }
+"0xB654" = { name = "msg_the_impossible", comment = "the impossible." }
+"0xB670" = { name = "msg_myself_too_hard", comment = "myself too hard." }
+"0xB68F" = { name = "msg_another_inch", comment = "another inch...." }
+"0xB6CF" = { name = "msg_i_m_exhausted", comment = "I'm exhausted!" }
+"0xB6EE" = { name = "msg_overwork_myself", comment = "overwork myself!" }
+"0xB6FF" = { name = "msg_forget_it", comment = "Forget it!" }
+"0xB70A" = { name = "msg_uh_uh_no_way", comment = "Uh-uh, no way!" }
+"0xB763" = { name = "msg_out_your_orders", comment = "out your orders." }
+"0xB784" = { name = "msg_to_do_my_best", comment = "to do my best." }
+"0xB7A4" = { name = "msg_my_brother", comment = "my brother!" }
+"0xB7BA" = { name = "msg_prowess", comment = "prowess!" }
+"0xB7D3" = { name = "msg_last", comment = "last!" }
+"0xB7F7" = { name = "msg_right_away", comment = "Right away!" }
+"0xB811" = { name = "msg_what_i_can_do", comment = "what I can do!" }
+"0xB82C" = { name = "msg_i_got_it", comment = "I got it!" }
+"0xB85D" = { name = "msg_not_the_best", comment = "not the best!" }
+"0xB877" = { name = "msg_my_rest", comment = "my rest." }
+"0xB88F" = { name = "msg_heroes_tire", comment = "heroes tire." }
+"0xB8A8" = { name = "msg_tired_but", comment = "tired, but...." }
+"0xB8C6" = { name = "msg_have_the_energy", comment = "have the energy." }
+"0xB8E1" = { name = "msg_useless", comment = "useless." }
+"0xB8F9" = { name = "msg_in_your_way", comment = "in your way." }
+"0xB917" = { name = "msg_you", comment = "you." }
+"0xB92D" = { name = "msg_do_that", comment = "do that?" }
+"0xB944" = { name = "msg_for_me", comment = "for me!" }
+"0xB95B" = { name = "msg_rest_and_soon", comment = "rest, and soon!" }
+"0xB989" = { name = "msg_better", comment = "better." }
+"0xB9A0" = { name = "msg_to_move", comment = "to move." }
+"0xB9B9" = { name = "msg_can_work_at_all", comment = "can work at all." }
+"0xB9D5" = { name = "msg_anything", comment = "anything!" }
+"0xB9DF" = { name = "msg_i_m_resting", comment = "I'm resting!" }
+"0xB9FA" = { name = "msg_destroy_me", comment = "destroy me?" }
+"0xBA41" = { name = "msg_door", comment = "door!" }
+"0xBA4D" = { name = "msg_well_i_ll_try", comment = "Well, I'll try." }
+"0xBA68" = { name = "msg_headache", comment = "headache." }
+"0xBA72" = { name = "msg_sigh", comment = "Sigh...." }
+"0xBAAA" = { name = "msg_treat_a_lady", comment = "treat a lady!" }
+"0xBAB8" = { name = "msg_please_stop_it", comment = "Please stop it!" }
+"0xBAC8" = { name = "msg_has_refused", comment = "%s has refused." }
+"0xBADF" = { name = "msg_refused", comment = "refused." }
+"0xBAEE" = { name = "msg_too_tired", comment = "too tired." }
+"0xBB03" = { name = "msg_tired_bb03", comment = "tired." }
+"0xBB42" = { name = "msg_fight", comment = "Fight" }
+"0xBB48" = { name = "msg_service", comment = "Service" }
+"0xBB50" = { name = "msg_make", comment = "Make" }
+"0xBB55" = { name = "msg_move", comment = "Move" }
+"0xBB5A" = { name = "msg_ally", comment = "Ally" }
+"0xBB5F" = { name = "msg_travel", comment = "Travel" }
+"0xBB66" = { name = "msg_solicit", comment = "Solicit" }
+"0xBB6E" = { name = "msg_hunt", comment = "Hunt" }
+"0xBB73" = { name = "msg_heroes", comment = "Heroes" }
+"0xBB7A" = { name = "msg_organize", comment = "Organize" }
+"0xBB83" = { name = "msg_train", comment = "Train" }
+"0xBB89" = { name = "msg_feast", comment = "Feast" }
+"0xBB8F" = { name = "msg_rest", comment = "Rest" }
+"0xBB94" = { name = "msg_give", comment = "Give" }
+"0xBB99" = { name = "msg_view", comment = "View" }
+"0xBB9E" = { name = "msg_other", comment = "Other" }
+"0xBBA4" = { name = "msg_debug", comment = "Debug" }
+"0xBBB2" = { name = "msg_beasts", comment = "Beasts" }
+"0xBBBF" = { name = "msg_flood", comment = "Flood" }
+"0xBBC5" = { name = "msg_farm", comment = "Farm" }
+"0xBBCA" = { name = "msg_build", comment = "Build" }
+"0xBBD4" = { name = "msg_ships", comment = "Ships" }
+"0xBBDA" = { name = "msg_weapons", comment = "Weapons" }
+"0xBBE8" = { name = "msg_hero", comment = "Hero" }
+"0xBBED" = { name = "msg_supplies", comment = "Supplies" }
+"0xBBF6" = { name = "msg_to_exile", comment = "To Exile" }
+"0xBC03" = { name = "msg_treaty", comment = "Treaty" }
+"0xBC0A" = { name = "msg_invite", comment = "Invite" }
+"0xBC15" = { name = "msg_gold", comment = "Gold" }
+"0xBC1A" = { name = "msg_metal", comment = "Metal" }
+"0xBC24" = { name = "msg_food", comment = "Food" }
+"0xBC35" = { name = "msg_brother", comment = "Brother" }
+"0xBC3D" = { name = "msg_exile", comment = "Exile" }
+"0xBC43" = { name = "msg_promote", comment = "Promote" }
+"0xBC4B" = { name = "msg_orders", comment = "Orders" }
+"0xBC58" = { name = "msg_hire_men", comment = "Hire Men" }
+"0xBC61" = { name = "msg_give_men", comment = "Give Men" }
+"0xBC6A" = { name = "msg_ships_bc6a", comment = "Ships" }
+"0xBC74" = { name = "msg_citizens", comment = "Citizens" }
+"0xBC7D" = { name = "msg_hero_bc7d", comment = "Hero" }
+"0xBC8A" = { name = "msg_home", comment = "Home" }
+"0xBC8F" = { name = "msg_other_bc8f", comment = "Other" }
+"0xBC95" = { name = "msg_domain", comment = "Domain" }
+"0xBC9C" = { name = "msg_allies", comment = "Allies" }
+"0xBCB3" = { name = "msg_hero_bcb3", comment = "Hero" }
+"0xBCB8" = { name = "msg_people", comment = "People" }
+"0xBCBF" = { name = "msg_exile_bcbf", comment = "Exile" }
+"0xBCC5" = { name = "msg_h_list", comment = "H. List" }
+"0xBCCD" = { name = "msg_p_list", comment = "P. List" }
+"0xBCD5" = { name = "msg_e_list", comment = "E. List" }
+"0xBCDD" = { name = "msg_data", comment = "Data" }
+"0xBCE2" = { name = "msg_other_bce2", comment = "Other" }
+"0xBCF4" = { name = "msg_flee", comment = "Flee" }
+"0xBCF9" = { name = "msg_recruit", comment = "Recruit" }
+"0xBD01" = { name = "msg_settle", comment = "Settle" }
+"0xBD08" = { name = "msg_rest_bd08", comment = "Rest" }
+"0xBD0D" = { name = "msg_view_bd0d", comment = "View" }
+"0xBD12" = { name = "msg_other_bd12", comment = "Other" }
+"0xBD54" = { name = "msg_attack", comment = "Attack" }
+"0xBD5B" = { name = "msg_give_to", comment = "Give to" }
+"0xBD63" = { name = "msg_view_bd63", comment = "View" }
+"0xBD68" = { name = "msg_move_from", comment = "Move from" }
+"0xBD72" = { name = "msg_move_to", comment = "Move to" }
+"0xBDAC" = { name = "msg_9_which_prefecture", comment = "*9<%s which prefecture?" }
+"0xBDCC" = { name = "msg_spring", comment = "Spring" }
+"0xBDD3" = { name = "msg_summer", comment = "Summer" }
+"0xBDDA" = { name = "msg_fall", comment = "Fall" }
+"0xBDDF" = { name = "msg_winter", comment = "Winter" }
+
+[prg.bank17]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xB1E7" = { name = "msg_7elcome", comment = "7ELCOME" }
+"0xB1F0" = { name = "msg_2ain", comment = "2AIN" }
+"0xB202" = { name = "msg_ade", comment = "*ADE" }
+"0xB20B" = { name = "msg_hin", comment = "#HIN" }
+"0xB21D" = { name = "msg_reat", comment = "'REAT" }
+"0xB226" = { name = "msg_ntellect", comment = ")NTELLECT" }
+"0xB238" = { name = "msg_loud", comment = "#LOUD" }
+"0xB241" = { name = "msg_ragon", comment = "$RAGON" }
+"0xB253" = { name = "msg_reat_b253", comment = "'REAT" }
+"0xB25C" = { name = "msg_3word", comment = "3WORD" }
+"0xB26E" = { name = "msg_eopard", comment = ",EOPARD" }
+"0xB277" = { name = "msg_eaded", comment = "(EADED" }
+"0xB289" = { name = "msg_4hunder", comment = "4HUNDER" }
+"0xB292" = { name = "msg_3park", comment = "3PARK" }
+"0xB2A4" = { name = "msg_ouble", comment = "$OUBLE" }
+"0xB2AD" = { name = "msg_lubs", comment = "#LUBS" }
+"0xB2BF" = { name = "msg_ittle", comment = ",ITTLE" }
+"0xB2CB" = { name = "msg_uang", comment = "'UANG" }
+"0xB2DA" = { name = "msg_3mall", comment = "3MALL" }
+"0xB2E3" = { name = "msg_7hirlwind", comment = "7HIRLWIND" }
+"0xB2F5" = { name = "msg_old", comment = "'OLD" }
+"0xB2FE" = { name = "msg_agle", comment = "%AGLE" }
+"0xB310" = { name = "msg_eautiful_eard", comment = "'EAUTIFUL'EARD" }
+"0xB32B" = { name = "msg_4attooed", comment = "4ATTOOED" }
+"0xB334" = { name = "msg_0riest", comment = "0RIEST" }
+"0xB346" = { name = "msg_airy", comment = "(AIRY" }
+"0xB34F" = { name = "msg_0riest_b34f", comment = "0RIEST" }
+"0xB36A" = { name = "msg_3pears", comment = "3PEARS" }
+"0xB37C" = { name = "msg_3tone", comment = "3TONE" }
+"0xB385" = { name = "msg_4hrower", comment = "4HROWER" }
+"0xB397" = { name = "msg_lue", comment = "'LUE" }
+"0xB39C" = { name = "msg_ace_east", comment = "&ACE'EAST" }
+"0xB3B2" = { name = "msg_olden", comment = "'OLDEN" }
+"0xB3BB" = { name = "msg_3word_b3bb", comment = "3WORD" }
+"0xB3CD" = { name = "msg_3wift", comment = "3WIFT" }
+"0xB3D6" = { name = "msg_6anguard", comment = "6ANGUARD" }
+"0xB3E8" = { name = "msg_agic", comment = "-AGIC" }
+"0xB3F1" = { name = "msg_essenger", comment = "-ESSENGER" }
+"0xB407" = { name = "msg_aned_emon", comment = "-ANED$EMON" }
+"0xB41E" = { name = "msg_lack", comment = "'LACK" }
+"0xB427" = { name = "msg_7hirlwind_b427", comment = "7HIRLWIND" }
+"0xB439" = { name = "msg_ine", comment = ".INE" }
+"0xB442" = { name = "msg_ragons", comment = "$RAGONS" }
+"0xB454" = { name = "msg_3tayed", comment = "3TAYED" }
+"0xB460" = { name = "msg_one", comment = ".ONE" }
+"0xB46F" = { name = "msg_7inged", comment = "7INGED" }
+"0xB478" = { name = "msg_4iger", comment = "4IGER" }
+"0xB48A" = { name = "msg_2iver", comment = "2IVER" }
+"0xB493" = { name = "msg_ragon_b493", comment = "$RAGON" }
+"0xB4A5" = { name = "msg_3wift_b4a5", comment = "3WIFT" }
+"0xB4AE" = { name = "msg_venger", comment = "!VENGER" }
+"0xB4C0" = { name = "msg_oatman", comment = "'OATMAN" }
+"0xB4DB" = { name = "msg_3hort", comment = "3HORT" }
+"0xB4E4" = { name = "msg_ived", comment = ",IVED" }
+"0xB4F6" = { name = "msg_7hite", comment = "7HITE" }
+"0xB4FF" = { name = "msg_ish", comment = "&ISH" }
+"0xB511" = { name = "msg_ierce", comment = "&IERCE" }
+"0xB51A" = { name = "msg_ing", comment = "+ING" }
+"0xB52C" = { name = "msg_3ick", comment = "3ICK" }
+"0xB535" = { name = "msg_uan", comment = "'UAN" }
+"0xB547" = { name = "msg_eath", comment = "$EATH" }
+"0xB550" = { name = "msg_efier", comment = "$EFIER" }
+"0xB566" = { name = "msg_ead", comment = "(EAD" }
+"0xB56B" = { name = "msg_3nake", comment = "3NAKE" }
+"0xB57D" = { name = "msg_3corpion", comment = "3CORPION" }
+"0xB586" = { name = "msg_4ailed", comment = "4AILED" }
+"0xB598" = { name = "msg_0rodigal", comment = "0RODIGAL" }
+"0xB643" = { name = "msg_0resented", comment = "0RESENTED" }
+
+[prg.bank24]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xA05E" = { name = "msg_inister", comment = "-INISTER" }
+"0xA072" = { name = "msg_agistrate", comment = "-AGISTRATE" }
+"0xA086" = { name = "msg_fficial", comment = "/FFICIAL" }
+"0xA090" = { name = "msg_ood", comment = "'OOD" }
+"0xA09A" = { name = "msg_ellow", comment = "&ELLOW" }
+"0xA0AE" = { name = "msg_hieftain", comment = "#HIEFTAIN" }
+"0xA0C2" = { name = "msg_andit", comment = "'ANDIT" }
+"0xA0CC" = { name = "msg_lder", comment = "%LDER" }
+"0xA0D6" = { name = "msg_rother", comment = "'ROTHER" }
+"0xA0E0" = { name = "msg_9ounger", comment = "9OUNGER" }
+"0xA0EA" = { name = "msg_rother_a0ea", comment = "'ROTHER" }
+"0xA0FE" = { name = "msg_ead", comment = "$EAD" }
+"0xA112" = { name = "msg_riminal", comment = "#RIMINAL" }
+"0xA126" = { name = "msg_0riest", comment = "0RIEST" }
+"0xA13A" = { name = "msg_isherman", comment = "&ISHERMAN" }
+"0xA14E" = { name = "msg_aborer", comment = ",ABORER" }
+"0xA162" = { name = "msg_octor", comment = "$OCTOR" }
+"0xA176" = { name = "msg_erchant", comment = "-ERCHANT" }
+"0xA18A" = { name = "msg_nnkeeper", comment = ")NNKEEPER" }
+"0xA19E" = { name = "msg_rtisan", comment = "!RTISAN" }
+"0xA1B2" = { name = "msg_3cholar", comment = "3CHOLAR" }
+"0xA1C6" = { name = "msg_2ichman", comment = "2ICHMAN" }
+"0xA1DA" = { name = "msg_aster", comment = "-ASTER" }
+"0xA1EE" = { name = "msg_ady", comment = ",ADY" }
+"0xA202" = { name = "msg_ourtesan", comment = "#OURTESAN" }
+"0xA216" = { name = "msg_unter", comment = "(UNTER" }
+"0xA22A" = { name = "msg_7restler", comment = "7RESTLER" }
+"0xA23E" = { name = "msg_fficer", comment = "/FFICER" }
+"0xA252" = { name = "msg_4rader", comment = "4RADER" }
+"0xA266" = { name = "msg_ancer", comment = "$ANCER" }
+"0xA27A" = { name = "msg_7izard", comment = "7IZARD" }
+"0xA28E" = { name = "msg_ully", comment = "'ULLY" }
+"0xA2A2" = { name = "msg_utlaw", comment = "/UTLAW" }
+"0xA2AC" = { name = "msg_lder_a2ac", comment = "%LDER" }
+"0xA2B6" = { name = "msg_3ister", comment = "3ISTER" }
+"0xA2C0" = { name = "msg_9ounger_a2c0", comment = "9OUNGER" }
+"0xA2CA" = { name = "msg_3ister_a2ca", comment = "3ISTER" }
+"0xA2DE" = { name = "msg_0risoner", comment = "0RISONER" }
+"0xA2FC" = { name = "msg_hen", comment = ":HEN" }
+"0xA301" = { name = "msg_ing", comment = "$ING" }
+"0xA30B" = { name = "msg_ian", comment = "*IAN" }
+"0xA310" = { name = "msg_ang", comment = "#ANG" }
+"0xA31A" = { name = "msg_uan", comment = "(UAN" }
+"0xA351" = { name = "msg_ing_a351", comment = "-ING" }
+"0xA35B" = { name = "msg_9uan", comment = "9UAN" }
+"0xA36A" = { name = "msg_1ing", comment = "1ING" }
+"0xA37E" = { name = "msg_eng", comment = "&ENG" }
+"0xA383" = { name = "msg_8iang_an", comment = "8IANG$AN" }
+"0xA397" = { name = "msg_3heng_ong", comment = "3HENG,ONG" }
+"0xA3C9" = { name = "msg_eng_a3c9", comment = "&ENG" }
+"0xA3DD" = { name = "msg_hong_ing", comment = ":HONG*ING" }
+"0xA3E7" = { name = "msg_hao", comment = ":HAO" }
+"0xA3EC" = { name = "msg_3hang", comment = "3HANG" }
+"0xA3F6" = { name = "msg_eng_a3f6", comment = "$ENG" }
+"0xA40A" = { name = "msg_9ing", comment = "9ING" }
+"0xA432" = { name = "msg_8uan", comment = "8UAN" }
+"0xA43C" = { name = "msg_3hou", comment = "3HOU" }
+"0xA446" = { name = "msg_uang", comment = "'UANG" }
+"0xA45A" = { name = "msg_8iang", comment = "8IANG" }
+"0xA464" = { name = "msg_ang_a464", comment = "&ANG" }
+"0xA482" = { name = "msg_ing_a482", comment = "$ING" }
+"0xA48C" = { name = "msg_iang_ing", comment = "*IANG,ING" }
+"0xA4A0" = { name = "msg_iang", comment = "*IANG" }
+"0xA4AA" = { name = "msg_ong", comment = "(ONG" }
+"0xA4D2" = { name = "msg_vil", comment = "%VIL" }
+"0xA4E4" = { name = "msg_4attooed", comment = "4ATTOOED" }
+"0xA4ED" = { name = "msg_0riest_a4ed", comment = "0RIEST" }
+"0xA4F6" = { name = "msg_ine", comment = ".INE" }
+"0xA4FF" = { name = "msg_ragons", comment = "$RAGONS" }
+"0xA508" = { name = "msg_7elcome", comment = "7ELCOME" }
+"0xA511" = { name = "msg_2ain", comment = "2AIN" }
+"0xA51A" = { name = "msg_eopard", comment = ",EOPARD" }
+"0xA523" = { name = "msg_eaded", comment = "(EADED" }
+"0xA52C" = { name = "msg_airy", comment = "(AIRY" }
+"0xA535" = { name = "msg_0riest_a535", comment = "0RIEST" }
+"0xA53E" = { name = "msg_lue", comment = "'LUE" }
+"0xA543" = { name = "msg_ace_east", comment = "&ACE'EAST" }
+"0xA550" = { name = "msg_lack", comment = "'LACK" }
+"0xA559" = { name = "msg_7hirlwind_old", comment = "7HIRLWIND'OLD" }
+"0xA56B" = { name = "msg_agle", comment = "%AGLE" }
+"0xA574" = { name = "msg_2iver", comment = "2IVER" }
+"0xA57D" = { name = "msg_ragon", comment = "$RAGON" }
+"0xA586" = { name = "msg_eavenly", comment = "(EAVENLY" }
+"0xA58F" = { name = "msg_ing_a58f", comment = "+ING" }
+"0xA598" = { name = "msg_7ily", comment = "7ILY" }
+"0xA5A1" = { name = "msg_7arrior", comment = "7ARRIOR" }
+"0xA5AA" = { name = "msg_ive", comment = "&IVE" }
+"0xA5AF" = { name = "msg_ued4iger", comment = "(UED4IGER" }
+"0xA5BC" = { name = "msg_ron", comment = ")RON" }
+"0xA5C5" = { name = "msg_aced", comment = "&ACED" }
+"0xA5CE" = { name = "msg_7ood", comment = "7OOD" }
+"0xA5D7" = { name = "msg_ragon_a5d7", comment = "$RAGON" }
+"0xA5E0" = { name = "msg_emon", comment = "$EMON" }
+"0xA5E9" = { name = "msg_ord", comment = ",ORD" }
+"0xA5F2" = { name = "msg_2obed", comment = "2OBED" }
+"0xA5FB" = { name = "msg_3cholar_a5fb", comment = "3CHOLAR" }
+"0xA608" = { name = "msg_ron_a608", comment = ")RON" }
+"0xA60D" = { name = "msg_0riest_a60d", comment = "0RIEST" }
+"0xA616" = { name = "msg_lder_a616", comment = "%LDER" }
+"0xA61F" = { name = "msg_4iger", comment = "4IGER" }
+"0xA628" = { name = "msg_ragon_a628", comment = "$RAGON" }
+"0xA63A" = { name = "msg_4iger_a63a", comment = "4IGER" }
+"0xA643" = { name = "msg_ighter", comment = "&IGHTER" }
+"0xA64C" = { name = "msg_ittle", comment = ",ITTLE" }
+"0xA658" = { name = "msg_uang_a658", comment = "'UANG" }
+"0xA65E" = { name = "msg_reat", comment = "'REAT" }
+"0xA667" = { name = "msg_3word", comment = "3WORD" }
+"0xA670" = { name = "msg_4hunder", comment = "4HUNDER" }
+"0xA679" = { name = "msg_3park", comment = "3PARK" }
+"0xA682" = { name = "msg_hief", comment = "#HIEF" }
+"0xA68B" = { name = "msg_dvisor", comment = "!DVISOR" }
+"0xA694" = { name = "msg_rrow", comment = "!RROW" }
+"0xA69D" = { name = "msg_eauty", comment = "'EAUTY" }
+"0xA6AF" = { name = "msg_ountain", comment = "-OUNTAIN" }
+"0xA6BC" = { name = "msg_2ice", comment = "2ICE" }
+"0xA6C1" = { name = "msg_3talks", comment = "3TALKS" }
+"0xA6CA" = { name = "msg_attle", comment = "'ATTLE" }
+"0xA6DC" = { name = "msg_ron_a6dc", comment = ")RON" }
+"0xA6E5" = { name = "msg_3taff", comment = "3TAFF" }
+"0xA6EE" = { name = "msg_3tone", comment = "3TONE" }
+"0xA6F7" = { name = "msg_4hrower", comment = "4HROWER" }
+"0xA700" = { name = "msg_light", comment = "&LIGHT" }
+"0xA709" = { name = "msg_emon_a709", comment = "$EMON" }
+"0xA71B" = { name = "msg_ammer", comment = "(AMMER" }
+"0xA724" = { name = "msg_3mall", comment = "3MALL" }
+"0xA72D" = { name = "msg_7hirlwind_reat", comment = "7HIRLWIND'REAT" }
+"0xA73F" = { name = "msg_ntellect_ade", comment = ")NTELLECT*ADE" }
+"0xA751" = { name = "msg_hin", comment = "#HIN" }
+"0xA75A" = { name = "msg_0rodigal", comment = "0RODIGAL" }
+"0xA76C" = { name = "msg_old", comment = "'OLD" }
+"0xA775" = { name = "msg_eeper", comment = "+EEPER" }
+"0xA787" = { name = "msg_3pears", comment = "3PEARS" }
+"0xA790" = { name = "msg_iamond", comment = "$IAMOND" }
+"0xA799" = { name = "msg_ight", comment = ",IGHT" }
+"0xA7AB" = { name = "msg_eader", comment = ",EADER" }
+"0xA7B8" = { name = "msg_oot", comment = "&OOT" }
+"0xA7BD" = { name = "msg_3nake", comment = "3NAKE" }
+"0xA7C6" = { name = "msg_lying", comment = "&LYING" }
+"0xA7D8" = { name = "msg_3ick", comment = "3ICK" }
+"0xA7E1" = { name = "msg_7arrior_a7e1", comment = "7ARRIOR" }
+"0xA7EA" = { name = "msg_vory", comment = ")VORY" }
+"0xA7FC" = { name = "msg_3wift", comment = "3WIFT" }
+"0xA805" = { name = "msg_6anguard", comment = "6ANGUARD" }
+"0xA80E" = { name = "msg_4iger_a80e", comment = "4IGER" }
+"0xA820" = { name = "msg_eautiful_eard", comment = "'EAUTIFUL'EARD" }
+"0xA832" = { name = "msg_ountain_a832", comment = "-OUNTAIN" }
+"0xA83B" = { name = "msg_ord_a83b", comment = ",ORD" }
+"0xA844" = { name = "msg_mmortal", comment = ")MMORTAL" }
+"0xA856" = { name = "msg_ron_a856", comment = ")RON" }
+"0xA85B" = { name = "msg_law_wl", comment = "#LAW/WL" }
+"0xA868" = { name = "msg_aceless", comment = "&ACELESS" }
+"0xA87A" = { name = "msg_loud", comment = "#LOUD" }
+"0xA883" = { name = "msg_ragon_a883", comment = "$RAGON" }
+"0xA88C" = { name = "msg_xiled", comment = "%XILED" }
+"0xA895" = { name = "msg_ragon_a895", comment = "$RAGON" }
+"0xA89E" = { name = "msg_irst", comment = "&IRST" }
+"0xA8A7" = { name = "msg_rother_a8a7", comment = "'ROTHER" }
+"0xA8B0" = { name = "msg_ire", comment = "&IRE" }
+"0xA8B9" = { name = "msg_7arrior_a8b9", comment = "7ARRIOR" }
+"0xA8C2" = { name = "msg_eopard_a8c2", comment = ",EOPARD" }
+"0xA8CB" = { name = "msg_eneral", comment = "'ENERAL" }
+"0xA8D4" = { name = "msg_3wift_a8d4", comment = "3WIFT" }
+"0xA8DD" = { name = "msg_7ater", comment = "7ATER" }
+"0xA8E6" = { name = "msg_7hite", comment = "7HITE" }
+"0xA8EF" = { name = "msg_ion", comment = ",ION" }
+"0xA8FC" = { name = "msg_orse2ider", comment = "(ORSE2IDER" }
+"0xA90A" = { name = "msg_ion_a90a", comment = ",ION" }
+"0xA913" = { name = "msg_eneral_a913", comment = "'ENERAL" }
+"0xA92E" = { name = "msg_4win", comment = "4WIN" }
+"0xA937" = { name = "msg_aggers", comment = "$AGGERS" }
+"0xA940" = { name = "msg_eavenly_a940", comment = "(EAVENLY" }
+"0xA949" = { name = "msg_6oice", comment = "6OICE" }
+"0xA952" = { name = "msg_7inged", comment = "7INGED" }
+"0xA95B" = { name = "msg_4iger_a95b", comment = "4IGER" }
+"0xA964" = { name = "msg_2iver_a964", comment = "2IVER" }
+"0xA96D" = { name = "msg_3ide", comment = "3IDE" }
+"0xA972" = { name = "msg_ing_lue", comment = "+ING'LUE" }
+"0xA97F" = { name = "msg_4iger_a97f", comment = "4IGER" }
+"0xA988" = { name = "msg_4riple", comment = "4RIPLE" }
+"0xA991" = { name = "msg_lades", comment = "'LADES" }
+"0xA99A" = { name = "msg_rrow_a99a", comment = "!RROW" }
+"0xA9A3" = { name = "msg_3pear", comment = "3PEAR" }
+"0xA9AC" = { name = "msg_oatman", comment = "'OATMAN" }
+"0xA9BE" = { name = "msg_irst_a9be", comment = "&IRST" }
+"0xA9C7" = { name = "msg_attle_a9c7", comment = "'ATTLE" }
+"0xA9D0" = { name = "msg_olden", comment = "'OLDEN" }
+"0xA9D9" = { name = "msg_3word_a9d9", comment = "3WORD" }
+"0xA9EB" = { name = "msg_rother_a9eb", comment = "'ROTHER" }
+"0xA9F4" = { name = "msg_ouble", comment = "$OUBLE" }
+"0xA9FD" = { name = "msg_lubs", comment = "#LUBS" }
+"0xAA0F" = { name = "msg_4iger_aa0f", comment = "4IGER" }
+"0xAA21" = { name = "msg_inth", comment = ".INTH" }
+"0xAA2A" = { name = "msg_3ick_aa2a", comment = "3ICK" }
+"0xAA33" = { name = "msg_uan_aa33", comment = "'UAN" }
+"0xAA3C" = { name = "msg_ittle_aa3c", comment = ",ITTLE" }
+"0xAA45" = { name = "msg_rother_aa45", comment = "'ROTHER" }
+"0xAA52" = { name = "msg_ire_aa52", comment = "&IRE" }
+"0xAA64" = { name = "msg_men", comment = "/MEN" }
+"0xAA69" = { name = "msg_row", comment = "#ROW" }
+"0xAA72" = { name = "msg_7ise", comment = "7ISE" }
+"0xAA7B" = { name = "msg_inister_aa7b", comment = "-INISTER" }
+"0xAA84" = { name = "msg_0ole", comment = "0OLE" }
+"0xAA8D" = { name = "msg_rmed", comment = "!RMED" }
+"0xAA96" = { name = "msg_3plit", comment = "3PLIT" }
+"0xAA9F" = { name = "msg_3pear_aa9f", comment = "3PEAR" }
+"0xAAA8" = { name = "msg_ittle_aaa8", comment = ",ITTLE" }
+"0xAAB1" = { name = "msg_9ang", comment = "9ANG" }
+"0xAABA" = { name = "msg_7ater_aaba", comment = "7ATER" }
+"0xAAC3" = { name = "msg_3nake_aac3", comment = "3NAKE" }
+"0xAACC" = { name = "msg_5nlucky", comment = "5NLUCKY" }
+"0xAAD5" = { name = "msg_rcher", comment = "!RCHER" }
+"0xAADE" = { name = "msg_eath", comment = "$EATH" }
+"0xAAE7" = { name = "msg_efier", comment = "$EFIER" }
+"0xAAF0" = { name = "msg_any", comment = "-ANY" }
+"0xAAF9" = { name = "msg_6ictories_agic", comment = "6ICTORIES-AGIC" }
+"0xAB0B" = { name = "msg_essenger2ed", comment = "-ESSENGER2ED" }
+"0xAB1D" = { name = "msg_oustache2iver", comment = "-OUSTACHE2IVER" }
+"0xAB2F" = { name = "msg_aster_ab2f", comment = "-ASTER" }
+"0xAB38" = { name = "msg_ike", comment = ",IKE" }
+"0xAB4A" = { name = "msg_esser", comment = ",ESSER" }
+"0xAB53" = { name = "msg_uke", comment = "$UKE" }
+"0xAB5C" = { name = "msg_2uler", comment = "2ULER" }
+"0xAB65" = { name = "msg_rmies", comment = "!RMIES" }
+"0xAB77" = { name = "msg_eneral_ab77", comment = "'ENERAL" }
+"0xAB89" = { name = "msg_3age", comment = "3AGE" }
+"0xAB92" = { name = "msg_warf", comment = "$WARF" }
+"0xAB9B" = { name = "msg_4iger_ab9b", comment = "4IGER" }
+"0xABA4" = { name = "msg_ourth", comment = "&OURTH" }
+"0xABAD" = { name = "msg_4iger_abad", comment = "4IGER" }
+"0xABB6" = { name = "msg_7hite_abb6", comment = "7HITE" }
+"0xABBF" = { name = "msg_ish", comment = "&ISH" }
+"0xABC8" = { name = "msg_rescent", comment = "#RESCENT" }
+"0xABD1" = { name = "msg_3pear_abd1", comment = "3PEAR" }
+"0xABE3" = { name = "msg_nife", comment = "+NIFE" }
+"0xABEC" = { name = "msg_omely", comment = "(OMELY" }
+"0xABF5" = { name = "msg_0rince", comment = "0RINCE" }
+"0xABFE" = { name = "msg_ifth", comment = "&IFTH" }
+"0xAC07" = { name = "msg_4iger_ac07", comment = "4IGER" }
+"0xAC10" = { name = "msg_7ater_ac10", comment = "7ATER" }
+"0xAC19" = { name = "msg_east", comment = "'EAST" }
+"0xAC26" = { name = "msg_air", comment = "(AIR" }
+"0xAC2B" = { name = "msg_ragon_ac2b", comment = "$RAGON" }
+"0xAC38" = { name = "msg_orn", comment = "(ORN" }
+"0xAC3D" = { name = "msg_ragon_ac3d", comment = "$RAGON" }
+"0xAC46" = { name = "msg_rrow_ac46", comment = "!RROW" }
+"0xAC4F" = { name = "msg_4iger_ac4f", comment = "4IGER" }
+"0xAC58" = { name = "msg_4igress", comment = "4IGRESS" }
+"0xAC73" = { name = "msg_7hiskers", comment = "7HISKERS" }
+"0xAC7C" = { name = "msg_3harp", comment = "3HARP" }
+"0xAC85" = { name = "msg_4ongue", comment = "4ONGUE" }
+"0xAC8E" = { name = "msg_4yrant", comment = "4YRANT" }
+"0xAC97" = { name = "msg_ing_ac97", comment = "+ING" }
+"0xACA4" = { name = "msg_aned_emon", comment = "-ANED$EMON" }
+"0xACB2" = { name = "msg_3tayed", comment = "3TAYED" }
+"0xACBE" = { name = "msg_one", comment = ".ONE" }
+"0xACC4" = { name = "msg_7ounded", comment = "7OUNDED" }
+"0xACCD" = { name = "msg_4iger_accd", comment = "4IGER" }
+"0xACD6" = { name = "msg_oble", comment = ".OBLE" }
+"0xACDF" = { name = "msg_inister_acdf", comment = "-INISTER" }
+"0xACE8" = { name = "msg_9ellow", comment = "9ELLOW" }
+"0xACF1" = { name = "msg_ace", comment = "&ACE" }
+"0xACFA" = { name = "msg_urricane_ye", comment = "(URRICANE%YE" }
+"0xAD0C" = { name = "msg_olden_ad0c", comment = "'OLDEN" }
+"0xAD15" = { name = "msg_4assels", comment = "4ASSELS" }
+"0xAD1E" = { name = "msg_agle_ad1e", comment = "%AGLE" }
+"0xAD27" = { name = "msg_louds", comment = "#LOUDS" }
+"0xAD30" = { name = "msg_hief_ad30", comment = "#HIEF" }
+"0xAD39" = { name = "msg_aoler", comment = "'AOLER" }
+"0xAD42" = { name = "msg_ave", comment = "#AVE" }
+"0xAD4B" = { name = "msg_rocodile_ardener", comment = "#ROCODILE'ARDENER" }
+"0xAD6F" = { name = "msg_0illar", comment = "0ILLAR" }
+"0xAD78" = { name = "msg_ittle_ad78", comment = ",ITTLE" }
+"0xAD81" = { name = "msg_udge", comment = "*UDGE" }
+"0xAD8A" = { name = "msg_3potted", comment = "3POTTED" }
+"0xAD93" = { name = "msg_3nake_ad93", comment = "3NAKE" }
+"0xAD9C" = { name = "msg_4hird", comment = "4HIRD" }
+"0xADA5" = { name = "msg_4iger_ada5", comment = "4IGER" }
+"0xADAE" = { name = "msg_ierce", comment = "&IERCE" }
+"0xADB7" = { name = "msg_ing_adb7", comment = "+ING" }
+"0xADC9" = { name = "msg_eaven", comment = "(EAVEN" }
+"0xADD2" = { name = "msg_agic", comment = "-AGIC" }
+"0xADDB" = { name = "msg_lautist", comment = "&LAUTIST" }
+"0xADE4" = { name = "msg_one_ade4", comment = ",ONE" }
+"0xADED" = { name = "msg_ire_aded", comment = "&IRE" }
+"0xADF6" = { name = "msg_esser_adf6", comment = ",ESSER" }
+"0xAE08" = { name = "msg_ron_ae08", comment = ")RON" }
+"0xAE11" = { name = "msg_4urtle", comment = "4URTLE" }
+"0xAE1A" = { name = "msg_3pot", comment = "3POT" }
+"0xAE1F" = { name = "msg_eck4iger", comment = ".ECK4IGER" }
+"0xAE2C" = { name = "msg_opper", comment = "#OPPER" }
+"0xAE35" = { name = "msg_ell", comment = "'ELL" }
+"0xAE3E" = { name = "msg_0hoenix", comment = "0HOENIX" }
+"0xAE50" = { name = "msg_ittle_ae50", comment = ",ITTLE" }
+"0xAE59" = { name = "msg_3tar", comment = "3TAR" }
+"0xAE62" = { name = "msg_4hird_ae62", comment = "4HIRD" }
+"0xAE6B" = { name = "msg_rother_ae6b", comment = "'ROTHER" }
+"0xAE74" = { name = "msg_lowing", comment = "'LOWING" }
+"0xAE7D" = { name = "msg_loud_ae7d", comment = "#LOUD" }
+"0xAE86" = { name = "msg_emon_ae86", comment = "$EMON" }
+"0xAE8F" = { name = "msg_ask", comment = "-ASK" }
+"0xAE9C" = { name = "msg_ald", comment = "'ALD" }
+"0xAEB3" = { name = "msg_3cholar_aeb3", comment = "3CHOLAR" }
+"0xAEBC" = { name = "msg_ittle_aebc", comment = ",ITTLE" }
+"0xAEC9" = { name = "msg_ong_aec9", comment = ":ONG" }
+"0xAECE" = { name = "msg_5nstrung", comment = "5NSTRUNG" }
+"0xAEE4" = { name = "msg_ong_aee4", comment = "'ONG" }
+"0xAEFB" = { name = "msg_ccounts", comment = "!CCOUNTS" }
+"0xAF04" = { name = "msg_arth", comment = "%ARTH" }
+"0xAF16" = { name = "msg_eaven_af16", comment = "(EAVEN" }
+"0xAF1F" = { name = "msg_4hunder_af1f", comment = "4HUNDER" }
+"0xAF28" = { name = "msg_2iver_af28", comment = "2IVER" }
+"0xAF31" = { name = "msg_yster", comment = "/YSTER" }
+"0xAF3A" = { name = "msg_3econd", comment = "3ECOND" }
+"0xAF43" = { name = "msg_rother_af43", comment = "'ROTHER" }
+"0xAF4C" = { name = "msg_ighty", comment = "-IGHTY" }
+"0xAF5E" = { name = "msg_9ang_af5e", comment = "9ANG" }
+"0xAF67" = { name = "msg_ound", comment = "(OUND" }
+"0xAF70" = { name = "msg_auntless_ne", comment = "$AUNTLESS/NE" }
+"0xAF86" = { name = "msg_yed", comment = "%YED" }
+"0xAF8B" = { name = "msg_ion_af8b", comment = ",ION" }
+"0xAF94" = { name = "msg_ron_af94", comment = ")RON" }
+"0xAFA6" = { name = "msg_lder_afa6", comment = "%LDER" }
+"0xAFAF" = { name = "msg_ang_afaf", comment = "$ANG" }
+"0xAFB8" = { name = "msg_7hite_afb8", comment = "7HITE" }
+"0xAFC1" = { name = "msg_4iger_afc1", comment = "4IGER" }
+"0xAFCE" = { name = "msg_3hips", comment = "3HIPS" }
+"0xAFDC" = { name = "msg_agic_afdc", comment = "-AGIC" }
+"0xAFE5" = { name = "msg_0hysician_ragon", comment = "0HYSICIAN$RAGON" }
+"0xAFFA" = { name = "msg_ore", comment = ",ORE" }
+"0xB000" = { name = "msg_erciless", comment = "-ERCILESS" }
+"0xB012" = { name = "msg_3trong", comment = "3TRONG" }
+"0xB01B" = { name = "msg_7inged_b01b", comment = "7INGED" }
+"0xB024" = { name = "msg_ron_b024", comment = ")RON" }
+"0xB02D" = { name = "msg_oose", comment = "'OOSE" }
+"0xB036" = { name = "msg_urly", comment = "#URLY" }
+"0xB03F" = { name = "msg_aired", comment = "(AIRED" }
+"0xB048" = { name = "msg_ron_b048", comment = ")RON" }
+"0xB051" = { name = "msg_7histle", comment = "7HISTLE" }
+"0xB05A" = { name = "msg_ying", comment = "$YING" }
+"0xB063" = { name = "msg_ear", comment = "'EAR" }
+"0xB06C" = { name = "msg_3wift_b06c", comment = "3WIFT" }
+"0xB075" = { name = "msg_venger", comment = "!VENGER" }
+"0xB07E" = { name = "msg_0ale", comment = "0ALE" }
+"0xB087" = { name = "msg_aced_b087", comment = "&ACED" }
+"0xB090" = { name = "msg_3econd_b090", comment = "3ECOND" }
+"0xB099" = { name = "msg_4iger_b099", comment = "4IGER" }
+"0xB0A2" = { name = "msg_eaven_b0a2", comment = "(EAVEN" }
+"0xB0AB" = { name = "msg_3ent", comment = "3ENT" }
+"0xB0BD" = { name = "msg_6anguard_b0bd", comment = "6ANGUARD" }
+"0xB0C6" = { name = "msg_2ustle", comment = "2USTLE" }
+"0xB0D2" = { name = "msg_2eeds", comment = "2EEDS" }
+"0xB0D8" = { name = "msg_eaping", comment = ",EAPING" }
+"0xB0E1" = { name = "msg_4iger_b0e1", comment = "4IGER" }
+"0xB0EA" = { name = "msg_lack_b0ea", comment = "'LACK" }
+"0xB0F3" = { name = "msg_agger", comment = "$AGGER" }
+"0xB0FC" = { name = "msg_olden_b0fc", comment = "'OLDEN" }
+"0xB105" = { name = "msg_yed_b105", comment = "%YED" }
+"0xB10E" = { name = "msg_7hirling", comment = "7HIRLING" }
+"0xB117" = { name = "msg_3pear_b117", comment = "3PEAR" }
+"0xB120" = { name = "msg_ued", comment = "(UED" }
+"0xB129" = { name = "msg_eopard_b129", comment = ",EOPARD" }
+"0xB132" = { name = "msg_3hort", comment = "3HORT" }
+"0xB13B" = { name = "msg_ived", comment = ",IVED" }
+"0xB144" = { name = "msg_eavens", comment = "(EAVENS" }
+"0xB14D" = { name = "msg_uard", comment = "'UARD" }
+"0xB156" = { name = "msg_ornered", comment = "#ORNERED" }
+"0xB15F" = { name = "msg_4iger_b15f", comment = "4IGER" }
+"0xB168" = { name = "msg_4hree", comment = "4HREE" }
+"0xB171" = { name = "msg_yed_b171", comment = "%YED" }
+"0xB17A" = { name = "msg_old_b17a", comment = "'OLD" }
+"0xB17F" = { name = "msg_3pot4iger", comment = "3POT4IGER" }
+"0xB18C" = { name = "msg_3tone_b18c", comment = "3TONE" }
+"0xB195" = { name = "msg_7arrior_b195", comment = "7ARRIOR" }
+"0xB19E" = { name = "msg_0urple", comment = "0URPLE" }
+"0xB1A7" = { name = "msg_earded", comment = "'EARDED" }
+"0xB1B9" = { name = "msg_3ilence", comment = "3ILENCE" }
+"0xB1C2" = { name = "msg_ine_b1c2", comment = ".INE" }
+"0xB1CB" = { name = "msg_4ailed", comment = "4AILED" }
+"0xB1D4" = { name = "msg_9ounger_b1d4", comment = "9OUNGER" }
+"0xB1DD" = { name = "msg_ang_b1dd", comment = "$ANG" }
+"0xB1E6" = { name = "msg_arth_b1e6", comment = "%ARTH" }
+"0xB1EF" = { name = "msg_iant", comment = "'IANT" }
+"0xB1F8" = { name = "msg_agic_b1f8", comment = "-AGIC" }
+"0xB201" = { name = "msg_3cribe", comment = "3CRIBE" }
+"0xB20E" = { name = "msg_ead_b20e", comment = "(EAD" }
+"0xB213" = { name = "msg_3nake_b213", comment = "3NAKE" }
+"0xB21C" = { name = "msg_eaven_b21c", comment = "(EAVEN" }
+"0xB225" = { name = "msg_lyer", comment = "&LYER" }
+"0xB22E" = { name = "msg_2estless", comment = "2ESTLESS" }
+"0xB237" = { name = "msg_ragon_b237", comment = "$RAGON" }
+"0xB240" = { name = "msg_0oison", comment = "0OISON" }
+"0xB249" = { name = "msg_loud_b249", comment = "#LOUD" }
+"0xB252" = { name = "msg_ade", comment = "*ADE" }
+"0xB25B" = { name = "msg_anner", comment = "'ANNER" }
+"0xB264" = { name = "msg_lying_b264", comment = "&LYING" }
+"0xB26D" = { name = "msg_eopard_b26d", comment = ",EOPARD" }
+"0xB276" = { name = "msg_7inged_b276", comment = "7INGED" }
+"0xB27F" = { name = "msg_4iger_b27f", comment = "4IGER" }
+"0xB288" = { name = "msg_ight_b288", comment = "%IGHT" }
+"0xB291" = { name = "msg_rmed_b291", comment = "!RMED" }
+"0xB29A" = { name = "msg_eweled", comment = "*EWELED" }
+"0xB2A3" = { name = "msg_amel", comment = "#AMEL" }
+"0xB2AC" = { name = "msg_isherman_b2ac", comment = "&ISHERMAN" }
+"0xB2BE" = { name = "msg_ade_b2be", comment = "*ADE" }
+"0xB2C7" = { name = "msg_rmor", comment = "!RMOR" }
+"0xB2D0" = { name = "msg_arsh", comment = "-ARSH" }
+"0xB2D9" = { name = "msg_ing_b2d9", comment = "+ING" }
+"0xB2E2" = { name = "msg_3oaring", comment = "3OARING" }
+"0xB2EB" = { name = "msg_agle_b2eb", comment = "%AGLE" }
+"0xB2F4" = { name = "msg_aughing", comment = ",AUGHING" }
+"0xB2FD" = { name = "msg_4iger_b2fd", comment = "4IGER" }
+"0xB306" = { name = "msg_3corpion", comment = "3CORPION" }
+"0xB30F" = { name = "msg_4ailed_b30f", comment = "4AILED" }
+"0xB321" = { name = "msg_4usk", comment = "4USK" }
+"0xB32A" = { name = "msg_9ellow_b32a", comment = "9ELLOW" }
+"0xB333" = { name = "msg_air_b333", comment = "(AIR" }
+"0xB33C" = { name = "msg_ade_b33c", comment = "*ADE" }
+"0xB345" = { name = "msg_rush", comment = "'RUSH" }
+"0xB34E" = { name = "msg_agic_b34e", comment = "-AGIC" }
+"0xB357" = { name = "msg_3hip", comment = "3HIP" }
+"0xB360" = { name = "msg_old_b360", comment = "#OLD" }
+"0xB369" = { name = "msg_looded", comment = "'LOODED" }
+"0xB37B" = { name = "msg_ared", comment = "%ARED" }
+"0xB384" = { name = "msg_3hort_b384", comment = "3HORT" }
+"0xB38D" = { name = "msg_4humbnail_em", comment = "4HUMBNAIL'EM" }
+"0xB39F" = { name = "msg_ragon_b39f", comment = "$RAGON" }
+"0xB3A8" = { name = "msg_ever", comment = ".EVER" }
+"0xB3B1" = { name = "msg_onquered3ingle", comment = "#ONQUERED3INGLE" }
+"0xB3C3" = { name = "msg_lossom", comment = "'LOSSOM" }
+"0xB3CC" = { name = "msg_0ursuing", comment = "0URSUING" }
+"0xB3DE" = { name = "msg_3tar_b3de", comment = "3TAR" }
+"0xB3E7" = { name = "msg_2eader", comment = "2EADER" }
+"0xB3F0" = { name = "msg_airless", comment = "(AIRLESS" }
+"0xB3F9" = { name = "msg_andy", comment = "$ANDY" }
+"0xB406" = { name = "msg_devil", comment = "DEVIL" }
+"0xB414" = { name = "msg_lea", comment = "&LEA" }
+"0xB41F" = { name = "msg_rum", comment = "$RUM" }
+"0xB426" = { name = "msg_ron_b426", comment = ")RON" }
+"0xB42F" = { name = "msg_rmed_b42f", comment = "!RMED" }
+"0xB438" = { name = "msg_unning", comment = "#UNNING" }
+"0xB44A" = { name = "msg_4hrice", comment = "4HRICE" }
+"0xB453" = { name = "msg_7ounded_b453", comment = "7OUNDED" }
+"0xB45C" = { name = "msg_olden_b45c", comment = "'OLDEN" }
+"0xB465" = { name = "msg_aoler_b465", comment = "'AOLER" }
+"0xB46E" = { name = "msg_urricane_awk", comment = "(URRICANE(AWK" }
+"0xB480" = { name = "msg_loud_b480", comment = "#LOUD" }
+"0xB489" = { name = "msg_uardian", comment = "'UARDIAN" }
+"0xB492" = { name = "msg_ost", comment = "-OST" }
+"0xB49B" = { name = "msg_racious", comment = "'RACIOUS" }
+"0xB4A4" = { name = "msg_2aging", comment = "2AGING" }
+"0xB4AD" = { name = "msg_oar", comment = "'OAR" }
+"0xB4B6" = { name = "msg_ragon_b4b6", comment = "$RAGON" }
+"0xB4BF" = { name = "msg_2ider", comment = "2IDER" }
+"0xB4C8" = { name = "msg_enerous", comment = "'ENEROUS" }
+"0xB4DA" = { name = "msg_9oung", comment = "9OUNG" }
+"0xB4E3" = { name = "msg_3cholar_b4e3", comment = "3CHOLAR" }
+"0xB4EC" = { name = "msg_4all", comment = "4ALL" }
+"0xB4F7" = { name = "msg_4ree", comment = "4REE" }
+"0xB4FE" = { name = "msg_3killful", comment = "3KILLFUL" }
+"0xB507" = { name = "msg_lame", comment = "&LAME" }
+"0xB510" = { name = "msg_ively", comment = ",IVELY" }
+"0xB52B" = { name = "msg_7orkhorse3torm", comment = "7ORKHORSE3TORM" }
+"0xB53D" = { name = "msg_loud_b53d", comment = "#LOUD" }
+"0xB546" = { name = "msg_andsome", comment = "(ANDSOME" }
+"0xB54F" = { name = "msg_2ogue", comment = "2OGUE" }
+"0xB558" = { name = "msg_0oisonous", comment = "0OISONOUS" }
+"0xB573" = { name = "msg_ord_b573", comment = ",ORD" }
+"0xB57C" = { name = "msg_3outhern", comment = "3OUTHERN" }
+"0xB585" = { name = "msg_0rince_b585", comment = "0RINCE" }
+"0xB58E" = { name = "msg_lue_b58e", comment = "'LUE" }
+"0xB597" = { name = "msg_looded_b597", comment = "'LOODED" }
+"0xB5A0" = { name = "msg_2abbit", comment = "2ABBIT" }
+"0xB5A9" = { name = "msg_3pearer", comment = "3PEARER" }
+"0xB5B2" = { name = "msg_onorable8i", comment = "(ONORABLE8I" }
+"0xB5C4" = { name = "msg_ofty", comment = ",OFTY" }
+"0xB5CD" = { name = "msg_gre", comment = "/GRE" }
+"0xB5D6" = { name = "msg_lutton", comment = "'LUTTON" }
+"0xB5E8" = { name = "msg_ucky", comment = ",UCKY" }
+"0xB5F1" = { name = "msg_ice", comment = "$ICE" }
+"0xB5FA" = { name = "msg_arefree", comment = "#AREFREE" }
+"0xB60C" = { name = "msg_3tinging", comment = "3TINGING" }
+"0xB627" = { name = "msg_estroyer_old", comment = "$ESTROYER'OLD" }
+"0xB639" = { name = "msg_4iger_b639", comment = "4IGER" }
+"0xB642" = { name = "msg_lack_b642", comment = "'LACK" }
+"0xB64B" = { name = "msg_7ind", comment = "7IND" }
+"0xB658" = { name = "msg_7ater_east", comment = "7ATER'EAST" }
+"0xB66A" = { name = "msg_ord_b66a", comment = ",ORD" }
+"0xB678" = { name = "msg_olden_b678", comment = "'OLDEN" }
+"0xB681" = { name = "msg_otus", comment = ",OTUS" }
+"0xB68A" = { name = "msg_3leeping", comment = "3LEEPING" }
+"0xB693" = { name = "msg_rchid", comment = "/RCHID" }
+"0xB69C" = { name = "msg_ancing", comment = "$ANCING" }
+"0xB6A5" = { name = "msg_lea_b6a5", comment = "&LEA" }
+"0xB6AE" = { name = "msg_3ilver", comment = "3ILVER" }
+"0xB6B7" = { name = "msg_loud_b6b7", comment = "#LOUD" }
+
+[prg.bank27]
+# --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
+"0xA004" = { name = "msg_evil_gao_qiu", comment = "Evil Gao Qiu" }
+"0xA01C" = { name = "msg_tattooed_priest", comment = "Tattooed Priest" }
+"0xA034" = { name = "msg_nine_dragons", comment = "Nine Dragons" }
+"0xA04C" = { name = "msg_welcome_rain", comment = "Welcome Rain" }
+"0xA064" = { name = "msg_leopard_headed", comment = "Leopard Headed" }
+"0xA07C" = { name = "msg_hairy_priest", comment = "Hairy Priest" }
+"0xA094" = { name = "msg_blue_face_beast", comment = "Blue Face Beast" }
+"0xA0AC" = { name = "msg_black_whirlwind", comment = "Black Whirlwind" }
+"0xA0C4" = { name = "msg_bold_eagle", comment = "Bold Eagle" }
+"0xA0DC" = { name = "msg_river_dragon", comment = "River Dragon" }
+"0xA0F4" = { name = "msg_heavenly_king", comment = "Heavenly King" }
+"0xA10C" = { name = "msg_wily_warrior", comment = "Wily Warrior" }
+"0xA124" = { name = "msg_five_hued_tiger", comment = "Five Hued Tiger" }
+"0xA13C" = { name = "msg_iron_faced", comment = "Iron Faced" }
+"0xA154" = { name = "msg_wood_dragon", comment = "Wood Dragon" }
+"0xA16C" = { name = "msg_demon_lord", comment = "Demon Lord" }
+"0xA184" = { name = "msg_robed_scholar", comment = "Robed Scholar" }
+"0xA19C" = { name = "msg_raw_iron_priest", comment = "Raw Iron Priest" }
+"0xA1B4" = { name = "msg_elder_tiger", comment = "Elder Tiger" }
+"0xA1CC" = { name = "msg_dragon_zhu", comment = "Dragon Zhu" }
+"0xA1E4" = { name = "msg_tiger_fighter", comment = "Tiger Fighter" }
+"0xA1FC" = { name = "msg_little_li_guang", comment = "Little Li Guang" }
+"0xA214" = { name = "msg_great_sword", comment = "Great Sword" }
+"0xA22C" = { name = "msg_thunder_spark", comment = "Thunder Spark" }
+"0xA244" = { name = "msg_chief_advisor", comment = "Chief Advisor" }
+"0xA25C" = { name = "msg_arrow_of_beauty", comment = "Arrow of Beauty" }
+"0xA274" = { name = "msg_tai_mountain", comment = "Tai Mountain" }
+"0xA28C" = { name = "msg_six_rice_stalks", comment = "Six Rice Stalks" }
+"0xA2A4" = { name = "msg_battle_ax", comment = "Battle Ax" }
+"0xA2BC" = { name = "msg_iron_staff", comment = "Iron Staff" }
+"0xA2D4" = { name = "msg_stone_thrower", comment = "Stone Thrower" }
+"0xA2EC" = { name = "msg_flight_demon", comment = "Flight Demon" }
+"0xA304" = { name = "msg_heaven_s_hammer", comment = "Heaven's Hammer" }
+"0xA31C" = { name = "msg_small_whirlwind", comment = "Small Whirlwind" }
+"0xA334" = { name = "msg_great_intellect", comment = "Great Intellect" }
+"0xA34C" = { name = "msg_jade_chin_li", comment = "Jade Chin Li" }
+"0xA364" = { name = "msg_prodigal", comment = "Prodigal" }
+"0xA37C" = { name = "msg_gold_keeper", comment = "Gold Keeper" }
+"0xA394" = { name = "msg_two_spears", comment = "Two Spears" }
+"0xA3AC" = { name = "msg_diamond_light", comment = "Diamond Light" }
+"0xA3C4" = { name = "msg_heaven_s_leader", comment = "Heaven's Leader" }
+"0xA3DC" = { name = "msg_ten_foot_snake", comment = "Ten Foot Snake" }
+"0xA3F4" = { name = "msg_flying_god", comment = "Flying God" }
+"0xA40C" = { name = "msg_sick_warrior", comment = "Sick Warrior" }
+"0xA424" = { name = "msg_ivory_bow", comment = "Ivory Bow" }
+"0xA43C" = { name = "msg_swift_vanguard", comment = "Swift Vanguard" }
+"0xA454" = { name = "msg_tiger_cub_zhu", comment = "Tiger Cub Zhu" }
+"0xA46C" = { name = "msg_beautiful_beard", comment = "Beautiful Beard" }
+"0xA484" = { name = "msg_mountain_lord", comment = "Mountain Lord" }
+"0xA49C" = { name = "msg_immortal_luo", comment = "Immortal Luo" }
+"0xA4B0" = { name = "msg_p_2iron_claw_owl", comment = "=P(2Iron Claw Owl" }
+"0xA4CC" = { name = "msg_faceless", comment = "Faceless" }
+"0xA4E4" = { name = "msg_cloud_dragon", comment = "Cloud Dragon" }
+"0xA4FC" = { name = "msg_exiled_dragon", comment = "Exiled Dragon" }
+"0xA514" = { name = "msg_first_brother", comment = "First Brother" }
+"0xA52C" = { name = "msg_fire_warrior", comment = "Fire Warrior" }
+"0xA544" = { name = "msg_leopard_general", comment = "Leopard General" }
+"0xA55C" = { name = "msg_swift_in_water", comment = "Swift in Water" }
+"0xA574" = { name = "msg_white_lion", comment = "White Lion" }
+"0xA58C" = { name = "msg_red_horse_rider", comment = "Red Horse Rider" }
+"0xA5A4" = { name = "msg_lion_general", comment = "Lion General" }
+"0xA5BC" = { name = "msg_god_of_war", comment = "God of War" }
+"0xA5D4" = { name = "msg_twin_daggers", comment = "Twin Daggers" }
+"0xA5EC" = { name = "msg_heavenly_voice", comment = "Heavenly Voice" }
+"0xA604" = { name = "msg_winged_tiger", comment = "Winged Tiger" }
+"0xA61C" = { name = "msg_river_side_king", comment = "River Side King" }
+"0xA634" = { name = "msg_blue_eye_tiger", comment = "Blue Eye Tiger" }
+"0xA64C" = { name = "msg_triple_blades", comment = "Triple Blades" }
+"0xA664" = { name = "msg_arrow_spear", comment = "Arrow Spear" }
+"0xA67C" = { name = "msg_boatman", comment = "Boatman" }
+"0xA694" = { name = "msg_first_in_battle", comment = "First in Battle" }
+"0xA6AC" = { name = "msg_golden_sword", comment = "Golden Sword" }
+"0xA6C4" = { name = "msg_big_brother", comment = "Big Brother" }
+"0xA6DC" = { name = "msg_double_clubs", comment = "Double Clubs" }
+"0xA6F4" = { name = "msg_zhu_the_tiger", comment = "Zhu the Tiger" }
+"0xA70C" = { name = "msg_cai_the_ninth", comment = "Cai the Ninth" }
+"0xA724" = { name = "msg_sick_guan_suo", comment = "Sick Guan Suo" }
+"0xA73C" = { name = "msg_little_brother", comment = "Little Brother" }
+"0xA754" = { name = "msg_sky_fire", comment = "Sky Fire" }
+"0xA76C" = { name = "msg_ill_omen_crow", comment = "Ill Omen Crow" }
+"0xA784" = { name = "msg_wise_minister", comment = "Wise Minister" }
+"0xA79C" = { name = "msg_pole_armed", comment = "Pole Armed" }
+"0xA7B4" = { name = "msg_split_spear", comment = "Split Spear" }
+"0xA7CC" = { name = "msg_little_yang_ji", comment = "Little Yang Ji" }
+"0xA7E4" = { name = "msg_water_snake", comment = "Water Snake" }
+"0xA7FC" = { name = "msg_unlucky_archer", comment = "Unlucky Archer" }
+"0xA814" = { name = "msg_death_defier", comment = "Death Defier" }
+"0xA82C" = { name = "msg_many_victories", comment = "Many Victories" }
+"0xA844" = { name = "msg_magic_messenger", comment = "Magic Messenger" }
+"0xA85C" = { name = "msg_red_moustache", comment = "Red Moustache" }
+"0xA874" = { name = "msg_river_master", comment = "River Master" }
+"0xA88C" = { name = "msg_like_ren_gui", comment = "Like Ren Gui" }
+"0xA8A4" = { name = "msg_lesser_duke", comment = "Lesser Duke" }
+"0xA8BC" = { name = "msg_ruler_of_armies", comment = "Ruler of Armies" }
+"0xA8D4" = { name = "msg_boy_general", comment = "Boy General" }
+"0xA8EC" = { name = "msg_heaven_s_sage", comment = "Heaven's Sage" }
+"0xA904" = { name = "msg_dwarf_tiger", comment = "Dwarf Tiger" }
+"0xA91C" = { name = "msg_fourth_tiger", comment = "Fourth Tiger" }
+"0xA934" = { name = "msg_white_fish", comment = "White Fish" }
+"0xA94C" = { name = "msg_crescent_spear", comment = "Crescent Spear" }
+"0xA964" = { name = "msg_big_knife", comment = "Big Knife" }
+"0xA97C" = { name = "msg_homely_prince", comment = "Homely Prince" }
+"0xA994" = { name = "msg_fifth_tiger", comment = "Fifth Tiger" }
+"0xA9AC" = { name = "msg_water_beast", comment = "Water Beast" }
+"0xA9C4" = { name = "msg_red_hair_dragon", comment = "Red Hair Dragon" }
+"0xA9DC" = { name = "msg_one_horn_dragon", comment = "One Horn Dragon" }
+"0xA9F4" = { name = "msg_arrow_tiger", comment = "Arrow Tiger" }
+"0xAA0C" = { name = "msg_tigress", comment = "Tigress" }
+"0xAA24" = { name = "msg_lion_s_whiskers", comment = "Lion's Whiskers" }
+"0xAA3C" = { name = "msg_sharp_tongue", comment = "Sharp Tongue" }
+"0xAA53" = { name = "msg_tyrant_king", comment = "#Tyrant King" }
+"0xAA6C" = { name = "msg_red_maned_demon", comment = "Red Maned Demon" }
+"0xAA84" = { name = "msg_stayed_by_none", comment = "Stayed by None" }
+"0xAA9C" = { name = "msg_wounded_tiger", comment = "Wounded Tiger" }
+"0xAAB4" = { name = "msg_noble_minister", comment = "Noble Minister" }
+"0xAACB" = { name = "msg_yellow_face_god", comment = "(Yellow Face God" }
+"0xAAE4" = { name = "msg_hurricane_eye", comment = "Hurricane Eye" }
+"0xAAFC" = { name = "msg_golden_tassels", comment = "Golden Tassels" }
+"0xAB14" = { name = "msg_eagle_in_clouds", comment = "Eagle in Clouds" }
+"0xAB2C" = { name = "msg_chief_gaoler", comment = "Chief Gaoler" }
+"0xAB44" = { name = "msg_cave_crocodile", comment = "Cave Crocodile" }
+"0xAB5C" = { name = "msg_gardener", comment = "Gardener" }
+"0xAB74" = { name = "msg_heaven_s_pillar", comment = "Heaven's Pillar" }
+"0xAB8C" = { name = "msg_little_judge", comment = "Little Judge" }
+"0xABA4" = { name = "msg_spotted_snake", comment = "Spotted Snake" }
+"0xABBC" = { name = "msg_third_tiger", comment = "Third Tiger" }
+"0xABD4" = { name = "msg_fierce_king", comment = "Fierce King" }
+"0xABEC" = { name = "msg_eye_of_heaven", comment = "Eye of Heaven" }
+"0xAC04" = { name = "msg_magic_flautist", comment = "Magic Flautist" }
+"0xAC1C" = { name = "msg_lone_fire", comment = "Lone Fire" }
+"0xAC34" = { name = "msg_lesser_wei_chi", comment = "Lesser Wei Chi" }
+"0xAC4C" = { name = "msg_iron_turtle", comment = "Iron Turtle" }
+"0xAC64" = { name = "msg_spot_neck_tiger", comment = "Spot Neck Tiger" }
+"0xAC7C" = { name = "msg_copper_bell_eye", comment = "Copper Bell Eye" }
+"0xAC94" = { name = "msg_phoenix", comment = "Phoenix" }
+"0xACAC" = { name = "msg_little_star", comment = "Little Star" }
+"0xACC4" = { name = "msg_third_brother", comment = "Third Brother" }
+"0xACDC" = { name = "msg_blowing_cloud", comment = "Blowing Cloud" }
+"0xACF4" = { name = "msg_demon_mask", comment = "Demon Mask" }
+"0xAD0C" = { name = "msg_the_bald", comment = "The Bald" }
+"0xAD24" = { name = "msg_war_scholar", comment = "War Scholar" }
+"0xAD3C" = { name = "msg_little_hui_zong", comment = "Little Hui Zong" }
+"0xAD54" = { name = "msg_unstrung_bow", comment = "Unstrung Bow" }
+"0xAD6C" = { name = "msg_war_gong", comment = "War Gong" }
+"0xAD84" = { name = "msg_god_of_accounts", comment = "God of Accounts" }
+"0xAD9C" = { name = "msg_earth_god", comment = "Earth God" }
+"0xADB4" = { name = "msg_heaven_thunder", comment = "Heaven Thunder" }
+"0xADCC" = { name = "msg_river_oyster", comment = "River Oyster" }
+"0xADE4" = { name = "msg_second_brother", comment = "Second Brother" }
+"0xADFC" = { name = "msg_mighty_ape", comment = "Mighty Ape" }
+"0xAE14" = { name = "msg_yang_tze_hound", comment = "Yang Tze Hound" }
+"0xAE2C" = { name = "msg_dauntless_one", comment = "Dauntless One" }
+"0xAE44" = { name = "msg_red_eyed_lion", comment = "Red Eyed Lion" }
+"0xAE5C" = { name = "msg_iron_fan", comment = "Iron Fan" }
+"0xAE74" = { name = "msg_elder_dang", comment = "Elder Dang" }
+"0xAE8C" = { name = "msg_white_tiger", comment = "White Tiger" }
+"0xAEA4" = { name = "msg_ten_ships", comment = "Ten Ships" }
+"0xAEBC" = { name = "msg_magic_physician", comment = "Magic Physician" }
+"0xAED4" = { name = "msg_dragon_of_lore", comment = "Dragon of Lore" }
+"0xAEEC" = { name = "msg_merciless", comment = "Merciless" }
+"0xAF04" = { name = "msg_strong_winged", comment = "Strong Winged" }
+"0xAF1C" = { name = "msg_iron_goose", comment = "Iron Goose" }
+"0xAF34" = { name = "msg_curly_haired", comment = "Curly Haired" }
+"0xAF4C" = { name = "msg_iron_whistle", comment = "Iron Whistle" }
+"0xAF64" = { name = "msg_dying_bear", comment = "Dying Bear" }
+"0xAF7C" = { name = "msg_swift_avenger", comment = "Swift Avenger" }
+"0xAF94" = { name = "msg_pale_faced", comment = "Pale Faced" }
+"0xAFAC" = { name = "msg_second_tiger", comment = "Second Tiger" }
+"0xAFC4" = { name = "msg_heaven_sent", comment = "Heaven Sent" }
+"0xAFDC" = { name = "msg_gods_vanguard", comment = "Gods' Vanguard" }
+"0xAFF4" = { name = "msg_rustle_of_reeds", comment = "Rustle of Reeds" }
+"0xB00C" = { name = "msg_leaping_tiger", comment = "Leaping Tiger" }
+"0xB024" = { name = "msg_black_dagger", comment = "Black Dagger" }
+"0xB03C" = { name = "msg_golden_eyed_cub", comment = "Golden Eyed Cub" }
+"0xB054" = { name = "msg_whirling_spear", comment = "Whirling Spear" }
+"0xB06C" = { name = "msg_hued_leopard", comment = "Hued Leopard" }
+"0xB084" = { name = "msg_short_lived", comment = "Short Lived" }
+"0xB09C" = { name = "msg_heavens_guard", comment = "Heavens Guard" }
+"0xB0B4" = { name = "msg_cornered_tiger", comment = "Cornered Tiger" }
+"0xB0CC" = { name = "msg_three_eyed", comment = "Three Eyed" }
+"0xB0E4" = { name = "msg_gold_spot_tiger", comment = "Gold Spot Tiger" }
+"0xB0FC" = { name = "msg_stone_warrior", comment = "Stone Warrior" }
+"0xB114" = { name = "msg_purple_bearded", comment = "Purple Bearded" }
+"0xB12C" = { name = "msg_god_of_silence", comment = "God of Silence" }
+"0xB144" = { name = "msg_nine_tailed", comment = "Nine Tailed" }
+"0xB15C" = { name = "msg_younger_dang", comment = "Younger Dang" }
+"0xB174" = { name = "msg_earth_giant", comment = "Earth Giant" }
+"0xB18C" = { name = "msg_magic_scribe", comment = "Magic Scribe" }
+"0xB1A4" = { name = "msg_two_head_snake", comment = "Two Head Snake" }
+"0xB1BC" = { name = "msg_heaven_flyer", comment = "Heaven Flyer" }
+"0xB1D4" = { name = "msg_restless_dragon", comment = "Restless Dragon" }
+"0xB1EC" = { name = "msg_poison_cloud", comment = "Poison Cloud" }
+"0xB204" = { name = "msg_jade_banner", comment = "Jade Banner" }
+"0xB21C" = { name = "msg_flying_leopard", comment = "Flying Leopard" }
+"0xB234" = { name = "msg_winged_tiger_b234", comment = "Winged Tiger" }
+"0xB24C" = { name = "msg_eight_armed_lo", comment = "Eight Armed Lo" }
+"0xB264" = { name = "msg_jeweled_camel", comment = "Jeweled Camel" }
+"0xB27C" = { name = "msg_fisherman", comment = "Fisherman" }
+"0xB294" = { name = "msg_jade_armor", comment = "Jade Armor" }
+"0xB2AC" = { name = "msg_marsh_king", comment = "Marsh King" }
+"0xB2C4" = { name = "msg_soaring_eagle", comment = "Soaring Eagle" }
+"0xB2DC" = { name = "msg_laughing_tiger", comment = "Laughing Tiger" }
+"0xB2F4" = { name = "msg_scorpion_tailed", comment = "Scorpion Tailed" }
+"0xB30C" = { name = "msg_boar_s_tusk", comment = "Boar's Tusk" }
+"0xB324" = { name = "msg_yellow_hair_dog", comment = "Yellow Hair Dog" }
+"0xB33C" = { name = "msg_jade_brush", comment = "Jade Brush" }
+"0xB354" = { name = "msg_magic_ship", comment = "Magic Ship" }
+"0xB36C" = { name = "msg_cold_blooded", comment = "Cold Blooded" }
+"0xB384" = { name = "msg_one_eared", comment = "One Eared" }
+"0xB39C" = { name = "msg_short_thumbnail", comment = "Short Thumbnail" }
+"0xB3B4" = { name = "msg_gem_dragon", comment = "Gem Dragon" }
+"0xB3CC" = { name = "msg_never_conquered", comment = "Never Conquered" }
+"0xB3E4" = { name = "msg_single_blossom", comment = "Single Blossom" }
+"0xB3FC" = { name = "msg_pursuing_god", comment = "Pursuing God" }
+"0xB414" = { name = "msg_star_reader", comment = "Star Reader" }
+"0xB42C" = { name = "msg_hairless_dandy", comment = "Hairless Dandy" }
+"0xB444" = { name = "msg_she_devil", comment = "She-devil" }
+"0xB45C" = { name = "msg_flea_on_a_drum", comment = "Flea on a Drum" }
+"0xB474" = { name = "msg_iron_armed", comment = "Iron Armed" }
+"0xB48C" = { name = "msg_cunning_imp", comment = "Cunning Imp" }
+"0xB4A4" = { name = "msg_thrice_wounded", comment = "Thrice Wounded" }
+"0xB4BC" = { name = "msg_golden_gaoler", comment = "Golden Gaoler" }
+"0xB4D4" = { name = "msg_hurricane_hawk", comment = "Hurricane Hawk" }
+"0xB4EC" = { name = "msg_cloud_guardian", comment = "Cloud Guardian" }
+"0xB504" = { name = "msg_most_gracious", comment = "Most Gracious" }
+"0xB51C" = { name = "msg_raging_boar", comment = "Raging Boar" }
+"0xB534" = { name = "msg_dragon_rider", comment = "Dragon Rider" }
+"0xB54C" = { name = "msg_generous", comment = "Generous" }
+"0xB564" = { name = "msg_young_scholar", comment = "Young Scholar" }
+"0xB57C" = { name = "msg_tall_as_a_tree", comment = "Tall as a Tree" }
+"0xB594" = { name = "msg_skillful_flame", comment = "Skillful Flame" }
+"0xB5AC" = { name = "msg_lively_one", comment = "Lively One" }
+"0xB5C4" = { name = "msg_old_workhorse", comment = "Old Workhorse" }
+"0xB5DC" = { name = "msg_storm_cloud", comment = "Storm Cloud" }
+"0xB5F4" = { name = "msg_handsome_rogue", comment = "Handsome Rogue" }
+"0xB60C" = { name = "msg_poisonous", comment = "Poisonous" }
+"0xB624" = { name = "msg_six_army_lord", comment = "Six Army Lord" }
+"0xB63C" = { name = "msg_southern_prince", comment = "Southern Prince" }
+"0xB654" = { name = "msg_blue_blooded", comment = "Blue Blooded" }
+"0xB66C" = { name = "msg_rabbit_spearer", comment = "Rabbit Spearer" }
+"0xB684" = { name = "msg_honorable_xi", comment = "Honorable Xi" }
+"0xB69C" = { name = "msg_lofty_ogre", comment = "Lofty Ogre" }
+"0xB6B4" = { name = "msg_glutton", comment = "Glutton" }
+"0xB6CC" = { name = "msg_lucky_dice", comment = "Lucky Dice" }
+"0xB6E4" = { name = "msg_carefree_rat", comment = "Carefree Rat" }
+"0xB6FC" = { name = "msg_stinging_bee", comment = "Stinging Bee" }
+"0xB714" = { name = "msg_ram_destroyer", comment = "Ram Destroyer" }
+"0xB72C" = { name = "msg_gold_eye_tiger", comment = "Gold Eye Tiger" }
+"0xB744" = { name = "msg_black_wind", comment = "Black Wind" }
+"0xB75C" = { name = "msg_old_water_beast", comment = "Old Water Beast" }
+"0xB774" = { name = "msg_old_lord_mao", comment = "Old Lord Mao" }
+"0xB78C" = { name = "msg_golden_lotus", comment = "Golden Lotus" }
+"0xB7A4" = { name = "msg_sleeping_orchid", comment = "Sleeping Orchid" }
+"0xB7BC" = { name = "msg_dancing_flea", comment = "Dancing Flea" }
+"0xB7D4" = { name = "msg_silver_cloud", comment = "Silver Cloud" }
+"0xB822" = { name = "msg_zhen_ding", comment = "Zhen Ding" }
+"0xB83D" = { name = "msg_he_jian", comment = "He Jian" }
+"0xB858" = { name = "msg_cang", comment = "Cang" }
+"0xB873" = { name = "msg_huan", comment = "Huan" }
+"0xB8FA" = { name = "msg_da_ming", comment = "Da Ming" }
+"0xB915" = { name = "msg_da_yuan", comment = "Da Yuan" }
+"0xB930" = { name = "msg_yan_an", comment = "Yan An" }
+"0xB94B" = { name = "msg_qing", comment = "Qing" }
+"0xB981" = { name = "msg_feng_xiang", comment = "Feng Xiang" }
+"0xB9B7" = { name = "msg_wei_sheng", comment = "Wei Sheng" }
+"0xB9D2" = { name = "msg_long_de", comment = "Long De" }
+"0xBA3E" = { name = "msg_kai_feng", comment = "Kai Feng" }
+"0xBA59" = { name = "msg_he_nan", comment = "He Nan" }
+"0xBA74" = { name = "msg_he_zhong", comment = "He Zhong" }
+"0xBA8F" = { name = "msg_jing_zhao", comment = "Jing Zhao" }
+"0xBAAA" = { name = "msg_shang", comment = "Shang" }
+"0xBAC5" = { name = "msg_deng", comment = "Deng" }
+"0xBAFB" = { name = "msg_ying", comment = "Ying" }
+"0xBB67" = { name = "msg_xuan", comment = "Xuan" }
+"0xBB82" = { name = "msg_shou", comment = "Shou" }
+"0xBB9D" = { name = "msg_guang", comment = "Guang" }
+"0xBBD3" = { name = "msg_xiang", comment = "Xiang" }
+"0xBBEE" = { name = "msg_fang", comment = "Fang" }
+"0xBC3F" = { name = "msg_ding", comment = "Ding" }
+"0xBC5A" = { name = "msg_jiang_ling", comment = "Jiang Ling" }
+"0xBC90" = { name = "msg_jiang", comment = "Jiang" }
+"0xBCAB" = { name = "msg_hong", comment = "Hong" }
