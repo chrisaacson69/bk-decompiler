@@ -39,6 +39,7 @@ def in_window(b, addr):
 def rom_off(b, addr): return INES + b*0x2000 + (addr - base_of(b))
 
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9 ,.'%!?:;()/&-]{3,}")
+CTRL = {0x1B, 0x0A, 0x01, 0x09}   # ESC-seq, newline, field-sep, tab
 def decode(b, addr):
     """Return (visible_text, longest_word_run) decoding ROM at addr in bank b's window, until NUL."""
     off = rom_off(b, addr)
@@ -50,6 +51,25 @@ def decode(b, addr):
     runs = WORD.findall(vis)
     longest = max(runs, key=len) if runs else ""
     return vis, longest.strip()
+
+def starts_clean(b, addr):
+    """True if a real string BEGINS at addr: the bytes up to the first letter are only control/printable
+    (not a data table whose text belongs to a later record). Rejects table-byte false positives."""
+    off = rom_off(b, addr)
+    raw = ROM[off:off+200]
+    end = raw.find(0)
+    if end == -1 or end < 4: return False
+    run = raw[:end]
+    if len(run) > 120: return False
+    # prefix before the first ASCII letter must be small and control/printable only
+    i = 0
+    while i < len(run) and not (65 <= run[i] < 91 or 97 <= run[i] < 123):
+        if not (run[i] in CTRL or 32 <= run[i] < 127): return False   # binary byte -> data table
+        i += 1
+        if i > 6: return False                                        # letters too deep -> later record
+    # whole run must be mostly printable-or-control (reject tile/CHR noise)
+    good = sum(1 for x in run if 32 <= x < 127 or x in CTRL)
+    return good >= 0.92 * len(run)
 
 def is_string(longest):
     if len(longest) < 4: return False
@@ -105,8 +125,18 @@ def existing_labels():
         if m2 and cur is not None: have[cur].add(int(m2.group(1),16))
     return have
 
+def collect_all_refs():
+    """Every raw ROM ref, regardless of calling context (for the --all recall pass)."""
+    refs = {}
+    for b in BANKS:
+        cf = DECDIR / f"v{b}.c"
+        if not cf.exists(): continue
+        refs[b] = set(int(m,16) for m in re.findall(r'0x([89ABCDEF][0-9A-Fa-f]{3})', cf.read_text(errors='ignore')))
+    return refs
+
 def main():
-    refs = collect_refs(); have = existing_labels()
+    ALL = "--all" in sys.argv
+    refs = (collect_all_refs() if ALL else collect_refs()); have = existing_labels()
     strings = {}   # owner_bank -> {addr: text}
     tables  = {}   # bank -> set(addr) (no clean text at any candidate)
     seen = set()
@@ -116,7 +146,9 @@ def main():
             best = None
             for ob in cands:
                 vis, longest = decode(ob, a)
-                if is_string(longest):
+                # --all uses the strict starts-at-addr gate (recall over all refs w/o context);
+                # default uses the text-fn-context oracle (already precise)
+                if is_string(longest) and (starts_clean(ob, a) if ALL else True):
                     best = (ob, longest); break
             if best:
                 ob, txt = best

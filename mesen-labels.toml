@@ -681,6 +681,10 @@
 [prg.data]
 
 [prg.bank0]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0x989C" = { name = "msg_one_day_the_goodshall_prevail", comment = "One day the goodshall prevail." }
+"0x98D1" = { name = "msg_do_not_grieveover_my_death", comment = "Do not grieveover my death." }
+"0x9989" = { name = "msg_we_meet_at_lastmy_champion", comment = "we meet at lastmy champion." }
 # --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
 "0x9368" = { name = "tbl_mainmenu_str", comment = "title main-menu option strings" }
 "0x938F" = { name = "tbl_menu_box_geom", comment = "menu-box geometry table (x,y,w,h per index)" }
@@ -752,6 +756,11 @@
 "0x9BE5" = { name = "msg_8_defeating_the_evil_gao", comment = "=8'defeating the Evil Gao Qiu." }
 
 [prg.bank2]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xAE98" = { name = "msg_old_to_give", comment = "old to give." }
+"0xAE99" = { name = "msg_ld_to_give", comment = "ld to give." }
+"0xBF15" = { name = "msg_thechallengehas_beendeclined", comment = "Thechallengehas beendeclined." }
+"0xBF36" = { name = "msg_thechallengehas_beenaccepted", comment = "Thechallengehas beenaccepted." }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xA7E3" = { name = "msg_canceled", comment = "Canceled" }
 "0xA7EF" = { name = "msg_namec2_position", comment = "NameC2/Position" }
@@ -880,6 +889,15 @@
 "0xBF4D" = { name = "msg_accepted", comment = "accepted." }
 
 [prg.bank3]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBB1C" = { name = "msg_who_will_go_on_theexpedition", comment = "Who will go on theexpedition?" }
+"0xBB48" = { name = "msg_take_who_to_battle", comment = "Take who to battle?" }
+"0xBBCD" = { name = "msg_take_how_many_provisionswith_you", comment = "Take how many provisionswith you" }
+"0xBC61" = { name = "msg_s_successfullyhunted_down_the", comment = "s successfullyhunted down the %s." }
+"0xBC87" = { name = "msg_s_successfullyhunted_down_the_s", comment = "s successfullyhunted down the %ss." }
+"0xBDC6" = { name = "msg_use_how_muchmetal", comment = "Use how muchmetal" }
+"0xBE2F" = { name = "msg_move_who", comment = "Move who?" }
+"0xBE9E" = { name = "msg_take_who_with_you", comment = "Take who with you?" }
 # --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
 "0xBAF6" = { name = "dispatch_cmd", comment = "Fight/Service/Make/Move/Solicit command dispatch (by cur_command)" }
 "0xBEB9" = { name = "dispatch_make", comment = "MAKE submenu dispatch (Ships/Weapons)" }
@@ -956,6 +974,15 @@
 "0xBF49" = { name = "msg_metal_bf49", comment = "metal" }
 
 [prg.bank4]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB8B8" = { name = "msg_invitation", comment = "invitation." }
+"0xBA1A" = { name = "msg_we_re_just_toodifferent_w", comment = "We're just toodifferent.W" }
+"0xBA24" = { name = "msg_toodifferent_w", comment = "toodifferent.W" }
+"0xBA36" = { name = "msg_i_just_can_tthink_of", comment = "I just can'tthink of youin that way.W" }
+"0xBC38" = { name = "msg_become_asbrother_and_sister", comment = "become asbrother and sister" }
+"0xBC55" = { name = "msg_may_we_meetagain_someday_w", comment = "May we meetagain someday.W" }
+"0xBE32" = { name = "msg_assign_how_manymen", comment = "Assign how manymen" }
+"0xBE69" = { name = "msg_hire_how_manymen", comment = "Hire how manymen" }
 # --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
 "0xB7A4" = { name = "dispatch_cmd", comment = "Heroes/Ally command dispatch (by cur_command)" }
 "0xBD84" = { name = "dispatch_heroes", comment = "HEROES submenu dispatch (Promote/Exile/Orders)" }
@@ -1045,6 +1072,16 @@
 "0xBE26" = { name = "msg_change_who", comment = "Change who?" }
 
 [prg.bank5]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB337" = { name = "msg_buy_how_manyweapons", comment = "Buy how manyweapons" }
+"0xB74D" = { name = "msg_qvbanditry_justisn_t_the_lifefor", comment = "QvBanditry justisn't the lifefor me." }
+"0xB7D8" = { name = "msg_t_that_thesepeople_are_willing", comment = "t that thesepeople are willing to joinyou." }
+"0xB83F" = { name = "msg_s_hasdecided_to_join_your", comment = "s hasdecided to join your band." }
+"0xB863" = { name = "msg_it_is_impossible_to_recruit", comment = "It is impossible to recruit%s." }
+"0xB931" = { name = "msg_buy_how_much", comment = "Buy how much" }
+"0xB973" = { name = "msg_sell_how_much", comment = "Sell how much" }
+"0xBA24" = { name = "msg_re_popular", comment = "re popular." }
+"0xBF3D" = { name = "msg_give_how_muchfood", comment = "Give how muchfood" }
 # --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
 "0xB24C" = { name = "dispatch_cmd", comment = "town/economy command dispatch (by cur_command)" }
 "0xB3C5" = { name = "dispatch_market", comment = "Market sub-action dispatch" }
@@ -1253,6 +1290,11 @@
 
 [prg.bank10]
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB719" = { name = "msg_we_havebeenstopped_bythe_enemy", comment = "We havebeenstopped bythe enemy!" }
+"0xB78E" = { name = "msg_the_enemyis_holedup_in_thecastle", comment = "The enemyis holedup in thecastle!" }
+"0xB8B3" = { name = "msg_you_madea_goodfireball", comment = "You madea goodfireball!" }
+"0xB8CD" = { name = "msg_youcouldn_tmake_agoodfireball", comment = "Youcouldn'tmake agoodfireball." }
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xB6BA" = { name = "msg_you_areadjacentto_theenemy_attack", comment = "You areadjacentto theenemy.Attack" }
 "0xB6FF" = { name = "msg_remaining_c2c0", comment = "Remaining:C2%10dC0" }
 "0xB74F" = { name = "msg_regular_chargechoosewhich_typefor", comment = "Regular ChargeChoosewhich typefor         ?" }
@@ -1325,6 +1367,20 @@
 "0xBBDC" = { name = "msg_view", comment = " View" }
 
 [prg.bank13]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB37D" = { name = "msg_s_broke_s_army_andhas", comment = "s broke%s's army, andhas taken the prefecture!" }
+"0xB3AF" = { name = "msg_s_seems_tohave_driven_off", comment = "s seems tohave driven off%s's attack." }
+"0xB3D8" = { name = "msg_s_seems_tohave_fled_in", comment = "s seems tohave fled in the face of%s." }
+"0xB930" = { name = "msg_don_t_tie_me_up", comment = "Don't tie me up!" }
+"0xB9A2" = { name = "msg_l_devote_mylife_to_charity", comment = "l devote mylife to charity!" }
+"0xBA14" = { name = "msg_seeing_you", comment = "seeing you." }
+"0xBB10" = { name = "msg_let_theblow_be_clean", comment = "let theblow be clean!" }
+"0xBD47" = { name = "msg_i_do_and_i", comment = "I do. And I," }
+"0xBD55" = { name = "msg_judge_you_guilty", comment = "judge you guilty." }
+"0xBDD6" = { name = "msg_do_what_with", comment = "Do what with" }
+"0xBE9B" = { name = "msg_s_hasescaped_captureby", comment = "s hasescaped captureby %s!" }
+"0xBEB9" = { name = "msg_s_hasfallen_into_s_hands", comment = "s hasfallen into%s's hands!" }
+"0xBED8" = { name = "msg_s_is_nowa", comment = "s is nowa %s!" }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xBDA4" = { name = "msg_recruit_3_exile", comment = "Recruit   3:Exile" }
 "0xBDBC" = { name = "msg_imprison_4_execute", comment = "Imprison  4:Execute" }
@@ -1442,6 +1498,16 @@
 
 [prg.bank15]
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB05E" = { name = "msg_brother_has_goneover_to_evil", comment = "Brother %s,%s has goneover to Evil Gao Qiu!W" }
+"0xB08E" = { name = "msg_s_ofprefecture_has_goneover_to", comment = "s ofPrefecture %d has goneover to Evil Gao Qiu.W" }
+"0xB132" = { name = "msg_give_how_much", comment = "Give how much" }
+"0xB7D8" = { name = "msg_ave_waitedlong_enough_prepare_for", comment = "ave waitedlong enough!Prepare for war!" }
+"0xB8B8" = { name = "msg_s_lost", comment = "s lost!" }
+"0xBC69" = { name = "msg_please_recruit_me", comment = "Please recruit me!" }
+"0xBC7E" = { name = "msg_you_won_t_regretthis_w", comment = "You won't regretthis!W" }
+"0xBC99" = { name = "msg_i_see_that_s_too", comment = "I see....That's too bad.W" }
+"0xBD54" = { name = "msg_xyou_must_eradicateevil_gao_qiu", comment = "XYou must eradicateEvil Gao Qiu soon!W" }
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xB0C3" = { name = "msg_s_ofprefecture_has_come_topower", comment = "s ofPrefecture %2d has come topower in %s." }
 "0xB0F4" = { name = "msg_gold_foodgive_which", comment = "Gold  FoodGive which?" }
 "0xB144" = { name = "msg_brother_the_citizens_are_rioting", comment = "Brother %s,the citizens are rioting!Give them something toappease them" }
@@ -1531,6 +1597,14 @@
 "0xBD37" = { name = "msg_apprehended_by_evil_gao_qiu", comment = "apprehended by Evil Gao Qiu!" }
 
 [prg.bank16]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB774" = { name = "msg_i_will_endeavorto_do_my", comment = "I will endeavorto do my best." }
+"0xB83C" = { name = "msg_let_s_getto_it", comment = "let's getto it!" }
+"0xB8B8" = { name = "msg_orry_i_don_thave_the", comment = "orry, I don'thave the energy." }
+"0xBA24" = { name = "msg_t_goo_on", comment = "t goo-on...." }
+"0xBAD8" = { name = "msg_s_hasrefused", comment = "s hasrefused." }
+"0xBAE8" = { name = "msg_s_istoo_tired", comment = "s istoo tired." }
+"0xBAF9" = { name = "msg_s_is_tootired", comment = "s is tootired." }
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xBDAF" = { name = "msg_s_which_prefecture", comment = "s which prefecture?" }
 # --- bank 16 APPLICATION LIBRARY bytecode (14 callers): UI selectors, officer/record ops, map render (walk) ---
@@ -2962,6 +3036,13 @@
 
 [prg.bank7]
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBB99" = { name = "msg_take_who_with_you", comment = "Take who with you?" }
+"0xBCEC" = { name = "msg_what_should_we_do", comment = "what should we do?" }
+"0xBDF6" = { name = "msg_take_who_with_you_bdf6", comment = "Take who with you?" }
+"0xBEE8" = { name = "msg_s_has_decidedto_join_your", comment = "s has decidedto join your band." }
+"0xBF0C" = { name = "msg_it_was_impossible_to_recruit", comment = "It was impossible to recruit%s." }
+"0xBF36" = { name = "msg_recruit_who", comment = "Recruit who?" }
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xBAF9" = { name = "msg_entmc_dqqnqrii", comment = "entmc  dqqnqrII" }
 "0xBB80" = { name = "msg_c2_wascaptured_c0", comment = "C2%s wascaptured!C0" }
 "0xBBB0" = { name = "msg_go_where", comment = "Go where?" }
@@ -3234,6 +3315,8 @@
 "0x9F53" = { name = "place_defeated_wanderer", comment = "place a defeated wanderer officer" }
 
 [prg.bank1]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0x9BD4" = { name = "msg_prisoner", comment = "Prisoner" }
 # --- data tables (data-walk 2026-07-01: dispatch/gain/scenario/event/message tables) ---
 "0x9EEA" = { name = "tbl_cmd_mode", comment = "set_command_and_run: syscall-mode table" }
 "0x9F02" = { name = "tbl_cmd_id", comment = "set_command_and_run: command-id table" }
