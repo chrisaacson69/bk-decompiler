@@ -2934,3 +2934,110 @@
 "0x9ABB" = { name = "prefecture_wealth", comment = "prefecture wealth/population value ($7B84)" }
 "0x9ACF" = { name = "sum_ready_men", comment = "total Men of ready (flag64) deployable officers" }
 "0x9B14" = { name = "load_prefecture_battle_stats", comment = "load prefecture officer/Men totals into mem_7AAC/7AAE/7B50" }
+
+[prg.bank15]
+# --- bank 15 WORLD EVENTS ($A000): monthly calamities (blessing/famine/flood/plague), omens, officer life-events
+#     (aging/death, wandering, defection, prisoner flee); coresident bank 14 ($8000 driver). Event names A45F/A58C/A6AC INFERRED from damage pattern -- exact strings pending decode. ---
+"0xA0C4" = { name = "check_officer_aging", comment = "late-game: prisoner (type 33) ages, may die (>field23, 5%)" }
+"0xA10D" = { name = "captured_officer_flee", comment = "a captured officer flees to a random valid prefecture" }
+"0xA1AC" = { name = "process_prisoner", comment = "age + flee handling for a prisoner officer" }
+"0xA1BD" = { name = "draw_event_banner", comment = "draw the event status bar/panel" }
+"0xA1E3" = { name = "mark_prefecture_event", comment = "draw an event marker over a prefecture on the map" }
+"0xA21F" = { name = "roll_5pct", comment = "5% probability roll" }
+"0xA22A" = { name = "roll_disaster_terrain", comment = "disaster roll weighted by prefecture terrain resist ($7349)" }
+"0xA245" = { name = "prefecture_occupied", comment = "prefecture has an occupant ($7350)" }
+"0xA25C" = { name = "roll_scaled_event", comment = "turn-scaled event probability roll" }
+"0xA281" = { name = "select_affected_prefectures", comment = "scan 49 prefectures, roll each (filter arg1) as affected" }
+"0xA2ED" = { name = "random_damage_small", comment = "random small damage amount (rand6 + 2*diff + 10)" }
+"0xA300" = { name = "random_damage_med", comment = "random medium damage amount (rand11 + 2*diff + 10)" }
+"0xA313" = { name = "random_damage_large", comment = "random large damage amount (rand11 + 2*diff + 25)" }
+"0xA327" = { name = "apply_event_blessing", comment = "GOOD event: raise Support(+18)/Dev + officer loyalty across affected prefectures" }
+"0xA45F" = { name = "apply_event_famine", comment = "famine (inferred): drain Support(+18) + officer Men(+16), raise Rate(+14)" }
+"0xA58C" = { name = "apply_event_flood", comment = "flood (inferred): damage prefecture econ stats (+15/16/17), raise Rate" }
+"0xA6AC" = { name = "apply_event_plague", comment = "plague (inferred): drain officer Body(+5)/Men(+16) + prefecture stats" }
+"0xA805" = { name = "count_supporting_prefectures", comment = "count same-liege prefectures with Support>=40" }
+"0xA85E" = { name = "decay_prefecture_edict", comment = "decay a prefecture edict/omen flags (+21) + dev" }
+"0xA8E6" = { name = "generate_omen", comment = "generate an omen/portent (set +21 flags, draw portent message)" }
+"0xAA38" = { name = "bandit_raid_gold", comment = "raid: steal Gold, cut officer loyalty (+13)" }
+"0xAA88" = { name = "distribute_food_relief", comment = "distribute surplus Food to officers as Men (+16)" }
+"0xAB03" = { name = "compute_national_power", comment = "national power = sum prefecture dev / count + diff*10 -> mem_6013" }
+"0xAB46" = { name = "officer_has_flag16", comment = "officer position bit 16 set" }
+"0xAB59" = { name = "check_wanderer_recruit", comment = "stat/loyalty gate for a wanderer being recruited" }
+"0xABC5" = { name = "officer_wander", comment = "a wandering officer moves to a random adjacent prefecture" }
+"0xAD1C" = { name = "prompt_officer_join", comment = "player prompt: an officer wishes to join" }
+"0xAE27" = { name = "roll_join", comment = "join-acceptance roll (diff*10 + 20)" }
+"0xAE39" = { name = "wanderer_joins", comment = "a wanderer settles into a prefecture and joins its lord" }
+"0xAF30" = { name = "officer_becomes_prisoner", comment = "a wandering bandit (55) surrenders/becomes prisoner (33)" }
+
+[prg.bank14]
+# --- bank 14 WORLD-UPDATE ENGINE ($8000-lib): advance_month -> tax/upkeep/decay, census+migration, officer aging/
+#     desertion/defection/promotion/sworn-brotherhood, Imperial Edict + time-limit victory, calamity dispatch; coresident bank 15 ($A000 events) ---
+"0x8003" = { name = "world_turn_entry", comment = "map bank 15 (syscall 239) and run advance_month" }
+"0x8015" = { name = "monthly_econ_phase", comment = "per-prefecture tax income + stat drift; officers age; spawn new lords" }
+"0x8067" = { name = "monthly_social_phase", comment = "edicts/omens, desertion, migration, officer movement; scenario-3 edict" }
+"0x8103" = { name = "yearly_phase", comment = "national power, wanderer recruitment, healing, births" }
+"0x81EB" = { name = "adjust_defense_ratings", comment = "drift the 11 prefecture defense ratings ($726F)" }
+"0x8244" = { name = "decay_relations", comment = "decrement the prefecture relation matrix ($72C1)" }
+"0x8273" = { name = "advance_month", comment = "turn/scenario++, run all update phases, reshuffle turn order ($7200)" }
+"0x830E" = { name = "find_bandit_lair", comment = "first prefecture whose leader is a bandit (position 0)" }
+"0x833D" = { name = "count_active_lords", comment = "count of the 11 lord slots that are active ($7238!=255) [bank15 target]" }
+"0x8361" = { name = "prefecture_wanderer_room", comment = "wanderer count < 35" }
+"0x836F" = { name = "prefecture_officer_room", comment = "officer count < castles*5" }
+"0x838B" = { name = "place_spawned_officer", comment = "find a prefecture with room to seat a newly spawned officer" }
+"0x84F7" = { name = "link_wanderer_to", comment = "link a wanderer into a prefecture (update wanderer census)" }
+"0x851C" = { name = "exile_officer_wander", comment = "turn an officer into a wanderer in a low-population prefecture" }
+"0x85E4" = { name = "highest_popularity_lord", comment = "the lord with the highest popularity (+14)" }
+"0x8625" = { name = "random_lord", comment = "a random active lord officer" }
+"0x864B" = { name = "has_gold_surplus", comment = "prefecture Gold exceeds an upkeep threshold" }
+"0x8683" = { name = "has_food_surplus", comment = "prefecture Food exceeds an upkeep threshold" }
+"0x86BA" = { name = "prefecture_population", comment = "prefecture population total ($7B28)" }
+"0x86CE" = { name = "prefecture_officer_count", comment = "prefecture officer count ($7AC6)" }
+"0x86E1" = { name = "prefecture_wanderer_count", comment = "prefecture wanderer count ($7AF7)" }
+"0x86F4" = { name = "migrate_officer", comment = "move an officer between prefectures, update census" }
+"0x8757" = { name = "migrate_wanderer", comment = "move a wanderer between prefectures, update census" }
+"0x87A5" = { name = "rebuild_census", comment = "recount population/officers/wanderers ($7AC6/$7AF7/$7B28/$7B8A)" }
+"0x8868" = { name = "collect_taxes", comment = "Gold + Food tax income from Mercy/support/development" }
+"0x8913" = { name = "prefecture_tax_income", comment = "tax income if subordinate present and Support>=40" }
+"0x892F" = { name = "decay_prefecture_stats", comment = "monthly decay of prefecture stats (+15/16/17/19/20)" }
+"0x89C9" = { name = "officer_aging_phase", comment = "popularity ceiling + officer aging/death (via bank15)" }
+"0x8A3C" = { name = "update_officer_loyalty", comment = "drift an officer loyalty toward its stat-derived cap" }
+"0x8B14" = { name = "fill_lair_officers", comment = "populate a bandit lair leader with available officers" }
+"0x8CAB" = { name = "is_wandering_ready", comment = "wanderer eligible to seat as a lord (no occupant, count>3)" }
+"0x8CF2" = { name = "find_free_lord_slot", comment = "first free lord slot ($7238==255)" }
+"0x8D15" = { name = "find_lord_candidate", comment = "first officer eligible to become a new lord" }
+"0x8D39" = { name = "spawn_new_lord", comment = "a wanderer rises as a new independent lord + seeds its prefecture" }
+"0x8F52" = { name = "run_calamity_events", comment = "dispatch bank15 calamities (blessing/famine/flood/plague) by scenario" }
+"0x8FBE" = { name = "run_prefecture_events", comment = "edict decay + omen generation (via bank15)" }
+"0x8FCE" = { name = "player_popularity_income", comment = "popularity-scaled income factor for a player lord" }
+"0x901A" = { name = "ai_income_bonus", comment = "AI difficulty Gold/Food income bonus" }
+"0x9054" = { name = "roll_incite_success", comment = "incite-citizens success roll (support/dev based)" }
+"0x908A" = { name = "player_incite_citizens", comment = "player: spend Gold/Food to raise prefecture support" }
+"0x91A8" = { name = "ai_incite_citizens", comment = "AI: spend Gold/Food to raise prefecture support" }
+"0x9223" = { name = "is_player_leader", comment = "a human player controls this prefecture ruler/wanderer" }
+"0x925F" = { name = "officer_starve_desert", comment = "low-Body officer may desert (30%)" }
+"0x92ED" = { name = "prefecture_desertion_check", comment = "check each officer of a prefecture for desertion" }
+"0x9331" = { name = "prefecture_revolt", comment = "support collapse: officers desert and the lord loses the prefecture" }
+"0x93DE" = { name = "check_prefecture_unrest", comment = "Support<40 -> incite citizens or revolt" }
+"0x9461" = { name = "officer_movement_phase", comment = "wander / join / become-prisoner for each officer (via bank15)" }
+"0x94A1" = { name = "clear_edict_flags", comment = "clear the edict bit (+21 & 64) on all prefectures" }
+"0x94C4" = { name = "highest_defense_lord", comment = "lord holding the highest-defense prefecture" }
+"0x950F" = { name = "imperial_edict_event", comment = "popularity>=250: Imperial Edict announcement" }
+"0x95BE" = { name = "drift_prefecture_rate", comment = "random-walk the market Rate (+14)" }
+"0x95DF" = { name = "prefecture_supply_upkeep", comment = "pay officers Gold/Food; bandit raid; food relief" }
+"0x9654" = { name = "reclassify_officer", comment = "retire/reclassify an officer by stats (type 45/55)" }
+"0x96AC" = { name = "officer_defect", comment = "low-loyalty officer defects to another prefecture" }
+"0x97FB" = { name = "play_brotherhood_cutscene", comment = "sworn-brotherhood cutscene + fanfare" }
+"0x9868" = { name = "sworn_brotherhood_event", comment = "two 90+ loyalty officers become sworn brothers" }
+"0x9941" = { name = "reveal_all_prefectures", comment = "flash every prefecture marker (ending sequence)" }
+"0x999D" = { name = "draw_deadline_banner", comment = "draw a time-limit/deadline banner" }
+"0x9A06" = { name = "check_time_limit", comment = "turn == deadline ($mem_71F7) -> trigger game over" }
+"0x9A6C" = { name = "play_edict_cutscene", comment = "Imperial Edict cutscene + fanfare" }
+"0x9ACA" = { name = "check_imperial_edict", comment = "popularity>=250 lord earns the Imperial Edict ($7259 flag)" }
+"0x9B5C" = { name = "popularity_rank_event", comment = "a lord crosses a popularity milestone -> title/rank message" }
+"0x9C58" = { name = "bandit_extort_gold", comment = "bandit lord extorts Gold from the region" }
+"0x9C9E" = { name = "bandit_extort_food", comment = "bandit lord extorts Food from the region" }
+"0x9CEC" = { name = "bandit_activity", comment = "bandit lord raids the region for Gold/Food (with message)" }
+"0x9E0D" = { name = "retire_or_promote_officer", comment = "set officer type 51/54/45 by stats (retire/promote)" }
+"0x9E74" = { name = "least_crowded_neighbor", comment = "adjacent prefecture with the fewest wanderers" }
+"0x9ECF" = { name = "relocate_prisoner", comment = "move a prisoner officer to a less-crowded prefecture" }
+"0x9F93" = { name = "prisoner_release_check", comment = "a prisoner past its term is released/aged" }
