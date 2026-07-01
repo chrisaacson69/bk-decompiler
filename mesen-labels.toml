@@ -2610,3 +2610,46 @@
 "0xB4BA" = { name = "cmd_war", comment = "WAR: attack a neighbor prefecture (empty->absorb, held->battle mem_71FA=1)" }
 "0xB569" = { name = "cmd_rest", comment = "REST/recover: raise battle troops (+5) toward capacity (+6); return 29" }
 "0xB5D7" = { name = "view_from_battle", comment = "VIEW a prefecture while in a battle context (mem_7AB0 guard)" }
+
+[prg.bank7]
+# --- bank 7 STRATEGIC BATTLE / SIEGE ($A000): resolve prefecture attack, rout/capture, auto-battle sim, incite ---
+"0xA003" = { name = "cmd_dispatch", comment = "dispatch: 0=debug_menu 1=resolve_prefecture_battle 2=simulate_auto_battle 3+=table $B9F6" }
+"0xA051" = { name = "max_out_prefecture", comment = "DEBUG: set a prefecture gold/food/metal/stats to max" }
+"0xA099" = { name = "validate_game_data", comment = "DEBUG: scan all prefectures/officers for data inconsistencies, hang on error" }
+"0xA42D" = { name = "draw_lord_slots", comment = "draw the 11 lord/player-slot entries (name + support)" }
+"0xA49D" = { name = "clear_player_slots", comment = "set all 7 player slots to 255" }
+"0xA4B8" = { name = "reset_turn_scenario", comment = "turn_counter=0x466, scenario=11" }
+"0xA4C8" = { name = "debug_menu", comment = "DEBUG dev menu: max prefecture / validate / draw lords / clear slots" }
+"0xA550" = { name = "build_sorted_defenders", comment = "build officer list from mem_7BF0 sorted by Men (+16), drop one" }
+"0xA583" = { name = "prefecture_free_slots", comment = "free officer slots = castles*5 - current officers" }
+"0xA5BD" = { name = "any_neighbor_has_room", comment = "true if any adjacent prefecture has a free officer slot" }
+"0xA5EB" = { name = "drain_troops_10", comment = "reduce battle troops (+5) by up to 10" }
+"0xA60C" = { name = "select_pursuit_officers", comment = "pick officers to pursue/loot after victory (stat>=30, men budget)" }
+"0xA6E1" = { name = "transfer_war_spoils", comment = "move Gold/Food from defeated prefecture (mem_7BF0) to victor" }
+"0xA74F" = { name = "find_prefecture_with_room", comment = "find a prefecture with <35 officers (adjacent, else random)" }
+"0xA7BA" = { name = "scatter_defeated_officers", comment = "disperse routed officers to prefectures (post-battle rout)" }
+"0xA8B0" = { name = "split_army_by_stat", comment = "split officers into escaping (7BF6) vs captured (7C3E) lists" }
+"0xA923" = { name = "find_retreat_prefecture", comment = "find best retreat prefecture (mem_7BF5=idx, mem_7BF4=room)" }
+"0xA9F5" = { name = "sum_army_stat", comment = "sum troops(+5)/Men(+16) over roster list, filtered by stat" }
+"0xAA49" = { name = "eval_battle_odds", comment = "AI: compare attacker vs defender strength -> fight/flee decision" }
+"0xAAD1" = { name = "try_flee_battle", comment = "if odds bad and room exists, auto-retreat instead of fighting" }
+"0xAAEC" = { name = "list_shift_remove", comment = "remove head of a pointer list by shifting left" }
+"0xAB03" = { name = "desertion_check", comment = "5% per-officer desertion roll; rebuild survivor list" }
+"0xAB93" = { name = "capture_defeated_officer", comment = "relink a captured officer to the victor and pick who" }
+"0xAC0C" = { name = "select_flee_target", comment = "map-cursor pick of an adjacent prefecture to flee to" }
+"0xAD78" = { name = "draw_battle_totals", comment = "draw both sides army totals (officers, men, troops)" }
+"0xAE17" = { name = "resolve_siege_interactive", comment = "interactive siege loop: attack/retreat/capture officers" }
+"0xAFCF" = { name = "resolve_prefecture_battle", comment = "MAIN strategic battle: setup sides, fight or auto-resolve" }
+"0xB126" = { name = "draw_prefecture_flag", comment = "draw a map flag marker on prefecture mem_79CA" }
+"0xB16F" = { name = "draw_all_prefecture_flags", comment = "draw flag markers for all player-slot prefectures (5x2)" }
+"0xB1BF" = { name = "level_up_officer_stats", comment = "add random gains to an officer stat block (0/1/2)" }
+"0xB201" = { name = "pick_strongest_officer", comment = "find highest-Men officer meeting stat>=30, mark + level up" }
+"0xB276" = { name = "apply_battle_casualties", comment = "consume an officer Men by a strength/ratio formula" }
+"0xB2BA" = { name = "exchange_casualties", comment = "both armies inflict casualties on each other by ratio" }
+"0xB32C" = { name = "army_strength", comment = "army strength = sum(stat2)/5 + sum(stat1) over a side" }
+"0xB357" = { name = "army_power_rating", comment = "army power incl. support/development modifiers" }
+"0xB38F" = { name = "deplete_troop_pool", comment = "drain a side troop pool (+5 field); true if exhausted" }
+"0xB3B9" = { name = "simulate_auto_battle", comment = "watch-computer auto battle: 6 rounds -> battle_result/battle_winner" }
+"0xB4D2" = { name = "cmd_recruit_defectors", comment = "recruit surrendered officers into your force (mode 9)" }
+"0xB6D1" = { name = "select_officer_paged", comment = "paged 13-row officer picker (for incite/move)" }
+"0xB800" = { name = "cmd_incite_officer", comment = "INCITE: turn an enemy officer to defect (return 13)" }
