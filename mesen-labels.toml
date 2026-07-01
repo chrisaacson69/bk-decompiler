@@ -15,6 +15,35 @@
 "0x0050" = { name = "syscall_id", comment = "BIOS syscall id, read by dispatch $F8ED (asl -> table $F917)" }
 
 [prg.bank31]
+# --- OS bytecode subs (ground-layer walk, leaves-first 2026-07-01) + their bytecode-only natives ---
+"0xE003" = { name = "init_display", comment = "set_nt_exram_mode; clear 32 palette entries to $0F; memcpy_banked bank23:$A004 -> $6004" }
+"0xE03B" = { name = "os_run_mode", comment = "mode arg1(0-6) -> $8000-lib bank {0:1,1:14,2:9,3/4:0,5:12,6:26} via syscall call_banked_routine; store mode in mem_799C" }
+"0xE082" = { name = "slots7231_any_active", comment = "return 1 if any of the 7 bytes at $7231 != $FF (a slot occupied), else 0" }
+"0xE0A4" = { name = "slots7231_all_empty", comment = "return 1 iff all 7 bytes at $7231 == $FF (inverse of slots7231_any_active)" }
+"0xE0B5" = { name = "play_music_for_71F6", comment = "select music track from mem_71F6 ((v-3)/3+3), play_music + set_sound_param(1)" }
+"0xE13F" = { name = "muldiv", comment = "arg1*arg2/arg3 via 32-bit intermediate; returns -1 if arg3==0" }
+"0xE163" = { name = "add_word_clamped", comment = "word[arg1] = min16(word[arg1]+arg2, arg3); return new value" }
+"0xE175" = { name = "sub_word_saturating", comment = "word[arg1] -= min16(word[arg1], arg2) (saturate at 0); return new value" }
+"0xE18A" = { name = "subtract_pct_word", comment = "remove arg2% of word[arg1] (muldiv/100), subtract it, return amount removed" }
+"0xE1A3" = { name = "ratio_percent", comment = "arg1*100/(arg1+arg2) clamped [1,99]; 50 if both 0 (odds/share percent)" }
+"0xE1CC" = { name = "blend_pct_clamped100", comment = "4-arg 32-bit weighted-blend percentage, clamped to 100 (ext-op formula; verify)" }
+"0xE216" = { name = "rand_mod", comment = "rng_next() % arg1 (0 if arg1==0); uniform 0..arg1-1" }
+"0xE229" = { name = "add_byte_clamped", comment = "byte[arg1] = min16(byte[arg1]+arg2, arg3); return new value" }
+"0xE242" = { name = "sub_byte_saturating", comment = "byte[arg1] -= min16(byte[arg1], arg2) (saturate at 0); return new value" }
+"0xE25A" = { name = "subtract_pct_byte", comment = "remove arg2% of byte[arg1], subtract it, return amount removed" }
+"0xE279" = { name = "drive_sound_f4ba", comment = "syscall sound_drive_until_idle with data $F4BA (blocking sound playback)" }
+"0xE28E" = { name = "play_music_if_enabled", comment = "if mem_71FB&4 (music enabled): set_sound_param(0) then play_music(arg1)" }
+"0xE2A8" = { name = "set_sound_param", comment = "wraps syscall 27 set_sound_param ($07B3 = arg1)" }
+"0xE2B5" = { name = "audio_reset", comment = "wraps syscall 28 audio_reset" }
+"0xE2C1" = { name = "audio_is_playing", comment = "wraps syscall 29 audio_is_playing" }
+"0xE2CD" = { name = "memmove", comment = "copy arg3 bytes src arg1 -> dst arg2, overlap-safe (fwd if src>dst else bwd)" }
+"0xE30E" = { name = "mem_equal", comment = "return 1 iff arg3 bytes at arg1 == arg2, else 0 on first mismatch" }
+"0xE331" = { name = "atoi", comment = "parse signed decimal from ASCII at arg1 (skip space/tab, +/- sign, clamp 0x7FF8); return int" }
+"0xE397" = { name = "swap_bytes", comment = "XOR-swap byte[arg1] and byte[arg2]" }
+"0xF2A4" = { name = "nop_ret", comment = "bare RTS (VM-op $EC39 nop path); immediately precedes min16" }
+"0xF2A5" = { name = "min16", comment = "return min of two 16-bit args (shared body, selector $0C=0)" }
+"0xF2A9" = { name = "max16", comment = "return max of two 16-bit args (shared body with min16, selector $0C=1)" }
+"0xF2DC" = { name = "memcpy_banked", comment = "copy N bytes from (bank,src) to dst, switching PRG bank via syscall set/get_prg_bank; OS loader" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$E000; base to verify in walk) ---
 "0xF398" = { name = "msg_minister", comment = "Minister" }
 "0xF3A1" = { name = "msg_magistrate", comment = "Magistrate" }
@@ -52,7 +81,7 @@
 "0xF4B1" = { name = "msg_leopard", comment = "leopard" }
 "0xFA60" = { name = "msg_ehlh", comment = "eHlh" }
 # --- recon-verified structural anchors (bytecode entries + data tables; not native-JSR subs) ---
-"0xE0E6" = { name = "os_main", comment = "OS main; itself bytecode (jsr vm_entry + inline operands); target of JMP $E000" }
+"0xE0E6" = { name = "os_main", comment = "OS MAIN loop (os_entry): init_display, run intro modes (6,4), then cycle os_run_mode over the $8000-lib banks driven by mem_71FA/71FD" }
 "0xEE3F" = { name = "syscall_invoke_struct", comment = "22-byte param copy ($02)->$004E then fake-BRK jmp ($FFF8) @ $EE52 (NA2 $EE29 analog); reached from bytecode" }
 "0xEC3F" = { name = "vm_handler_lo_table", comment = "VM opcode-handler LO address table (256 entries); read by vm_dispatch" }
 "0xED3F" = { name = "vm_handler_hi_table", comment = "VM opcode-handler HI address table (256 entries) = handler_lo+0x100" }
