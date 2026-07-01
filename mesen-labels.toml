@@ -28,9 +28,6 @@
 "0xC0EA" = { name = "native_dca3", comment = "== NA2 native_dca3 ($DCA3) score 1.00 relocated-identical; 1 callers" }
 "0xC0ED" = { name = "native_dca6", comment = "== NA2 native_dca6 ($DCA6) score 1.00 relocated-identical; 2 callers" }
 "0xC0FF" = { name = "native_dcb8", comment = "== NA2 native_dcb8 ($DCB8) score 1.00 relocated-identical; 1 callers" }
-"0xCAC8" = { name = "native_cac8", comment = "BK-specific native (best NA2 draw_map_metasprite_data_E0E0 0.17); 1 callers -- READ before naming" }
-"0xD8D6" = { name = "native_d8d6", comment = "BK-specific native (best NA2 cmp32_a_lt_b_unsigned 0.12); 1 callers -- READ before naming" }
-"0xE0E8" = { name = "native_e0e8", comment = "BK-specific native (best NA2 ext_op_dispatch 0.09); 1 callers -- READ before naming" }
 "0xE42A" = { name = "vm_entry", comment = "== NA2 vm_entry ($E414) score 1.00 relocated-identical; 147 callers" }
 "0xE46E" = { name = "vm_dispatch", comment = "== NA2 vm_dispatch ($E458) score 1.00 relocated-identical; 0 callers" }
 "0xE486" = { name = "vm_op_00_load_offset", comment = "== NA2 vm_op_00_load_offset ($E470) score 1.00 relocated-identical; 0 callers" }
@@ -204,7 +201,7 @@
 "0xEBD8" = { name = "vm_fetch_word", comment = "== NA2 vm_fetch_word ($EBC2) score 1.00 relocated-identical; 13 callers" }
 "0xEBEE" = { name = "vm_read_word_into_ptr0", comment = "== NA2 vm_read_word_into_ptr0 ($EBD8) score 1.00 relocated-identical; 14 callers" }
 "0xEC05" = { name = "vm_addr_ptr2_plus_word", comment = "== NA2 vm_addr_ptr2_plus_word ($EBEF) score 1.00 relocated-identical; 12 callers" }
-"0xEC39" = { name = "native_ec39", comment = "BK-specific native (best NA2 sdiv32 0.21); 0 callers -- READ before naming" }
+"0xEC39" = { name = "vm_op_handler_ec39", comment = "VM opcode handler: jsr helper $F2A4 then jmp vm_dispatch (pre-handler-table small op)" }
 "0xEE5F" = { name = "syscall_dispatch_simple", comment = "== NA2 syscall_dispatch_simple ($EE49) score 0.91 relocated-identical; 2 callers" }
 "0xEE71" = { name = "ext_op_dispatch", comment = "$B7 32-bit-ALU ext-op sub-dispatcher (recon-verified; fetch subcode, index extop_table $EE8C, jmp handler; NA2 ext_op_dispatch $EE5B 0.55 diverged)" }
 "0xEEEC" = { name = "umul32", comment = "== NA2 umul32 ($EED6) score 1.00 relocated-identical; 0 callers" }
@@ -261,10 +258,9 @@
 "0xF22E" = { name = "vm_bitfield_read_test", comment = "== NA2 vm_bitfield_read_test ($F218) score 1.00 relocated-identical; 1 callers" }
 "0xF257" = { name = "vm_bitfield_write", comment = "== NA2 vm_bitfield_write ($F241) score 1.00 relocated-identical; 1 callers" }
 "0xF294" = { name = "make_bitmask", comment = "== NA2 make_bitmask ($F27E) score 1.00 relocated-identical; 2 callers" }
-"0xF2CF" = { name = "native_f2cf", comment = "BK-specific native (best NA2 vm_store_word_to_ptr0 0.43); 1 callers -- READ before naming" }
-"0xF2D0" = { name = "native_f2d0", comment = "BK-specific native (best NA2 syscall_wait_nmi_request_done 0.40); 1 callers -- READ before naming" }
-"0xF34A" = { name = "native_dbd3", comment = "~ NA2 native_dbd3 ($DBD3) score 0.82 diverged (reloc); same function -- verify; 3 callers" }
-"0xF500" = { name = "reset_handler", comment = "~ NA2 reset_handler ($F500) score 0.90 diverged (reloc); same function -- verify; 0 callers" }
+"0xF2CF" = { name = "cmp16_word08_vs_0a", comment = "16-bit unsigned compare: word $08:09 vs $0A:0B, result in C/Z" }
+"0xF34A" = { name = "syscall_invoke_a_f34a", comment = "syscall-invoke trampoline: id in A -> $50, fake-BRK jmp($FFF8), return $F35A; 3 callers" }
+"0xF500" = { name = "reset_handler", comment = "RESET: SEI/CLD, PPU off, TXS, double-vblank warmup, init jsr chain (recon-VERIFIED)" }
 "0xF53D" = { name = "boot_init_banking", comment = "== NA2 boot_init_banking ($F53D) score 1.00 relocated-identical; 1 callers" }
 "0xF578" = { name = "boot_init_exram", comment = "== NA2 boot_init_exram ($F578) score 1.00 relocated-identical; 1 callers" }
 "0xF581" = { name = "boot_init_ppu_state", comment = "== NA2 boot_init_ppu_state ($F581) score 1.00 relocated-identical; 1 callers" }
@@ -275,7 +271,7 @@
 "0xF61C" = { name = "boot_init_rng", comment = "== NA2 boot_init_rng ($F61F) score 1.00 relocated-identical; 1 callers" }
 "0xF62D" = { name = "boot_init_misc_flags", comment = "== NA2 boot_init_misc_flags ($F630) score 0.93 relocated-identical; 1 callers" }
 "0xF641" = { name = "nmi_handler", comment = "== NA2 nmi_handler ($F641) score 0.97 relocated-identical; 0 callers" }
-"0xF68E" = { name = "native_f68e", comment = "BK-specific native (best NA2 deref_word_table_0364 0.44); 1 callers -- READ before naming" }
+"0xF68E" = { name = "dispatch_on_flag_072e", comment = "if $072E==0 call $F69A else jmp $F6A6" }
 "0xF69A" = { name = "nmi_defer_if_low_stack", comment = "== NA2 nmi_defer_if_low_stack ($F694) score 1.00 relocated-identical; 1 callers" }
 "0xF6E6" = { name = "nmi_flush_ppu_block", comment = "== NA2 nmi_flush_ppu_block ($F6E0) score 1.00 relocated-identical; 1 callers" }
 "0xF765" = { name = "nmi_flush_ppu_fill", comment = "== NA2 nmi_flush_ppu_fill ($F75F) score 1.00 relocated-identical; 1 callers" }
@@ -294,41 +290,46 @@
 "0xF9B7" = { name = "palette_upload", comment = "== NA2 palette_upload ($F9AF) score 1.00 relocated-identical; 1 callers" }
 "0xF9F8" = { name = "calc_nametable_addr", comment = "== NA2 calc_nametable_addr ($F9F0) score 0.93 relocated-identical; 2 callers" }
 "0xFA32" = { name = "syscall_set_nt_exram_mode", comment = "== NA2 syscall_set_nt_exram_mode ($FA2A) score 1.00 relocated-identical; 0 callers" }
-"0xFA40" = { name = "syscall_call_banked_routine", comment = "~ NA2 syscall_call_banked_routine ($FA38) score 0.89 diverged (reloc); same function -- verify; 0 callers" }
+"0xFA40" = { name = "syscall_call_banked_routine", comment = "syscall id2: bank $070C[$52], switch via $F973, index table $FA75 -> jmp indirect (== NA2, VERIFIED)" }
 "0xFA7F" = { name = "syscall_set_prg_bank", comment = "== NA2 syscall_set_prg_bank ($FA6F) score 1.00 relocated-identical; 0 callers" }
 "0xFA87" = { name = "syscall_get_prg_bank", comment = "== NA2 syscall_get_prg_bank ($FA77) score 1.00 relocated-identical; 0 callers" }
 "0xFA8F" = { name = "syscall_set_chr_banks", comment = "== NA2 syscall_set_chr_banks ($FA7F) score 1.00 relocated-identical; 0 callers" }
 "0xFA9D" = { name = "syscall_upload_exram_block", comment = "== NA2 syscall_upload_exram_block ($FA8D) score 1.00 relocated-identical; 0 callers" }
 "0xFAE6" = { name = "syscall_ppu_transfer_block", comment = "== NA2 syscall_ppu_transfer_block ($FAD6) score 1.00 relocated-identical; 0 callers" }
-"0xFB10" = { name = "native_fb10", comment = "BK-specific native (best NA2 syscall_ppu_transfer_block 0.59); 1 callers -- READ before naming" }
+"0xFB10" = { name = "ppu_cmd_queue_wait", comment = "queue PPU/MMC5 cmd $83 at $0713 (idx $0715), spin until NMI clears $0713 & 3" }
 "0xFB2B" = { name = "syscall_banked_blit_m3", comment = "== NA2 syscall_banked_blit_m3 ($FB1B) score 1.00 relocated-identical; 0 callers" }
 "0xFB33" = { name = "syscall_banked_ppu_blit", comment = "== NA2 syscall_banked_ppu_blit ($FB23) score 1.00 relocated-identical; 0 callers" }
-"0xFB3B" = { name = "ppu_banked_blit_impl", comment = "~ NA2 ppu_banked_blit_impl ($FB2B) score 0.89 diverged (reloc); same function -- verify; 2 callers" }
+"0xFB3B" = { name = "ppu_banked_blit_impl", comment = "PPU banked blit: wait $72, bank-switch $F973, nametable-addr $F9F8, stage $0714/16/17 (== NA2, VERIFIED)" }
 "0xFBB7" = { name = "syscall_set_sprite", comment = "== NA2 syscall_set_sprite ($FB8E) score 1.00 relocated-identical; 0 callers" }
 "0xFBDF" = { name = "syscall_palette_write", comment = "== NA2 syscall_palette_write ($FBB6) score 1.00 relocated-identical; 0 callers" }
 "0xFBF7" = { name = "syscall_set_fill_mode", comment = "== NA2 syscall_set_fill_mode ($FBCE) score 1.00 relocated-identical; 0 callers" }
 "0xFC02" = { name = "syscall_rng_next", comment = "== NA2 syscall_rng_next ($FBD9) score 1.00 relocated-identical; 0 callers" }
 "0xFC5B" = { name = "syscall_palette_swap", comment = "== NA2 syscall_palette_swap ($FC32) score 1.00 relocated-identical; 0 callers" }
 "0xFC82" = { name = "syscall_wait_nmi", comment = "== NA2 syscall_wait_nmi ($FC59) score 1.00 relocated-identical; 0 callers" }
-"0xFC8B" = { name = "native_fc8b", comment = "BK-specific native (best NA2 syscall_read_controller 0.67); 0 callers -- READ before naming" }
+"0xFC8B" = { name = "syscall_15_flag_6e6f", comment = "syscall id15: $66 = $6E|$6F; if nonzero set $9E (BK-specific; NOT NA2 read_ctrl)" }
 "0xFC96" = { name = "syscall_queue_nmi_request", comment = "== NA2 syscall_queue_nmi_request ($FC6D) score 1.00 relocated-identical; 0 callers" }
 "0xFCAB" = { name = "syscall_wait_nmi_request_done", comment = "== NA2 syscall_wait_nmi_request_done ($FC82) score 1.00 relocated-identical; 0 callers" }
 "0xFCB0" = { name = "syscall_set_scroll", comment = "== NA2 syscall_set_scroll ($FC87) score 1.00 relocated-identical; 0 callers" }
 "0xFCEC" = { name = "syscall_scroll_vsplit", comment = "== NA2 syscall_scroll_vsplit ($FCC3) score 1.00 relocated-identical; 0 callers" }
 "0xFD28" = { name = "syscall_set_vertical_split", comment = "== NA2 syscall_set_vertical_split ($FCFF) score 1.00 relocated-identical; 0 callers" }
 "0xFD56" = { name = "syscall_set_metasprite_2x2", comment = "== NA2 syscall_set_metasprite_2x2 ($FD2D) score 1.00 relocated-identical; 0 callers" }
-"0xFDA2" = { name = "native_fda2", comment = "BK-specific native (best NA2 syscall_set_sound_param_07b3 0.44); 1 callers -- READ before naming" }
+"0xFDA2" = { name = "set_sound_param_072a", comment = "set $072D=1, $072A=$52 (sound param; real entry $FDA3)" }
 "0xFDAE" = { name = "syscall_play_music", comment = "== NA2 syscall_play_music ($FD85) score 1.00 relocated-identical; 0 callers" }
 "0xFE27" = { name = "syscall_set_sound_param_07b3", comment = "== NA2 syscall_set_sound_param_07b3 ($FDFE) score 1.00 relocated-identical; 0 callers" }
 "0xFE2D" = { name = "syscall_audio_reset", comment = "== NA2 syscall_audio_reset ($FE04) score 1.00 relocated-identical; 1 callers" }
 "0xFE57" = { name = "syscall_audio_is_playing", comment = "== NA2 syscall_audio_is_playing ($FE2E) score 1.00 relocated-identical; 0 callers" }
 "0xFE6D" = { name = "music_nmi_tick", comment = "== NA2 music_nmi_tick ($FE44) score 1.00 relocated-identical; 1 callers" }
-"0xFE9B" = { name = "native_fe9b", comment = "BK-specific native (best NA2 syscall_sound_drive_until_idle 0.62); 0 callers -- READ before naming" }
-"0xFEBC" = { name = "sound_update_pulse1", comment = "~ NA2 sound_update_pulse1 ($FE9B) score 0.84 diverged (reloc); same function -- verify; 1 callers" }
-"0xFEEF" = { name = "sound_update_pulse2", comment = "~ NA2 sound_update_pulse2 ($FECE) score 0.84 diverged (reloc); same function -- verify; 1 callers" }
+"0xFE9B" = { name = "syscall_sound_drive_until_idle", comment = "syscall id30: enable APU $4015=$0F + MMC5 $5015=$03, loop pulse1/pulse2/$FF22 until $73==0 (== NA2 sound driver)" }
+"0xFEBC" = { name = "sound_update_pulse1", comment = "APU pulse-1 update; called by sound_drive_until_idle (== NA2, VERIFIED)" }
+"0xFEEF" = { name = "sound_update_pulse2", comment = "APU pulse-2 update; called by sound_drive_until_idle (== NA2, VERIFIED)" }
 "0xFF20" = { name = "sound_update_noise", comment = "== NA2 sound_update_noise ($FF01) score 0.98 relocated-identical; 1 callers" }
 "0xFF22" = { name = "sound_update_noise_ff22", comment = "== NA2 sound_update_noise ($FF01) score 1.00 relocated-identical; 1 callers" }
-"0xFF55" = { name = "native_ff55", comment = "BK-specific native (best NA2 syscall_upload_exram_block 0.31); 0 callers -- READ before naming" }
-"0xFF7A" = { name = "native_ff7a", comment = "BK-specific native (best NA2 nmi_flush_ppu_fill 0.58); 1 callers -- READ before naming" }
+"0xFF55" = { name = "syscall_read_vram_block", comment = "syscall id31 (BK-NEW): src $52:53->$AB:AC dst $54:55->$A7:A8 count $56/57->$0714/15, trigger $07B4 wait; NMI impl $FF7A" }
+"0xFF7A" = { name = "nmi_read_vram_block", comment = "NMI side of syscall_read_vram_block: set PPU addr $AB:AC, read $2007 -> ($A7) for $0714/$0715 bytes" }
+
+# --- residue reads (BK-specific / syscall stubs resolved 2026-07-01) ---
+"0xFCE9" = { name = "syscall_19_rts_stub", comment = "syscall id19: bare RTS no-op stub (== NA2 id19)" }
+"0xFCEA" = { name = "syscall_20_rts_stub", comment = "syscall id20: bare RTS no-op stub (== NA2 id20)" }
+"0xFCEB" = { name = "syscall_21_rts_stub", comment = "syscall id21: bare RTS no-op stub (== NA2 id21)" }
 
 [prg.data]
