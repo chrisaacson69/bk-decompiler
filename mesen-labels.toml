@@ -95,6 +95,77 @@
 "0x0004" = { name = "vm_fp", comment = "VM frame pointer (family-invariant)" }
 "0x0006" = { name = "vm_ip", comment = "VM instruction pointer (family-invariant)" }
 "0x0050" = { name = "syscall_id", comment = "BIOS syscall id, read by dispatch $F8ED (asl -> table $F917)" }
+# --- app-bank globals: control/mode, command dispatch, siege, capture/ending, pickers (data-walk 2026-07-01) ---
+"0x71FA" = { name = "pending_event", comment = "control/event code driving os_run_mode: 0=none 1=battle 2=capture 3=game-over 4=conquer 5=restart" }
+"0x71FB" = { name = "sys_flags", comment = "system flag bits (OS $E298 checks bit2); byte after pending_event" }
+"0x71F7" = { name = "deadline_turn", comment = "scenario time-limit turn (check_time_limit vs turn_counter)" }
+"0x71FD" = { name = "resume_flag", comment = "continue-vs-new-game / first-frame redraw flag" }
+"0x71FF" = { name = "world_turn_idx", comment = "run_world_turn prefecture-loop index (into turn-order $7200)" }
+"0x799C" = { name = "os_mode", comment = "current OS run-mode selector (os_run_mode; bank0 dispatch)" }
+"0x7A0A" = { name = "battle_active", comment = "flag: a tactical battle is in progress (post-battle gate mem_7A0A==1)" }
+"0x7A41" = { name = "msgbox_overlay_active", comment = "the msgbox sprite-overlay screen is up (toggle_msgbox_overlay/sub_8B5B)" }
+"0x7AB0" = { name = "suppress_recruit_flag", comment = "read-only/AI-suppress flag; gates the recruit-flag officer filter (sub_9337)" }
+"0x7AB2" = { name = "cur_prefecture", comment = "current command-target prefecture record ptr" }
+"0x7AB4" = { name = "cur_command", comment = "current command id (set_command_and_run -> per-bank cmd_dispatch)" }
+"0x79CA" = { name = "map_focus", comment = "currently focused officer/prefecture record (portrait + map marker)" }
+"0x7AAC" = { name = "cur_officer_count", comment = "officer count of the current prefecture (load_prefecture_battle_stats)" }
+"0x7AAE" = { name = "cur_men_total", comment = "total Men of the current prefecture" }
+"0x7B50" = { name = "cur_ready_men", comment = "total Men of ready/deployable officers" }
+"0x7947" = { name = "officer_list_buf", comment = "scratch officer-pointer list buffer (build_officer_list target)" }
+"0x7243" = { name = "lord_turn_flag", comment = "per-lord (11 words) has-active-turn flag ($7243)" }
+"0x6013" = { name = "char0_popularity", comment = "char[0] popularity word (char_array+14); reused as national-power accumulator by compute_national_power" }
+# picker state
+"0x7B48" = { name = "pick_saved_count", comment = "officer-picker: saved list count (persist across pages)" }
+"0x7B4A" = { name = "pick_saved_page", comment = "officer-picker: saved page" }
+"0x7B4C" = { name = "pick_multi_active", comment = "officer-picker: multi-select session active (==1)" }
+"0x7B4E" = { name = "encounter_flag", comment = "special-encounter occurred flag (re-run ruler menu mode 5)" }
+# siege / strategic battle (bank 7)
+"0x7BEE" = { name = "siege_defender", comment = "siege: defender prefecture record" }
+"0x7BF0" = { name = "siege_attacker", comment = "siege: attacker prefecture record" }
+"0x7BF2" = { name = "siege_adjacency", comment = "siege: attacker adjacency list ptr" }
+"0x7BF4" = { name = "siege_reinforce", comment = "siege: reinforcement slot count / free room" }
+"0x7BF5" = { name = "siege_target_idx", comment = "siege: retreat/target prefecture index" }
+"0x7BF6" = { name = "siege_escape_list", comment = "siege: escaping-officer pointer list" }
+"0x7C86" = { name = "siege_sprite_a", comment = "siege screen sprite-VRAM handle A" }
+"0x7C88" = { name = "siege_sprite_b", comment = "siege screen sprite-VRAM handle B" }
+# capture / ending events (banks 0/13/14)
+"0x7A0E" = { name = "captured_officer", comment = "the captured/defeated officer for capture events" }
+"0x7936" = { name = "defeated_ruler_id", comment = "char id of a conquered/defeated ruler (endgame display)" }
+"0x7AA0" = { name = "ending_ruler", comment = "victor/restored ruler char record (ending)" }
+"0x7AA2" = { name = "ending_is_player", comment = "flag: the ending ruler is a human player" }
+"0x7A9E" = { name = "new_game_flag", comment = "flag: new game vs continue (difficulty prompt)" }
+"0x7C8A" = { name = "event_shown", comment = "flag: a calamity/event message was shown this turn" }
+"0x7C0C" = { name = "view_flag_c", comment = "View menu sub-state flag" }
+"0x7C0E" = { name = "view_dirty", comment = "View menu: a change was made" }
+# save signature
+"0x77D5" = { name = "save_sig_k", comment = "disk save signature byte 0 = "K" (cmd_save_game validates $77D5-D8="KOEI")" }
+"0x77D6" = { name = "save_sig_o", comment = "disk save signature byte 1 = "O"" }
+"0x77D7" = { name = "save_sig_e", comment = "disk save signature byte 2 = "E"" }
+"0x77D8" = { name = "save_sig_i", comment = "disk save signature byte 3 = "I"" }
+# event/game-over textbox geometry (draw_fmt_de18)
+"0x79E7" = { name = "event_win_a", comment = "event/game-over textbox geometry param (draw_fmt_de18)" }
+"0x79E8" = { name = "event_win_b", comment = "event textbox geometry param" }
+"0x79E9" = { name = "event_win_c", comment = "event textbox geometry param" }
+"0x79ED" = { name = "event_win_d", comment = "event textbox geometry param" }
+# battle-engine scratch (banks 9/10/11)
+"0x7A78" = { name = "deploy_sprite_chr", comment = "battle deploy-list sprite CHR-VRAM handle" }
+"0x7A8A" = { name = "ai_best_cell", comment = "battle AI: best target cell (threat_at arg)" }
+"0x7A8C" = { name = "ai_best_score", comment = "battle AI: best threat score (init 80)" }
+"0x7E8C" = { name = "battle_multi_flag", comment = "battle: multiple-target/candidate flag (count>=2)" }
+"0x7ED4" = { name = "saved_cell_y", comment = "battle: saved cursor cell Y" }
+"0x7F2E" = { name = "battle_sprite_h0", comment = "battle deploy/UI sprite-VRAM handle 0" }
+"0x7F30" = { name = "battle_sprite_h1", comment = "battle sprite-VRAM handle 1 (= h0 + 192)" }
+"0x7F32" = { name = "battle_sprite_h2", comment = "battle sprite-VRAM handle 2 (= h1 + 132)" }
+"0x7F34" = { name = "battle_sprite_h3", comment = "battle sprite-VRAM handle 3 (deploy-list attr; = h2 + 132)" }
+"0x7F36" = { name = "battle_sprite_h4", comment = "battle full-screen sprite-VRAM handle" }
+"0x7F3C" = { name = "ai_scratch_0", comment = "bank11 AI planning scratch (8-byte block $7F3C-$7F43)" }
+"0x7F3D" = { name = "ai_scratch_1", comment = "bank11 AI planning scratch" }
+"0x7F3E" = { name = "ai_scratch_2", comment = "bank11 AI planning scratch" }
+"0x7F3F" = { name = "ai_scratch_3", comment = "bank11 AI planning scratch" }
+"0x7F40" = { name = "ai_scratch_4", comment = "bank11 AI planning scratch" }
+"0x7F41" = { name = "ai_scratch_5", comment = "bank11 AI planning scratch" }
+"0x7F42" = { name = "ai_scratch_6", comment = "bank11 AI planning scratch" }
+"0x7F43" = { name = "ai_scratch_7", comment = "bank11 AI planning scratch" }
 
 [prg.bank31]
 # --- bank 30 TEXT/UI/WIDGET library bytecode (fixed $C000-$DFFF, resolves in every bank) — batch 1 ---
