@@ -77,14 +77,19 @@ Per-bank scan of byte `+0` (window-JMP header) and `+3` (the `20 2a e4` stub):
 - **Data/native (no stub):** 13, 15, 17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29; **bank 25 = all `$FF`
   padding**.
 
-## Open items (do NOT guess — surface in the walk)
+## Open items
 
-1. **Bank 16/31 windows** — own-call `operand & 0x1FFF` test (both carry the stub but header points at
-   fixed OS main).
-2. **Cross-bank trampoline** (`call_in_bank` analog; rot3k2 = `$F412`) — locate during the OS/native walk.
-3. **`syscall_table` full decode + names** — cross-match id→handler vs NA2's table (id0=reset confirmed).
-4. **128K CHR-ROM extraction** (nes-render; == NA2's, 8K CHR banks).
-5. **Record/string schemas** — front-load per the data-labeling-earlier lesson; oracle = NA2 schema +
-   the game manual (Water Margin officer roster).
+1. ~~**Bank 16/31 windows**~~ — RESOLVED: bank 16 = `$A000` (own `$Axxx` CALLs, no `$8xxx`); bank 31
+   = the fixed OS bank itself (subs at `$E0xx`). Default window map is correct as-is.
+2. ~~**Cross-bank trampoline**~~ — RESOLVED: `call_in_bank = $C118` (== NA2 `$DCD1`); `bankcall_fn`
+   wired in `games.toml [bk]`, so the decompiler renders `call_in_bank(window,bank,addr,args)` and
+   auto-resolves targets as banks get walked.
+3. ~~**`syscall_table` decode + names**~~ — RESOLVED in the native-floor pass: 32/32 ids named.
+4. **Static ROM (banks 30+31) native floor** — DONE: 314 symbols, 0 placeholders (`docs/` + labels).
+5. **128K CHR-ROM extraction** (nes-render; == NA2's, 8K CHR banks). *(pending)*
+6. **Per-bank bytecode walk** — the remaining work: OS bytecode from `os_main $E0E6` (bank 31), then
+   the app/lib banks (`$8000` {0,1,9,12,14,26} · `$A000` {2-8,10,11,16}), naming subs via `/label-walk`.
+7. **Record/string schemas** — front-load per the data-labeling-earlier lesson; oracle = NA2 schema +
+   the game manual (Water Margin officer roster). *(pending data-walk)*
 
 Engine constants → `koei-nes/tools/games.toml` `[bk]`. Symbols → `mesen-labels.toml`.
