@@ -84,6 +84,13 @@ bank-27 extended-record names (place names vs person names) + structure:
 list** (neighbor prefecture indices, `$FF`-terminated) · `+26` = terrain/type. Accessors:
 `load_prefecture_name`, `get_prefecture_castles`, `get_prefecture_adjacency`.
 
+### Prefecture RAM record (`$733A`, 24 bytes) — econ fields un-genericized by the town commands (bank 5)
+Buy/sell caps prove the WORD econ fields (now in the decompiler schema, so they annotate `->gold` etc.):
+**`+6` = Gold** (cap `0x270F`=9999, manual Max ✓) · **`+8` = Food** (cap 9999) · **`+12` = Metal** (cap
+`0x03E7`=999, manual Max ✓). Byte fields from the same commands: `+14` = Rate/market factor (price =
+`(+14+50)·qty/100`), `+18` = Support (incite drains it; `<100` gate), `+19`/`+20` = support/development
+values (Train raises `+20`). `+10` (Fur?) and the Heroes/Men/Arms/People bytes still pending later commands.
+
 ### Character ext record (bank-27 `$8004`, stride 24)
 `+0..` NUL-terminated name · **stat block at `+20/+21/+22`**. Copied into the RAM char record at `+7/+8/+9`,
 accessed as `officer_stat(rec, idx)` / `get_char_stat(rec, idx)` (idx 0/1/2). **Now cross-confirmed by

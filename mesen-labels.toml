@@ -2458,3 +2458,36 @@
 "0x82C1" = { name = "show_credits", comment = "intro credits sequence: KOEI PRESENTS / KOU SHIBUSAWA / Nintendo (timed reveals)" }
 "0x838C" = { name = "run_intro", comment = "run intro: show_credits then show_title_screen" }
 "0x839C" = { name = "intro_main", comment = "intro main: chr/palette setup, sprite alloc, run_intro, fade out" }
+
+[prg.bank5]
+# --- bank 5 TOWN/ECONOMY COMMANDS ($A000): market/downtown/recruit/divine/rumors/train/feast/give/incite ---
+"0xA003" = { name = "cmd_dispatch", comment = "dispatch town/economy command via table $B24C[mem_7AB4] on prefecture mem_7AB2" }
+"0xA020" = { name = "cmd_marketplace", comment = "MARKETPLACE: buy/sell Food(+8)/Metal(+12) vs Gold(+6); shows econ totals" }
+"0xA0CB" = { name = "cmd_sell_food", comment = "sell surplus food/produce for Gold based on troops & support(+19)" }
+"0xA1F7" = { name = "cmd_downtown", comment = "DOWNTOWN menu: Recruit / Divine / Rumors" }
+"0xA269" = { name = "cmd_buy_ships", comment = "buy ships: build hero list, prompt count, deduct Gold, assign ships (+17.6)" }
+"0xA428" = { name = "cmd_travel", comment = "TRAVEL: pick destination (Market/Downtown/Smithy/Shipyard) via ptr-table $B3C5, or move" }
+"0xA52C" = { name = "cmd_travel_officer", comment = "travel with a subordinate officer (confirm + recruit_ui gate)" }
+"0xA584" = { name = "show_rumor_results", comment = "display list of wandering heroes found by rumors" }
+"0xA64B" = { name = "draw_officer_select_rows", comment = "draw 13-row officer selection list (name + region)" }
+"0xA6AD" = { name = "select_recruit_officer", comment = "build free-officer list of prefecture, pick one to recruit" }
+"0xA6ED" = { name = "cmd_recruit", comment = "RECRUIT: recruit a wandering officer into the prefecture (incite check, set loyalty)" }
+"0xA8D8" = { name = "calc_recruit_result", comment = "recruit outcome: 0 fail / 1 refuse / 2 accept (stats vs threshold)" }
+"0xA983" = { name = "draw_gold_left", comment = "draw remaining Gold (prefecture +6)" }
+"0xA994" = { name = "cmd_divine", comment = "DIVINE: fortune-tell an officer (reveal thoughts/stats), costs Gold" }
+"0xAA2C" = { name = "is_wanderer_available", comment = "wandering officer (+17 &160==160) available to be found by rumors" }
+"0xAA85" = { name = "cmd_rumors", comment = "LISTEN TO RUMORS: find wandering heroes near the prefecture, costs Gold" }
+"0xAB11" = { name = "redraw_status_regions", comment = "redraw the two status regions after a trade" }
+"0xAB31" = { name = "cmd_buy_resource", comment = "buy resource [arg2] (cap 9999 if arg3==5 else 999) with Gold; price by charisma" }
+"0xAC28" = { name = "cmd_sell_resource", comment = "sell resource [arg2] for Gold (cap Gold 9999); price by charisma" }
+"0xACE5" = { name = "draw_divine_result", comment = "draw the divine/fortune result text for an officer" }
+"0xAD50" = { name = "draw_cmd_result", comment = "draw the command result message box (message id arg1, value arg2)" }
+"0xADBD" = { name = "cmd_train", comment = "TRAIN: recruit-train an officer to raise prefecture Skill (+20)" }
+"0xAE71" = { name = "cmd_feast", comment = "FEAST: hold a feast (costs Gold) to raise officer loyalty/troops" }
+"0xAF31" = { name = "cmd_rest", comment = "REST: rest the officers (+10 troops each)" }
+"0xAF8B" = { name = "can_incite", comment = "prefecture support (+18) < 100" }
+"0xAF9E" = { name = "cmd_incite", comment = "INCITE: spread discontent in a target prefecture (costs Gold, +18 support drain)" }
+"0xB05B" = { name = "can_give_gold", comment = "officer loyalty (+13) < 100" }
+"0xB06D" = { name = "count_same_liege", comment = "count of 49 prefectures whose officer serves the same liege as arg1" }
+"0xB094" = { name = "cmd_give", comment = "GIVE: give Gold to an officer to raise loyalty (+13)" }
+"0xB1ED" = { name = "cmd_solicit_menu", comment = "SOLICIT menu: Incite / Give" }
