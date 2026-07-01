@@ -85,10 +85,28 @@ list** (neighbor prefecture indices, `$FF`-terminated) · `+26` = terrain/type. 
 `load_prefecture_name`, `get_prefecture_castles`, `get_prefecture_adjacency`.
 
 ### Character ext record (bank-27 `$8004`, stride 24)
-`+0..` NUL-terminated name · **stat block at `+20/+21/+22`** (`max_char_stat3`/`sum_char_stat3` use these).
-Stat identity **inferred** from Water Margin archetypes (verify vs the officer-info display code):
-**`+22` = Strength** (Li Kui=100, Lu Zhishen=88, Song Jiang=62), **`+21` = Wisdom** (Song Jiang=100,
-Li Kui=24), `+20` = Dexterity? (81/59/63). `+19` = `$80`/`$C0` flag; `+23` = small field (loyalty/age?).
+`+0..` NUL-terminated name · **stat block at `+20/+21/+22`**. Copied into the RAM char record at `+7/+8/+9`,
+accessed as `officer_stat(rec, idx)` / `get_char_stat(rec, idx)` (idx 0/1/2). **Now cross-confirmed by
+TWO oracles** (data-dump values + battle-code role):
+- **`+22` (idx2) = Strength** — HIGH confidence: Li Kui=100 value **and** it gates charge/duel personal
+  combat (`roll_percent(officer_stat(x,2))`, assassinate). Two independent oracles agree.
+- **`+21` (idx1) = Wisdom** (or a war/ranged stat) — Song Jiang=100 value; battle role gates ranged/attack
+  skill (`>=40` ranged, `>=60`). MEDIUM.
+- **`+20` (idx0) = Dexterity** — battle role governs movement/reach (`advance if troops < 110-stat`). MEDIUM.
+`+19` = `$80`/`$C0` flag; `+23` = small field (loyalty/age?). Exact `+21`/`+20` names: pin at the `View`
+officer-info screen (draws each stat next to its label string).
+
+### Character RAM record byte fields (`$6005`, 18 bytes — un-genericized by the battle walk)
+Roles now grounded in usage across banks 2/9/10/11 (byte fields stay raw in the decompiler by convention;
+documented here):
+| off | field | evidence |
+|---|---|---|
+| `+3` | linked char-id / roster link | `(byte+3)*18 + $6005` reindex; player-slot match |
+| `+4` | serves/parent index + deploy flags (hi nibble) | insert sets `+4 = container idx`; `& 240` = deployed |
+| **`+5`** | **battle soldiers/troops** | 62 sites: drained by attacks, `<40`→replenish, `troops_to_units` |
+| `+7/+8/+9` | the 3 stats (Dex / Wis / **Str**) | `officer_stat(rec,idx)` = `byte[rec+idx+7]` (see ext record) |
+| **`+16`** | **People / follower pool** | `officer_rating = +5/5 + +16`; `officer_consume_16`; capture drains it |
+| `+17` | flags / **Position** | bit7 captured/active; bits0-5 = position (3/6/7 = player-controlled) |
 
 ### RAM record WORD fields (in `koeivm/vm_decompile.py`, generic-honest until specifics)
 `+0`(raw) / `+2` `next2` / `+4` `next4` — the three intrusive list-links; low byte `+4` = the container
