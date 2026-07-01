@@ -2701,3 +2701,53 @@
 "0xB8CC" = { name = "solicit_gold", comment = "solicit Gold (+6) via an officer roll; return 16/17" }
 "0xB94B" = { name = "solicit_metal", comment = "solicit Metal (+10) via an officer roll; return 17" }
 "0xB9D6" = { name = "cmd_solicit", comment = "SOLICIT: Gold / Metal via an officer" }
+
+[prg.bank0]
+# --- bank 0 BOOT/TITLE/NEWGAME/ENDING ($8000-lib): title menu, scenario+player setup, capture/victory events ---
+# NOTE: $8428 draw_stat_labels + $847C create_player_officer PIN the char stat offsets (see docs/schema.md)
+"0x8003" = { name = "bank0_dispatch", comment = "$8000-lib entry: mem_799C 3=endgame_dispatch else=title_menu" }
+"0x8022" = { name = "load_palette_banked", comment = "copy a 16-byte palette from bank 2 and load it" }
+"0x8062" = { name = "text_mode_0", comment = "set text render mode 0" }
+"0x806D" = { name = "text_mode_3", comment = "set text render mode 3" }
+"0x8078" = { name = "draw_main_window", comment = "open the main 28x24 window" }
+"0x8097" = { name = "draw_menu_box", comment = "draw a bordered box from geometry table $938F[arg]" }
+"0x80FD" = { name = "draw_prompt_row23", comment = "centered prompt label on row 23" }
+"0x812D" = { name = "draw_prompt_row24", comment = "centered prompt label on row 24" }
+"0x815D" = { name = "draw_indexed_title", comment = "draw title string $9397 with a numeric arg" }
+"0x8178" = { name = "draw_labeled_field", comment = "draw a label string + value at (x,y,mode)" }
+"0x819A" = { name = "draw_numbered_field", comment = "draw an index + label + value at (x,y,mode)" }
+"0x81C1" = { name = "a_button_pressed", comment = "true if A was just pressed" }
+"0x81DA" = { name = "finalize_player_slots", comment = "write player picks into char records, flag active officers by turn" }
+"0x82B8" = { name = "draw_continue_status", comment = "saved-game status line: difficulty / turn / scenario" }
+"0x8305" = { name = "show_continue_status", comment = "show saved-game status" }
+"0x8310" = { name = "ai_boost_ruler_men", comment = "raise the 11 AI rulers Men (+16) by difficulty at game start" }
+"0x836D" = { name = "select_difficulty", comment = "pick difficulty level (1-5)" }
+"0x83B6" = { name = "roll_stat_display", comment = "randomize a stat +/-, animate, confirm with A" }
+"0x8428" = { name = "draw_stat_labels", comment = "ORACLE: draw stat labels Body/Strength/Dexterity/Wisdom + Integrity/Mercy/Courage" }
+"0x847C" = { name = "create_player_officer", comment = "roll a player officer stats interactively (draws each stat by label)" }
+"0x859E" = { name = "select_starting_officer", comment = "grid-pick a starting hero from the scenario candidate roster" }
+"0x8709" = { name = "draw_candidate_roster", comment = "draw the scenario 7 candidate heroes and pick starters" }
+"0x88DA" = { name = "prompt_player_count", comment = "prompt how many human players" }
+"0x8947" = { name = "load_scenario_data", comment = "load/decompress a scenario data block into $6004" }
+"0x8996" = { name = "select_scenario", comment = "choose one of 4 scenarios" }
+"0x8A44" = { name = "setup_new_game", comment = "new-game flow: scenario -> player count -> create officers" }
+"0x8AE2" = { name = "new_game", comment = "start a new game (setup + difficulty)" }
+"0x8AF4" = { name = "clear_player_slots", comment = "init the 7 player slots ($7A66) to 255" }
+"0x8B1C" = { name = "title_menu", comment = "TITLE main menu loop: New Game / Continue" }
+"0x8CE9" = { name = "draw_the_end", comment = "draw the END screen and hang" }
+"0x8D39" = { name = "prompt_play_again", comment = "ask to play another game (mem_71FA=5)" }
+"0x8D61" = { name = "fade_wait_audio", comment = "fade in, wait for audio to finish, fade out, clear" }
+"0x8D7B" = { name = "draw_event_portrait", comment = "draw an event portrait + 2 centered text lines" }
+"0x8DFB" = { name = "show_captured_msg", comment = "event: <char> was taken prisoner" }
+"0x8E25" = { name = "show_conquered_msg", comment = "event: <char> has been conquered" }
+"0x8E4F" = { name = "show_defeat_animation", comment = "defeat cutscene (burning castle)" }
+"0x8F50" = { name = "handle_capture_event", comment = "on capture/conquer: show msg, then check game over / play again" }
+"0x8F89" = { name = "handle_conquered_event", comment = "on prefecture conquered: show defeat animation + play again" }
+"0x8FA0" = { name = "show_ruler_intro", comment = "draw a ruler portrait + name intro" }
+"0x9027" = { name = "endgame_dispatch", comment = "game-over routing (mem_71FA): capture/conquer/victory/end" }
+"0x9096" = { name = "busy_wait20", comment = "tight 20-count busy loop" }
+"0x90A8" = { name = "anim_falling_sprite", comment = "animate a falling sprite (victory)" }
+"0x90E6" = { name = "victory_fireworks", comment = "victory ending celebration animation" }
+"0x923B" = { name = "show_victory_titles", comment = "show 3 victory title cards" }
+"0x92A0" = { name = "show_dynasty_restored", comment = "ending: turn count + "<ruler> restored" message" }
+"0x9333" = { name = "victory_sequence", comment = "full victory sequence (restored -> titles -> fireworks)" }

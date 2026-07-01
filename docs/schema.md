@@ -91,17 +91,20 @@ Buy/sell caps prove the WORD econ fields (now in the decompiler schema, so they 
 `(+14+50)·qty/100`), `+18` = Support (incite drains it; `<100` gate), `+19`/`+20` = support/development
 values (Train raises `+20`). `+10` (Fur?) and the Heroes/Men/Arms/People bytes still pending later commands.
 
-### Character ext record (bank-27 `$8004`, stride 24)
-`+0..` NUL-terminated name · **stat block at `+20/+21/+22`**. Copied into the RAM char record at `+7/+8/+9`,
-accessed as `officer_stat(rec, idx)` / `get_char_stat(rec, idx)` (idx 0/1/2). **Now cross-confirmed by
-TWO oracles** (data-dump values + battle-code role):
-- **`+22` (idx2) = Strength** — HIGH confidence: Li Kui=100 value **and** it gates charge/duel personal
-  combat (`roll_percent(officer_stat(x,2))`, assassinate). Two independent oracles agree.
-- **`+21` (idx1) = Wisdom** (or a war/ranged stat) — Song Jiang=100 value; battle role gates ranged/attack
-  skill (`>=40` ranged, `>=60`). MEDIUM.
-- **`+20` (idx0) = Dexterity** — battle role governs movement/reach (`advance if troops < 110-stat`). MEDIUM.
-`+19` = `$80`/`$C0` flag; `+23` = small field (loyalty/age?). Exact `+21`/`+20` names: pin at the `View`
-officer-info screen (draws each stat next to its label string).
+### Character ext record (bank-27 `$8004`, stride 24) — the MORAL triad
+`+0..` NUL-terminated name · **moral stat block at `+20/+21/+22`**. Accessed as `get_char_stat(rec, idx)` /
+`officer_stat(rec, idx)` (idx 0/1/2). **DEFINITIVELY PINNED 2026-07-01** by bank 0 `draw_stat_labels` ($8428)
++ `create_player_officer` ($847C): the game-creation screen draws each `get_char_stat(rec,idx)` next to an
+explicit label string. Corrects the earlier battle-role guess (which had these as Str/Dex/Wis):
+- **`+20` (idx0) = Integrity** — the recruitment gate ("low → hard to recruit high-integrity chars").
+- **`+21` (idx1) = Mercy** — CONFIRMED by two oracles: bank 8 `ai_make_weapons` solicits Gold when
+  `get_char_stat(leader,1) < 50`, and the manual says high-Mercy rulers yield less to Solicit.
+- **`+22` (idx2) = Courage** — CONFIRMED by two oracles: the battle duel-gate `roll_percent(officer_stat(x,2))`
+  matches the manual's "high courage accepts a duel" (was mis-read as Strength).
+
+This moral triad (Integrity/Mercy/Courage) is the **compatibility engine** — recruiting/loyalty is fast when a
+target's triad is close to (but ≤) the recruiter's. `+19` = `$80`/`$C0` flag; `+23` = small field (loyalty/age?).
+The **ability triad** (Strength/Dexterity/Wisdom) lives in the RAM record `+7/+8/+9` (below), NOT here.
 
 ### Character RAM record byte fields (`$6005`, 18 bytes — un-genericized by the battle walk)
 Roles now grounded in usage across banks 2/9/10/11 (byte fields stay raw in the decompiler by convention;
@@ -110,10 +113,15 @@ documented here):
 |---|---|---|
 | `+3` | linked char-id / roster link | `(byte+3)*18 + $6005` reindex; player-slot match |
 | `+4` | serves/parent index + deploy flags (hi nibble) | insert sets `+4 = container idx`; `& 240` = deployed |
-| **`+5`** | **battle soldiers/troops** | 62 sites: drained by attacks, `<40`→replenish, `troops_to_units` |
-| `+7/+8/+9` | the 3 stats (Dex / Wis / **Str**) | `officer_stat(rec,idx)` = `byte[rec+idx+7]` (see ext record) |
+| **`+5`** | **Body** (stamina, Max 100) | PINNED by bank 0 `create_player_officer` (drawn under the "Body" label); drained by combat, `<40`→replenish/rest, `+5/month`. (Earlier "battle troops" reading corrected.) |
+| **`+7/+8/+9`** | **Strength / Dexterity / Wisdom** (ability triad) | PINNED 2026-07-01 by bank 0 `draw_stat_labels`+`create_player_officer`: `+7`=Strength(row16), `+8`=Dexterity(row18), `+9`=Wisdom(row20). NOT the moral triad. |
 | **`+16`** | **Men** (officer soldiers, Max 100) | Hire/Give Men adjust it (`max_all_men` sets 100); `officer_rating = +5/5 + +16`; capture drains it |
 | `+17` | flags / **Position** | bit7 captured/active; bits0-5 = position (3/6/7 = player-controlled) |
+
+**⚠ Stat-offset correction (2026-07-01, bank-0 pin):** the ability triad is the RAM `+7/+8/+9`
+(Strength/Dexterity/Wisdom); the moral triad Integrity/Mercy/Courage is `get_char_stat(rec,0/1/2)` = ext
+record `+20/+21/+22`. The battle-walk had transiently swapped these (calling ext `+20/21/22` = Dex/Wis/Str).
+`officer_rating = (+5 Body)/5 + (+16 Men)` — so combat "strength" mixes Body-stamina and Men, not the Strength stat.
 
 ### RAM record WORD fields (in `koeivm/vm_decompile.py`, generic-honest until specifics)
 `+0`(raw) / `+2` `next2` / `+4` `next4` — the three intrusive list-links; low byte `+4` = the container
@@ -121,9 +129,9 @@ index `(ptr-733A)/24`. `+17` (byte) = flags (bit7 active, bits0-5 position/type)
 ptr. A prefecture's +0/+2/+4 are heads of officer-lists (chars in that prefecture, split by status);
 see `rebuild_officer_lists $D7EB`, `list_relink_u<X>_i<Y>`, `list_prepend_i<N>`.
 
-**Still generic → next specific to chase:** the full character stat block and the exact `+20/+21/+22`
-labels need the **officer-info display code** (the `View` command in an app bank) — it draws each stat
-next to its label string, pinning the offset→name map directly.
+**Stat block RESOLVED:** the offset→name map was pinned by bank 0's `draw_stat_labels`/`create_player_officer`
+(the new-game creation screen, not `View`). Ability triad = RAM `+7/8/9` (Str/Dex/Wis); moral triad =
+`get_char_stat(rec,0/1/2)` = ext `+20/21/22` (Integrity/Mercy/Courage); `+5` = Body. All manual-consistent.
 
 ## Next (data-walk, later)
 Map these fields to record **byte offsets**: find the officer-array and prefecture-array base addresses
