@@ -12,3 +12,6 @@
 
 # === Binary scratch ===
 *.xlsx
+
+# === game manuals (copyright scans) ===
+*.pdf
