@@ -8,6 +8,20 @@
 # (.70-.90, verify), 14 BK-specific (<.70, read). VM/table anchors below are recon-verified (docs/00).
 
 [ram]
+# --- bank-2 battle/command state (walk 2026-07-01) ---
+"0x71F9" = { name = "difficulty", comment = "difficulty/player-count scaling factor" }
+"0x7350" = { name = "prefecture_alt", comment = "secondary prefecture record table (stride 24)" }
+"0x7A66" = { name = "player_side", comment = "active player side index (0/1) in battle" }
+"0x7A68" = { name = "side0_officer", comment = "side-0 lead officer index" }
+"0x7A6A" = { name = "side1_officer", comment = "side-1 lead officer index" }
+"0x7AFC" = { name = "list_page_max", comment = "paged-list max page" }
+"0x7AFE" = { name = "list_page", comment = "paged-list current page (officer roster menu)" }
+"0x7B44" = { name = "cell_flags2", comment = "battle grid cell flags 2 (168)" }
+"0x7BE6" = { name = "sel_officer", comment = "selected officer index (roster menu)" }
+"0x7BEC" = { name = "cell_flags", comment = "battle grid cell flags (14x12=168; bit7 reachable/visited, bit6 mark)" }
+"0x7D3C" = { name = "cell_data", comment = "battle grid per-cell word (stride 28/row): unit/move-cost" }
+"0x7F26" = { name = "cur_cell_x", comment = "battle-map current/cursor cell X" }
+"0x7F28" = { name = "cur_cell_y", comment = "battle-map current/cursor cell Y" }
 # --- bank-16 app-lib state (walk 2026-07-01) ---
 "0x71F4" = { name = "turn_counter", comment = "turn/month counter" }
 "0x7290" = { name = "prefecture_flag", comment = "per-prefecture (49) flag byte, indexed (ptr-733A)/24" }
@@ -608,6 +622,55 @@
 "0x9BE5" = { name = "msg_8_defeating_the_evil_gao", comment = "=8'defeating the Evil Gao Qiu." }
 
 [prg.bank2]
+# --- bank 2 BATTLE/COMMAND ACTION library bytecode (8 callers; co-resident bank 9 @ $8000) ---
+"0xA003" = { name = "calc_action_effect", comment = "apply an action effect: bump target stats via muldiv of officer arms(+7)/char stat, RNG" }
+"0xA069" = { name = "apply_recruit_gain", comment = "raise officer loyalty (char +13) from best-stat vs target stats (recruit/persuade)" }
+"0xA0D0" = { name = "apply_incite_effect", comment = "incite/gift effect: raise +18 field, drain +8, scaled by charisma(+14) & subordinate stat" }
+"0xA13E" = { name = "calc_persuade_power", comment = "muldiv(arg3, officer skill+8, ...) x (subordinate Str +100)/200" }
+"0xA165" = { name = "calc_action_str", comment = "action strength from officer arms/skill (+7/+8) x arg2, reduced by target stat" }
+"0xA1AC" = { name = "calc_defense_factor", comment = "defense factor from officer +7/+8 x subordinate stat / troop-sum" }
+"0xA1E4" = { name = "calc_random_dmg", comment = "random damage: muldiv(rand1-3, 500 - 4*subordinate stat, 50)" }
+"0xA20A" = { name = "scale_by_charisma", comment = "muldiv(officer charisma(+14)+50, arg2, 100)" }
+"0xA21D" = { name = "sum_troops_round30", comment = "sum field+16 over ptr-array arg1, round down to multiple of 30 (+30)" }
+"0xA245" = { name = "show_msg_a7de", comment = "msgbox + titled string $A7DE[arg1]" }
+"0xA25D" = { name = "apply_incite_prefecture", comment = "incite check (char/prefecture stats + RNG); on success blend prefecture +19/+20 support" }
+"0xA36D" = { name = "resolve_unit_attack", comment = "resolve attack between two grid units (troop-sum compare + RNG + roll); player -> bank9 sim" }
+"0xA41C" = { name = "get_char_region", comment = "word at region-table $7243[ region_of(char) ]" }
+"0xA43E" = { name = "assign_officer_prefecture", comment = "assign officer arg2 to a prefecture with room (<35), preferring arg1 or a neighbor; relink" }
+"0xA509" = { name = "show_msg_a7e3", comment = "msgbox + label $A7E3" }
+"0xA519" = { name = "draw_officer_roster", comment = "draw 13-row officer roster (name + field) from ptr-array" }
+"0xA57B" = { name = "draw_officer_roster_sel", comment = "draw 13-row officer roster with selection markers (+17 &64)" }
+"0xA603" = { name = "draw_roster_cursor", comment = "draw/highlight one roster cursor row (arg1)" }
+"0xA642" = { name = "select_officer_paged", comment = "paged officer-roster selection menu (13/page, grid_select + page flip); return chosen ptr" }
+"0xA72F" = { name = "draw_prefecture_card", comment = "draw prefecture arg1 status card: name, map cell, owner char tiles, econ fields +6/+8, counts" }
+"0xB003" = { name = "draw_unit_sprite", comment = "draw a battle unit sprite at its cell (arg3 selects tile pair)" }
+"0xB02F" = { name = "replenish_troops", comment = "if prefecture troops(+5)<40, +2 (max 40) and refresh unit" }
+"0xB04F" = { name = "resolve_ranged_attack", comment = "ranged/volley: for 7 adjacent dirs, roll hit by direction table, apply, refresh" }
+"0xB0ED" = { name = "try_move_to_cell", comment = "attempt move/advance into cell (arg2,arg3): terrain cost + RNG; on success set cell flags" }
+"0xB18F" = { name = "unit_enter_prefecture", comment = "unit enters/captures a prefecture: relink officer between prefecture lists, set owner, reorg" }
+"0xB2AB" = { name = "spend_stamina", comment = "officer stamina(+5) -= 1; add_carry to +7/+8" }
+"0xB2D3" = { name = "set_moved_flag", comment = "set/refresh officer +2 moved flag (|64 &239)" }
+"0xB2EC" = { name = "maybe_raise_stat", comment = "if arg2 stat > arg1 stat: add_carry100 experience" }
+"0xB313" = { name = "announce_side_action", comment = "draw battle action message ($BE5B/6F/7A) for a side; bank9 sub_8F23" }
+"0xB34C" = { name = "apply_battle_result", comment = "apply a battle exchange result: messages, exp gains, refresh both units" }
+"0xB3AD" = { name = "calc_melee_damage", comment = "melee damage: muldiv(troops(+5)+arg5, rand85-115, 100) then arg2/arg3 share /3 +arg4+1" }
+"0xB3D6" = { name = "resolve_melee_rounds", comment = "melee loop: two units trade damage (calc_melee_damage) until one at 0; apply outcome" }
+"0xB495" = { name = "apply_melee_result", comment = "post-melee: recompute troops(+5) by loser mercy(+16); add_carry exp both" }
+"0xB4EE" = { name = "apply_withdraw", comment = "withdrawal effect: attacker troops(+5)-=4, defender +5-=1, exp" }
+"0xB538" = { name = "duel_odds_check", comment = "duel odds: ratio of the two sides power, win if ratio >= rand70-110" }
+"0xB579" = { name = "try_flee", comment = "flee attempt: Dexterity check + troops>=10 + path check; return success" }
+"0xB5B1" = { name = "cmd_duel", comment = "DUEL command: player picks target, message, resolve (flee/duel_odds -> melee)" }
+"0xB6C2" = { name = "sum_battle_power", comment = "sum officer_rating over all occupied battle-grid cells (14x12)" }
+"0xB706" = { name = "mark_cell", comment = "set reachable/visited bit7 on current cell ($7BEC)" }
+"0xB721" = { name = "mark_reachable", comment = "flood-mark cells reachable within move range from unit arg1 (nested adjacency, arg2 threshold)" }
+"0xB7C4" = { name = "resolve_multi_attack", comment = "multi-target assault: for each enemy in roster, sim + damage exchange + messages" }
+"0xB9A0" = { name = "resolve_charge_attack", comment = "charge/bombard: spend troops, damage an adjacent enemy officer, chance to counter" }
+"0xBAC1" = { name = "announce_defeat", comment = "draw defeat/capture message; bank9 sub_8F23" }
+"0xBAEA" = { name = "try_capture", comment = "capture chance from People(+16) ratio + RNG; on hit capture (bank9 sub_85DB)" }
+"0xBB31" = { name = "resolve_duel", comment = "full duel: two officers trade People(+16) damage (share formula); winner announced" }
+"0xBC0C" = { name = "pay_cell_cost", comment = "pay move cost of a cell (terrain table $9D4E) from budget arg3; return affordable" }
+"0xBC7B" = { name = "spend_move_pts", comment = "officer move-points(+5) -= up to 10" }
+"0xBC9C" = { name = "ai_advance_unit", comment = "AI: pick lowest-cost adjacent cell toward objective and advance (repeat within budget)" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xA7E6" = { name = "msg_canceled", comment = "Canceled" }
 "0xA7FF" = { name = "msg_position", comment = "/Position" }
