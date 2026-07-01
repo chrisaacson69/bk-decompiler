@@ -2867,3 +2867,70 @@
 "0x9E51" = { name = "process_defeated_side", comment = "process the defeated side (called by bank13 resolve when winner!=1)" }
 "0x9EA1" = { name = "place_defeated_general", comment = "place a defeated general (same-liege / adjacent / neighbor)" }
 "0x9F53" = { name = "place_defeated_wanderer", comment = "place a defeated wanderer officer" }
+
+[prg.bank1]
+# --- bank 1 CORE ENGINE ($8000-lib): world-turn loop, prefecture/officer display, universal officer picker,
+#     per-command stat/exp (8C51) + Body (8C89), init_battle (9102); coresident bank 8 (strategic AI) ---
+"0x8003" = { name = "pre_command_refresh", comment = "fade/refresh screen before running a command" }
+"0x8044" = { name = "run_prefecture_ai", comment = "build officer totals, then run AI turn or expansion for a prefecture" }
+"0x80B4" = { name = "count_active_rulers", comment = "count of the 11 ruler slots with an active turn ($7243)" }
+"0x80D6" = { name = "run_ruler_turns", comment = "loop the 11 active ruler slots and run each turn" }
+"0x8164" = { name = "clear_empty_pref_stats", comment = "zero support/dev/support of a prefecture with no leader" }
+"0x8183" = { name = "is_ruler_or_wanderer", comment = "position is 3 (ruler) / 6 / 7 (wanderer)" }
+"0x81B2" = { name = "player_controls_leader", comment = "a human player controls one of the two lead rulers" }
+"0x81DF" = { name = "run_world_turn", comment = "MAIN monthly turn: process all 49 prefectures + battles + mode transitions" }
+"0x82E9" = { name = "press_a_prompt", comment = "draw a "press A" prompt at (x,y) and wait" }
+"0x830E" = { name = "officer_status_string", comment = "status label/icon string for an officer by type" }
+"0x8393" = { name = "draw_supply_marker", comment = "draw a supply-carry marker on an officer row" }
+"0x83C0" = { name = "draw_officer_roster", comment = "draw a 13-row officer list (name / Men / troops)" }
+"0x8432" = { name = "draw_supply_roster", comment = "draw an officer list with supply-carry markers" }
+"0x84C5" = { name = "draw_loyalty_roster", comment = "draw an officer list with loyalty values" }
+"0x8579" = { name = "draw_ship_icons", comment = "draw ship/steersman icons for an officer" }
+"0x85D5" = { name = "draw_pref_feature_icons", comment = "draw prefecture feature icons (smithy/shipyard/terrain)" }
+"0x868C" = { name = "draw_prefecture_header", comment = "draw prefecture region name + ruler portrait header" }
+"0x874D" = { name = "draw_icon_value", comment = "draw an icon + numeric value box" }
+"0x877F" = { name = "draw_icon_threshold_value", comment = "draw an icon + threshold-colored value (e.g. Support>=40)" }
+"0x87C6" = { name = "draw_prefecture_screen", comment = "HOME display: Gold/Food/Fur(+10)/Metal/Rate(+14)/Heroes/Men/Support(+18)/Castles + stats" }
+"0x88D6" = { name = "draw_battle_prefecture", comment = "prefecture display during battle setup" }
+"0x8A50" = { name = "list_ruler_prefectures", comment = "collect all prefectures served by an officer ruler" }
+"0x8A8F" = { name = "draw_recruit_target_card", comment = "draw a recruit/invite target officer card" }
+"0x8AF4" = { name = "draw_officer_join_card", comment = "draw an officer-joining announcement card" }
+"0x8B5B" = { name = "toggle_msgbox_overlay", comment = "save/restore the sprite screen for a message-box overlay" }
+"0x8C16" = { name = "carry_add_stat", comment = "add with carry to a stat/exp pair (exp overflow bumps the stat)" }
+"0x8C51" = { name = "apply_command_exp", comment = "add per-command stat experience to an officer (table $9F5B)" }
+"0x8C89" = { name = "apply_command_body", comment = "deduct per-command Body (+5) from an officer (table $9FCD)" }
+"0x8CAA" = { name = "select_officer_from_list", comment = "universal paged officer picker (build list, grid_select, page)" }
+"0x8DFE" = { name = "find_selection_index", comment = "index of an officer in the 7B00 selection buffer" }
+"0x8E26" = { name = "officer_ship_count", comment = "number of ships an officer needs ((Men-1)/3 + 1)" }
+"0x8E3C" = { name = "check_gold_for_ships", comment = "verify Gold covers a ship purchase" }
+"0x8E5C" = { name = "multi_select_officers", comment = "toggle-select up to N officers (the multi-picker)" }
+"0x8F9A" = { name = "prompt_quantity", comment = "prompt a quantity 1..max" }
+"0x8FA7" = { name = "count_flagged_officers", comment = "count officers with the ready flag (+17 & 64)" }
+"0x8FD9" = { name = "officer_target_prefecture", comment = "the prefecture referenced by an officer field (+9)" }
+"0x8FF6" = { name = "confirm_officer_action", comment = "draw two officers and confirm an action between them" }
+"0x9102" = { name = "init_battle", comment = "build the 77DF/77ED battle tables from attacker/defender + army" }
+"0x932A" = { name = "is_officer_captured", comment = "officer +21 & 64 (captured flag)" }
+"0x9337" = { name = "count_recruited_in_list", comment = "count officers in a list matching the recruit_flag home" }
+"0x938F" = { name = "set_command_and_run", comment = "set mem_7AB4 and invoke a bank via tables $9F02/$9EEA" }
+"0x93AB" = { name = "show_prefecture_zoom", comment = "zoom/pan the map to a prefecture" }
+"0x9495" = { name = "draw_pref_or_officer_screen", comment = "draw the prefecture (arg2) or officer info screen" }
+"0x94C5" = { name = "run_prefecture_menu", comment = "player prefecture command menu loop" }
+"0x958C" = { name = "run_ruler_menu", comment = "player ruler command menu loop" }
+"0x962A" = { name = "count_occupied_neighbors", comment = "count adjacent prefectures that are occupied by an enemy" }
+"0x967E" = { name = "annex_or_scatter", comment = "annex a leaderless prefecture officers to a neighbor" }
+"0x977E" = { name = "roll_annex_empty", comment = "roll whether to annex an empty adjacent prefecture" }
+"0x97B7" = { name = "found_new_prefecture", comment = "seat a new leader in a leaderless prefecture, seed Gold/Food" }
+"0x9890" = { name = "raise_all_loyalty", comment = "+1 loyalty to every officer in the 7A64 battle list" }
+"0x98B9" = { name = "leader_is_bandit", comment = "the prefecture leader is a bandit (type 0 via $6016)" }
+"0x98D2" = { name = "prefectures_at_war", comment = "relation-matrix state between two prefectures ($72C1)" }
+"0x9934" = { name = "count_hostile_neighbors", comment = "count adjacent enemy-held prefectures at war" }
+"0x9985" = { name = "count_empty_neighbors", comment = "count adjacent leaderless prefectures" }
+"0x99C4" = { name = "calc_supply_capacity", comment = "carriable supply from Gold/Food and terrain" }
+"0x9A11" = { name = "effective_food_supply", comment = "usable food supply (0 if below 10% threshold)" }
+"0x9A3D" = { name = "max_affordable", comment = "min(Gold*10/price, cap)" }
+"0x9A50" = { name = "random_ready_officer", comment = "random deployable officer (Body>=+6-30) [bank8 target]" }
+"0x9A76" = { name = "highest_loyalty_officer", comment = "officer with the highest loyalty (+13) [bank8 target]" }
+"0x9AA8" = { name = "prefecture_defense_value", comment = "prefecture defense stat ($7B52)" }
+"0x9ABB" = { name = "prefecture_wealth", comment = "prefecture wealth/population value ($7B84)" }
+"0x9ACF" = { name = "sum_ready_men", comment = "total Men of ready (flag64) deployable officers" }
+"0x9B14" = { name = "load_prefecture_battle_stats", comment = "load prefecture officer/Men totals into mem_7AAC/7AAE/7B50" }
