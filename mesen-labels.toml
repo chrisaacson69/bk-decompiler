@@ -2751,3 +2751,119 @@
 "0x923B" = { name = "show_victory_titles", comment = "show 3 victory title cards" }
 "0x92A0" = { name = "show_dynasty_restored", comment = "ending: turn count + "<ruler> restored" message" }
 "0x9333" = { name = "victory_sequence", comment = "full victory sequence (restored -> titles -> fireworks)" }
+
+[prg.bank13]
+# --- bank 13 POST-BATTLE RESOLUTION ($A000): battle-side accessors, capture/flee/release, award prefecture + new ruler; coresident bank 12 ($8000) ---
+"0xA048" = { name = "process_defeated_officer", comment = "route a defeated officer by type (6/7=escape else default)" }
+"0xA06F" = { name = "process_all_defeated", comment = "process every roster officer post-battle" }
+"0xA0BD" = { name = "resolve_battle_officers", comment = "resolve all officers after battle (winner==1 -> process, else bank12 $9E51)" }
+"0xA0D4" = { name = "sum_moral_stats", comment = "sum an officer 3 moral stats (Integrity+Mercy+Courage)" }
+"0xA0F4" = { name = "officer_active", comment = "officer is active (type<=7 and +4 != 255)" }
+"0xA115" = { name = "officer_present", comment = "officer present on field (flag128 + active)" }
+"0xA133" = { name = "officer_fate_msg", comment = "pick the fate message for an officer (died/prisoner/etc)" }
+"0xA1C5" = { name = "recompute_all_support", comment = "recompute support/development for all 49 prefectures post-battle" }
+"0xA3F2" = { name = "liberate_ruler_officers", comment = "release/capture all officers of a fallen ruler" }
+"0xA4AC" = { name = "mark_kin_processed", comment = "mark same-house officers processed" }
+"0xA4FF" = { name = "transfer_ruler_officers", comment = "transfer all officers from one ruler to another" }
+"0xA611" = { name = "strongest_vassal_leader", comment = "find the highest moral-stat vassal (candidate new ruler)" }
+"0xA67F" = { name = "finalize_battle_aftermath", comment = "award prefecture to victor, install new ruler, capture msg" }
+"0xA8BD" = { name = "draw_result_screen_win", comment = "draw the battle-result screen (victory layout)" }
+"0xA90A" = { name = "draw_result_screen_lose", comment = "draw the battle-result screen (defeat layout)" }
+"0xA93F" = { name = "set_result_cursor", comment = "position cursor for a centered result-text line" }
+"0xA96D" = { name = "officer_home_prefecture", comment = "the prefecture an officer belongs to (or battle side)" }
+"0xA9A6" = { name = "prefecture_has_room", comment = "officer count < castles*5" }
+"0xA9CE" = { name = "prefecture_under35", comment = "prefecture officer count (next2) < 35" }
+"0xA9DC" = { name = "officer_battleworthy", comment = "(loyalty+150)*Body/250 >= 10" }
+"0xA9F6" = { name = "officer_can_flee", comment = "Body(+5) >= 10 and 20% roll" }
+"0xAA12" = { name = "officer_processed", comment = "officer +2 flag 4 (already handled this pass)" }
+"0xAA25" = { name = "officer_flag80", comment = "officer +2 flag 128" }
+"0xAA3A" = { name = "officer_in_pool", comment = "officer is in the 7A68 holding pool" }
+"0xAA58" = { name = "officer_serves_prefecture", comment = "prefecture leader == arg2 char" }
+"0xAA74" = { name = "find_adjacent_enemy_pref", comment = "adjacent prefecture held by a given enemy leader" }
+"0xAAC1" = { name = "classify_flee_target", comment = "encode a flee target (B15C/B101/AF6E) as idx + 0/100/200" }
+"0xAB07" = { name = "officer_in_winner_list", comment = "officer is in the winning-side roster" }
+"0xAB27" = { name = "pool_list_end", comment = "end pointer of the 7A68 officer pool" }
+"0xAB3C" = { name = "release_officer_to_pool", comment = "unlink an officer and add it to the 7A68 pool" }
+"0xAB95" = { name = "officer_defeated", comment = "mark an officer defeated (type 32), fire capture/death events" }
+"0xAC2A" = { name = "mark_officer_processed", comment = "set officer +2 flag 4" }
+"0xAC38" = { name = "capture_officer", comment = "capture an officer (type 55) into a prefecture list" }
+"0xAC83" = { name = "try_flee_or_capture", comment = "officer flees (if able) else is captured" }
+"0xACB7" = { name = "relink_officer_to", comment = "relink an officer to a target prefecture (side-aware)" }
+"0xAD21" = { name = "sort_roster_by_men", comment = "insertion-sort an officer pointer list by Men (+16)" }
+"0xAD65" = { name = "sort_pool_by_rank", comment = "sort the pool by position/rank table $BF00" }
+"0xADBF" = { name = "set_loyalty_after_capture", comment = "set a captured officer loyalty from recruiter stats" }
+"0xAE20" = { name = "capture_to_prefecture", comment = "capture officer into a chosen prefecture" }
+"0xAE44" = { name = "rout_officers", comment = "roll each officer to release/rout it" }
+"0xAE99" = { name = "find_player_slot_for", comment = "player-slot index ($7231) holding an officer region" }
+"0xAED5" = { name = "officer_roster_node", comment = "find an officer 7-byte node in the battle roster (77ED/77xx)" }
+"0xAF0C" = { name = "lowest_loyalty_officer", comment = "lowest-loyalty type-5/2 officer in a prefecture" }
+"0xAF6E" = { name = "best_empty_neighbor", comment = "adjacent empty prefecture with most castles" }
+"0xAFD1" = { name = "best_room_own_prefecture", comment = "own prefecture with the most free officer slots" }
+"0xB040" = { name = "pick_capture_prefecture", comment = "choose where captured officers are placed" }
+"0xB101" = { name = "strongest_serving_neighbor", comment = "adjacent prefecture (same liege) with most Men" }
+"0xB15C" = { name = "strongest_neighbor_with_room", comment = "adjacent same-liege prefecture with Men and room" }
+"0xB1BF" = { name = "best_neighbor_room_serving", comment = "adjacent same-liege prefecture with the most room" }
+"0xB22E" = { name = "battle_loser_leader", comment = "the losing side leader char record" }
+"0xB247" = { name = "battle_defender_officer", comment = "defender leader officer ptr (77df elem 0)" }
+"0xB254" = { name = "battle_attacker_officer", comment = "attacker leader officer ptr (77df elem 1)" }
+"0xB261" = { name = "battle_defender_prefecture", comment = "defender prefecture record (77df elem 0)" }
+"0xB274" = { name = "battle_attacker_prefecture", comment = "attacker prefecture record (77df elem 1)" }
+
+[prg.bank12]
+# --- bank 12 POST-BATTLE AFTERMATH ($8000-lib): captive placement/recruit/capture, install ruler, capture cutscene; coresident bank 13 ($A000) ---
+"0x8003" = { name = "post_battle_entry", comment = "VM entry: run battle aftermath, then resume scenario music" }
+"0x8054" = { name = "run_battle_aftermath", comment = "mem_7A0A==1: full aftermath sequence; else mark one officer defeated" }
+"0x80A2" = { name = "draw_battle_outcome", comment = "draw the result screen for outcome code arg1 (1-6+)" }
+"0x82F0" = { name = "compute_outcome_code", comment = "derive an outcome index from battle_winner/result + player sides" }
+"0x839E" = { name = "sort_side_by_rank", comment = "sort a battle side roster by position/rank table $B401" }
+"0x8413" = { name = "adjust_defender_support", comment = "set the defeated defender prefecture support (+18) post-battle" }
+"0x84A6" = { name = "init_aftermath", comment = "compute outcome, sort both sides, set player_side flag" }
+"0x84D8" = { name = "place_win_officer_gen", comment = "place a winner-side captured general (relink/capture)" }
+"0x8511" = { name = "place_win_officer_wanderer", comment = "place a winner-side captured wanderer" }
+"0x8578" = { name = "place_win_officer_ruler", comment = "place a winner-side captured ruler (type 3): free his prefecture" }
+"0x8656" = { name = "place_win_officer_common", comment = "place a winner-side captured common officer (type 0)" }
+"0x86E2" = { name = "place_win_officer", comment = "dispatch a winner-side captured officer by type" }
+"0x872D" = { name = "process_win_captives", comment = "process every captured officer on the losing side (winner path)" }
+"0x8772" = { name = "place_pl_officer_gen", comment = "place officer (player side, treaty/adjacency-aware) general" }
+"0x87CF" = { name = "place_pl_officer_wanderer", comment = "place officer (player side) wanderer" }
+"0x885A" = { name = "place_pl_officer_ruler", comment = "place officer (player side) ruler" }
+"0x8952" = { name = "place_pl_officer_common", comment = "place officer (player side) common" }
+"0x8A0A" = { name = "place_pl_officer", comment = "dispatch a player-side captured officer by type" }
+"0x8A52" = { name = "process_pl_captives", comment = "process captured officers (player-side path)" }
+"0x8AE0" = { name = "process_all_captives", comment = "winner==1 -> player path, else -> winner path" }
+"0x8AF7" = { name = "release_disbanded_officers", comment = "on defeat: release flagged officers back to the pool" }
+"0x8B37" = { name = "install_new_ruler", comment = "redistribute a fallen ruler officers to the survivor + set support" }
+"0x8BBA" = { name = "transfer_supplies_to_victor", comment = "move Gold/Food from the loser to the victor prefecture" }
+"0x8C2A" = { name = "roll_recruit_captive", comment = "per-officer post-battle recruit/capture roll" }
+"0x8C84" = { name = "recruit_defeated_officers", comment = "loop the losing roster, recruit some, transfer supplies" }
+"0x8D06" = { name = "distribute_captives", comment = "distribute captured officers (mode 1-4: recruit/capture by roll)" }
+"0x8E27" = { name = "recruit_captive_wanderer", comment = "try to recruit a defeated wanderer (type 3)" }
+"0x8ECB" = { name = "recruit_captive_common", comment = "try to recruit a defeated common officer (Body>=10)" }
+"0x8F83" = { name = "process_defeated_leader", comment = "route a defeated leader by type (recruit/capture/distribute)" }
+"0x900C" = { name = "dispatch_by_result", comment = "route by battle_result (2-6): rout/recruit/etc" }
+"0x903F" = { name = "process_battle_result", comment = "main post-battle result routing (winner + result)" }
+"0x906D" = { name = "draw_officer_result_line", comment = "draw one officer post-battle stat/status line" }
+"0x9127" = { name = "reassign_general", comment = "place a defeated general into a friendly prefecture with room" }
+"0x91C6" = { name = "reassign_wanderer", comment = "place a defeated wanderer officer" }
+"0x928B" = { name = "reassign_ruler", comment = "place a defeated ruler into the strongest same-liege prefecture" }
+"0x936A" = { name = "reassign_officer", comment = "dispatch a defeated officer reassignment by type" }
+"0x93A8" = { name = "capture_as_prisoner", comment = "take an officer prisoner (type 33), fire capture event" }
+"0x9424" = { name = "recruit_stat_check", comment = "stat/loyalty gate for recruiting a defeated officer" }
+"0x9485" = { name = "try_recruit_captive", comment = "recruit a defeated officer into the victor prefecture" }
+"0x9539" = { name = "resolve_ai_loser_officer", comment = "AI: recruit / capture / reassign a defeated officer" }
+"0x95CA" = { name = "resolve_ai_loser_ruler", comment = "AI: decide the fate of a defeated ruler officer" }
+"0x96B9" = { name = "process_ai_captives", comment = "AI: resolve every captive in the 7A68 pool" }
+"0x9703" = { name = "draw_left_portrait_box", comment = "draw the left portrait panel" }
+"0x9727" = { name = "draw_right_portrait_box", comment = "draw the right portrait panel" }
+"0x974B" = { name = "type_result_message", comment = "typewriter-render a result message string (index 0-5)" }
+"0x97BE" = { name = "play_capture_cutscene", comment = "portrait-swap capture cutscene + messages" }
+"0x99B1" = { name = "player_capture_menu", comment = "player interactive: recruit/capture/release each captive" }
+"0x9C13" = { name = "process_captives", comment = "player -> capture menu; AI -> auto-resolve captives" }
+"0x9C30" = { name = "adjust_stats_postbattle", comment = "modify officer +15/16/17 stats by battle result" }
+"0x9CC7" = { name = "finalize_prefecture_econ", comment = "merge Food into the held prefecture, clear battle flags" }
+"0x9D17" = { name = "place_captured_general", comment = "place a captured general (adjacent/serving/empty)" }
+"0x9D51" = { name = "place_captured_wanderer", comment = "place a captured wanderer" }
+"0x9E2A" = { name = "place_captured_officer", comment = "dispatch a captured officer placement by type" }
+"0x9E51" = { name = "process_defeated_side", comment = "process the defeated side (called by bank13 resolve when winner!=1)" }
+"0x9EA1" = { name = "place_defeated_general", comment = "place a defeated general (same-liege / adjacent / neighbor)" }
+"0x9F53" = { name = "place_defeated_wanderer", comment = "place a defeated wanderer officer" }
