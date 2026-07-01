@@ -8,6 +8,30 @@
 # (.70-.90, verify), 14 BK-specific (<.70, read). VM/table anchors below are recon-verified (docs/00).
 
 [ram]
+# --- bank-30 text/UI library state (walk 2026-07-01) ---
+"0x6005" = { name = "char_array", comment = "character/person record array (255 x 18 bytes); indexed by (ptr-6005)/18" }
+"0x71E1" = { name = "char_flags_base", comment = "per-character flag/link records (255, stride 18, walked backward from 0x71E1)" }
+"0x71F6" = { name = "scenario", comment = "scenario/chapter selector (get_scenario = /3)" }
+"0x71FC" = { name = "delay_unit", comment = "base delay unit (delay_abortable)" }
+"0x7231" = { name = "player_slots", comment = "7 Good-Fellow (player) officer-id slots; 0xFF=empty" }
+"0x79E6" = { name = "palette_buf", comment = "32-byte working palette buffer (load_palette / fade)" }
+"0x7A06" = { name = "palette_loaded", comment = "flag: full palette loaded (fade_in/out)" }
+"0x7A08" = { name = "recruit_flag", comment = "flag_7a08 (recruitment/list-build gate)" }
+"0x733A" = { name = "officer_array", comment = "officer record array base (record stride 24 bytes); indexed by (ptr-733A)/24" }
+"0x799E" = { name = "cursor_x", comment = "text cursor column (0-63); set_cursor_xy/clamp_cursor" }
+"0x79A0" = { name = "cursor_y", comment = "text cursor row (0-29)" }
+"0x79A2" = { name = "margin_left", comment = "text left margin; newline resets cursor_x here ("R" ctrl code)" }
+"0x79A4" = { name = "margin_right", comment = "text right margin / wrap column ("E" ctrl code)" }
+"0x79A6" = { name = "text_ctrl_m", comment = "text "M" control-code value" }
+"0x79A7" = { name = "text_color", comment = "text color/attribute (<<6 into tile attr); "C" ctrl code, set_text_mode" }
+"0x79C0" = { name = "saved_cursor_x", comment = "alternate saved cursor X (save/restore_cursor_swap)" }
+"0x79C2" = { name = "saved_cursor_y", comment = "alternate saved cursor Y" }
+"0x79C8" = { name = "text_wide_flag", comment = "wide/kanji glyph mode flag ("K"/"H" ctrl codes)" }
+"0x79CC" = { name = "blink_callback", comment = "cursor-blink callback ptr (blink_wait_input)" }
+"0x79CE" = { name = "input_repeat_mode", comment = "auto-repeat input state (read_input_debounced)" }
+"0x79D0" = { name = "input_repeat_active", comment = "auto-repeat active flag" }
+"0x79D2" = { name = "temp_cursor_x", comment = "temp saved cursor X (cursor swap)" }
+"0x79D4" = { name = "temp_cursor_y", comment = "temp saved cursor Y" }
 # Shared KOEI VM zero-page registers (family-invariant: vm_sp=$02, vm_fp=$04, vm_ip=$06).
 "0x0002" = { name = "vm_sp", comment = "VM data-stack pointer (family-invariant)" }
 "0x0004" = { name = "vm_fp", comment = "VM frame pointer (family-invariant)" }
@@ -15,6 +39,130 @@
 "0x0050" = { name = "syscall_id", comment = "BIOS syscall id, read by dispatch $F8ED (asl -> table $F917)" }
 
 [prg.bank31]
+# --- bank 30 TEXT/UI/WIDGET library bytecode (fixed $C000-$DFFF, resolves in every bank) — batch 1 ---
+# (batch 2: record-management -- officer/char accessors, list insert/unlink, sort, palette/timing/music)
+"0xCBA2" = { name = "poll_hook_stub", comment = "empty RETURN; per-poll hook called in blink_wait_input loop" }
+"0xCC07" = { name = "input_hook_stub", comment = "empty RETURN; input hook stub" }
+"0xCFCC" = { name = "refresh_text_window", comment = "calls native arg-bridges $DD7F + $DDA6 (text-window refresh)" }
+"0xCFFD" = { name = "officer_deref3", comment = "return byte at (officer arg1 linked-ptr)+3, else 255" }
+"0xD053" = { name = "officers_same_deref", comment = "CFFD(arg1)==CFFD(arg2): compare two officers deref-field+3" }
+"0xD066" = { name = "linked_is_type3", comment = "officer arg1 linked-record type/position (+17 &63) == 3" }
+"0xD081" = { name = "serves_a_player", comment = "true if officer field+3 matches any of the 7 player_slots" }
+"0xD0B0" = { name = "count_town_list", comment = "count linked list from arg1+2 (town/subordinate list)" }
+"0xD0C8" = { name = "record_list_has", comment = "load 8-byte assoc list (bank27 +97FE) for arg1, test membership of arg2 officer-index" }
+"0xD110" = { name = "get_scenario", comment = "scenario index 0-3 from mem_71F6/3" }
+"0xD134" = { name = "draw_officer_name_tiles", comment = "blit officer arg4 name (syscall 8; tiles bank 0xA2E8 + idx*10)" }
+"0xD15E" = { name = "get_char_field", comment = "char[(arg1-6005)/18] bank27 record +arg2+20 (1 byte)" }
+"0xD18C" = { name = "get_char_field23", comment = "char[(arg1-6005)/18] bank27 record +23 (1 byte)" }
+"0xD1B8" = { name = "load_char_record", comment = "load 16 bytes of char[(arg1-6005)/18] bank27 record -> 0x79D6" }
+"0xD1DE" = { name = "char_record_ptr20", comment = "address of char[(arg1-6005)/18] bank27 record +20" }
+"0xD1F7" = { name = "list_walk_77ed", comment = "walk 7-byte-stride list at 0x77ED to end; return tail slot" }
+"0xD218" = { name = "set_officer_type", comment = "officer+17: keep high 2 bits, set low bits = arg2 (position/type)" }
+"0xD234" = { name = "max_char_stat3", comment = "max of 3 stat bytes from char bank27 record +8018" }
+"0xD27F" = { name = "is_player_officer", comment = "true if officer field+3 matches any of 7 player_slots (fwd scan)" }
+"0xD2A3" = { name = "count_officers_in_city", comment = "count of 49 officers whose subordinate(+22)+3 == city idx of arg1" }
+"0xD2EA" = { name = "officer_next_town", comment = "return officer town-list ptr (NA2 schema ->town)" }
+"0xD2F3" = { name = "officer_next_debt", comment = "return officer debt-list ptr (NA2 schema ->debt)" }
+"0xD2FC" = { name = "deref_word", comment = "return word at [arg1]" }
+"0xD304" = { name = "is_officer_free", comment = "officer present and position(+17 &63)==0 (free/available)" }
+"0xD32B" = { name = "sum_char_stats3", comment = "sum of 3 stat bytes from char bank27 record +8018" }
+"0xD36E" = { name = "sort_officers", comment = "sort officer-ptr array by is_officer_free then by sum_char_stats3 (desc)" }
+"0xD45B" = { name = "build_officer_list", comment = "build officer-ptr list via callback arg3 (filter D762/D76D) into arg2, then sort" }
+"0xD49F" = { name = "best_stat_index", comment = "index (0-2) of officer arg1 max stat among the 3" }
+"0xD4E4" = { name = "get_char_field16", comment = "char[(arg1-6005)/18] bank27 record +16 (1 byte)" }
+"0xD50A" = { name = "draw_char_tiles", comment = "blit char arg4 tiles (syscall 8; from 0xA4D2 + idx*18)" }
+"0xD535" = { name = "draw_officer_icon", comment = "blit officer arg4 status icon (syscall 8; icon chosen by +17 flags)" }
+"0xD602" = { name = "load_palette", comment = "copy 32-byte palette from [arg1] -> palette_buf, palette_write each" }
+"0xD629" = { name = "clear_nametable", comment = "syscall 6 (upload exram 0,0,0): blank the screen" }
+"0xD637" = { name = "wait_frames", comment = "wait arg1 NMI frames (syscall wait_nmi)" }
+"0xD64C" = { name = "wait_frames_x9", comment = "wait arg1*9 frames" }
+"0xD65A" = { name = "delay_abortable", comment = "delay mem_71FC*arg1 frame-units, abort early on input" }
+"0xD67C" = { name = "fade_in", comment = "palette fade-in (progressively unmask palette bits to full); set palette_loaded" }
+"0xD6F2" = { name = "fade_out", comment = "palette fade-out (mask palette bits down to black); clear palette_loaded" }
+"0xD762" = { name = "flag_recruit", comment = "return recruit_flag (0x7A08)!=0" }
+"0xD76D" = { name = "is_recruitable", comment = "officer arg1 recruitable predicate (flags +17, city state)" }
+"0xD7C4" = { name = "clear_officer_lists", comment = "zero the first 6 bytes (list ptrs) of all 49 officer_array records" }
+"0xD7EB" = { name = "rebuild_officer_lists", comment = "relink 255 char records into officer_array head lists by flags (+17)" }
+"0xD8AE" = { name = "list_unlink_head0", comment = "unlink officer arg2 from list at arg1+0 (next-ptr chain)" }
+"0xD8DC" = { name = "list_unlink_plus2", comment = "unlink officer arg2 from list at arg1+2" }
+"0xD90B" = { name = "list_unlink_plus4", comment = "unlink officer arg2 from list at arg1+4" }
+"0xD93A" = { name = "show_notice_de70", comment = "draw notice 0xDE70 with officer name (fmt), wait for input" }
+"0xD964" = { name = "try_unlink_head0", comment = "list_unlink_head0; return -1 if not found" }
+"0xD97A" = { name = "try_unlink_plus2", comment = "list_unlink_plus2; return -1 if not found" }
+"0xD990" = { name = "try_unlink_plus4", comment = "list_unlink_plus4; return -1 if not found" }
+"0xD9A6" = { name = "list_insert_head0", comment = "insert officer arg3 into list arg1 head0 after unlink; set serves(+4)/active(+17.7)" }
+"0xD9DA" = { name = "list_insert_debt_u0", comment = "unlink head0 then insert arg3 into arg2 debt-list" }
+"0xDA11" = { name = "list_insert_town_u0", comment = "unlink head0 then insert arg3 into arg2 town-list" }
+"0xDA48" = { name = "list_insert_debt_u2", comment = "unlink +2 then insert arg3 into arg2 debt-list" }
+"0xDA7F" = { name = "list_insert_head0_u2", comment = "unlink +2 then insert arg3 into arg2 head0" }
+"0xDAB3" = { name = "list_insert_town_u2", comment = "unlink +2 then insert arg3 into arg2 town-list" }
+"0xDAEA" = { name = "list_insert_town_u0b", comment = "unlink head0 then insert arg3 into arg2 town-list (variant)" }
+"0xDB21" = { name = "list_insert_head0_u4", comment = "unlink +4 then insert arg3 into arg2 head0 (notice on fail)" }
+"0xDB5E" = { name = "list_insert_debt_u4", comment = "unlink +4 then insert arg3 into arg2 debt-list" }
+"0xDB95" = { name = "list_prepend_head0", comment = "prepend officer arg2 to list arg1 head0; set serves/active" }
+"0xDBB9" = { name = "list_prepend_debt", comment = "prepend officer arg2 to arg1 debt-list" }
+"0xDBE0" = { name = "list_prepend_town", comment = "prepend officer arg2 to arg1 town-list" }
+"0xDC07" = { name = "draw_officer_box", comment = "draw officer arg3 info box at (arg1,arg2): name 0xDEAA + record + 0xDEAF" }
+"0xDC42" = { name = "get_scaled_stat", comment = "officer stat from bank27 +9D17, x85pct if position 2 (not 5)" }
+"0xDC97" = { name = "roll_percent", comment = "random: return rand_mod(100) < arg1 (arg1 pct chance)" }
+"0xDCA5" = { name = "play_scenario_music", comment = "play_music_if_enabled(music_table 0xDEB2[scenario]) + set_sound_param" }
+"0xDCBD" = { name = "maybe_play_music", comment = "play_scenario_music at turn boundary (mem_71F6 %3==0)" }
+"0xDCCF" = { name = "play_scenario_music2", comment = "play_music_if_enabled(music_table 0xDEB6[scenario]) + set_sound_param" }
+"0xDCE7" = { name = "enter_mode5", comment = "set mem_7A0A=1, os_run_mode(5)" }
+"0xDCF6" = { name = "goto_mode5", comment = "enter_mode5 (save mem_799C)" }
+"0xDD03" = { name = "enter_battle_mode", comment = "play music, os_run_mode(2), enter_mode5" }
+"0xDD1C" = { name = "init_ui_state", comment = "init bank-30 UI/list state (clear callbacks, 0x7A0x flags, officer list 0x7A10)" }
+"0xDD4F" = { name = "list77df_elem", comment = "address of 7-byte-stride element arg1 at 0x77DF" }
+"0xC190" = { name = "input_pending", comment = "syscall 15: return (input/event word $6E:6F)!=0" }
+"0xC19E" = { name = "read_input", comment = "syscall 15: return input/event word $6E:6F" }
+"0xC1AA" = { name = "parse_text_ctrl", comment = "parse embedded format code at [arg1]: C=color R=margin_left M=ctrl_m E=margin_right W/*/K/H; return advanced ptr" }
+"0xC223" = { name = "render_text", comment = "render formatted string [arg1] (1x): parse ctrl codes, build tile+attr row, blit via syscall 8" }
+"0xC43A" = { name = "set_cursor_xy", comment = "cursor_x=arg1, cursor_y=arg2" }
+"0xC448" = { name = "draw_char", comment = "render single byte arg1 as a 1-char string" }
+"0xC463" = { name = "parse_uint", comment = "parse decimal digits at [*arg1], advancing the pointer; return value" }
+"0xC485" = { name = "format_uint32", comment = "recursively emit decimal digits of a 32-bit value (sdiv/smod by 10)" }
+"0xC4DB" = { name = "format_string", comment = "printf core: expand format [arg1] (%d/%c/%s, width.prec, flags) into buffer, then call arg3" }
+"0xC687" = { name = "draw_format", comment = "printf: format [arg1] with arg2 and render via render_text" }
+"0xC69A" = { name = "draw_str_de14", comment = "render fixed string $DE14" }
+"0xC6A7" = { name = "draw_fmt_de18", comment = "draw_format fixed string $DE18 with arg1" }
+"0xC6B5" = { name = "clamp_cursor", comment = "clamp cursor_x<=63, cursor_y<=29" }
+"0xC6FB" = { name = "set_cursor_clamped", comment = "if arg1>=0 cursor_x=arg1; if arg2>=0 cursor_y=arg2; then clamp" }
+"0xC718" = { name = "set_cursor_x", comment = "cursor_x=arg1; clamp" }
+"0xC725" = { name = "set_cursor_row", comment = "cursor_y=arg1<<1; clamp" }
+"0xC733" = { name = "set_text_mode", comment = "if arg1<=3 text_color=arg1" }
+"0xC743" = { name = "get_cursor_x", comment = "return cursor_x" }
+"0xC74C" = { name = "get_cursor_y", comment = "return cursor_y" }
+"0xC755" = { name = "text_newline", comment = "cursor_x=margin_left, cursor_y+=2 (clamp 29)" }
+"0xC774" = { name = "emit_ctrl_char", comment = "handle ctrl byte: 8=backspace,13=CR,7=bell(sound6),9-12=newline" }
+"0xC7B5" = { name = "render_text_2x", comment = "render formatted string [arg1] (2x/double + wide 2-byte glyphs 128-159/224-252); blit syscall 8 mode 2" }
+"0xCB82" = { name = "draw_format_2x", comment = "printf -> render_text_2x" }
+"0xCB95" = { name = "draw_str2x_de1f", comment = "render_text_2x fixed string $DE1F" }
+"0xCBA8" = { name = "get_flag_79ca", comment = "return mem_79CA" }
+"0xCBB4" = { name = "wait_input_timeout", comment = "poll input up to arg1 iterations; return 1 if input seen else 0" }
+"0xCBCA" = { name = "blink_wait_input", comment = "blink cursor (callback $79CC) while polling input; return read_input" }
+"0xCC0D" = { name = "read_input_repeat", comment = "read input with auto-repeat debounce ($79CE/$79D0); return buttons" }
+"0xCC4D" = { name = "format_num_padded", comment = "write arg2 as arg3-digit zero-padded decimal into [arg1]" }
+"0xCC89" = { name = "input_number", comment = "numeric-entry widget: edit digits with sprite cursor, return value clamped [arg1,arg2]" }
+"0xCDF4" = { name = "prompt_number", comment = "draw prompt $DE24 (fmt arg1) then input_number(arg2,arg3)" }
+"0xCE0A" = { name = "prompt_number_min1", comment = "prompt_number with min=1" }
+"0xCE17" = { name = "yes_no_input", comment = "show Y/N sprite cursor, poll input (64=yes/128=no), draw $DE2F/$DE31; return bool" }
+"0xCE71" = { name = "confirm_dialog", comment = "draw $DE33 + yes_no_input (save/restore cursor)" }
+"0xCE89" = { name = "confirm_dialog_de3a", comment = "draw $DE3A + confirm_dialog" }
+"0xCE99" = { name = "save_cursor_swap", comment = "save cursor to $79D2/$79D4, load alt cursor $79C0/$79C2" }
+"0xCEB7" = { name = "restore_cursor_swap", comment = "store cursor to $79C0/$79C2, restore $79D2/$79D4" }
+"0xCED5" = { name = "msgbox_de4c", comment = "save cursor, ppu window, draw $DE4C, restore" }
+"0xCEF5" = { name = "msgbox_de54", comment = "save cursor, ppu window, draw $DE54, restore" }
+"0xCF15" = { name = "msgbox_de5c", comment = "save cursor, ppu window, draw $DE5C, restore" }
+"0xCF35" = { name = "draw_titled_de64", comment = "save cursor, draw $DE64, printf(arg1,arg2), restore" }
+"0xCF55" = { name = "draw_titled_de68", comment = "save cursor, draw $DE68, printf(arg1,arg2), restore" }
+"0xCF75" = { name = "draw_labeled_de6c", comment = "save cursor, callback arg2 draws $DE6C + arg1, restore" }
+"0xCF8B" = { name = "draw_label_de6c", comment = "draw_labeled_de6c via render_text" }
+"0xCF99" = { name = "draw_label_de6c_2", comment = "draw_labeled_de6c via render_text (variant)" }
+"0xCFA7" = { name = "at_saved_cursor", comment = "save_cursor_swap, set_cursor_xy(arg1,arg2), restore" }
+"0xCFB9" = { name = "clear_status_line", comment = "ppu transfer clear (2,3,28,17)" }
+"0xCFD8" = { name = "load_officer_name", comment = "memcpy officer[( arg1-733A)/24] name (11 bytes) from bank 27 -> $798F" }
+"0xD014" = { name = "list_count", comment = "count nodes of linked list at *arg1 (next-ptr per node)" }
+"0xD035" = { name = "list_sum_field16", comment = "sum byte[node+16] over linked list at *arg1" }
 # --- OS bytecode subs (ground-layer walk, leaves-first 2026-07-01) + their bytecode-only natives ---
 "0xE003" = { name = "init_display", comment = "set_nt_exram_mode; clear 32 palette entries to $0F; memcpy_banked bank23:$A004 -> $6004" }
 "0xE03B" = { name = "os_run_mode", comment = "mode arg1(0-6) -> $8000-lib bank {0:1,1:14,2:9,3/4:0,5:12,6:26} via syscall call_banked_routine; store mode in mem_799C" }
