@@ -28,6 +28,7 @@
 "0xC0EA" = { name = "jmp_indirect_ptr0c", comment = "jmp ($000C) indirect-dispatch thunk (== NA2 $DCA3, relocated-identical)" }
 "0xC0ED" = { name = "bc_syscall3_bridge", comment = "bytecode bridge: copy 4 inline params ($02)->$0050, invoke syscall id3 set_prg_bank (== NA2 $DCA6)" }
 "0xC0FF" = { name = "bc_syscall4_bridge", comment = "bytecode bridge: copy 2 inline params ($02)->$52:53, invoke syscall id4 get_prg_bank, ret $66:67->$08:09 (== NA2 $DCB8)" }
+"0xC118" = { name = "call_in_bank", comment = "cross-bank CALL trampoline (== NA2 $DCD1): get_prg_bank+set_prg_bank bracket, save bank->frame+4, target addr<-frame+6, advance frame ptr; returns a value. bankcall_fn in games.toml [bk]" }
 "0xE42A" = { name = "vm_entry", comment = "== NA2 vm_entry ($E414) score 1.00 relocated-identical; 147 callers" }
 "0xE46E" = { name = "vm_dispatch", comment = "== NA2 vm_dispatch ($E458) score 1.00 relocated-identical; 0 callers" }
 "0xE486" = { name = "vm_op_00_load_offset", comment = "== NA2 vm_op_00_load_offset ($E470) score 1.00 relocated-identical; 0 callers" }
