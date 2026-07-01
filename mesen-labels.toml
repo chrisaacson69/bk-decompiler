@@ -3523,3 +3523,26 @@
 [prg.bank30]
 # --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
 "0xDE3A" = { name = "msg_is_this_all_right", comment = "Is this all right" }
+
+[prg.bank28]
+# --- bank 28 NATIVE SOUND ENGINE ($8000, 6502 -- NOT bytecode): music sequencer. Driver code $8000-$8360
+#     is byte-identical to the NA2 twin (shared engine); song/instrument DATA $8360+ is BK-specific.
+#     Entered dynamically (paged in by the audio syscalls; per-frame tick + sound_load_track to start a song).
+#     Enumerated via reachability from $8000 (native_floor discipline); $996E was a JSR-census false
+#     positive in the song data (rejected by code-signature check). $07xx = channel state (stride 4x4).
+"0x8000" = { name = "sound_engine_tick", comment = "per-frame music update: process 4 channels (2 passes $8074/$8141) + song-start check" }
+"0x8024" = { name = "sound_start_song", comment = "init all 4 channels state from the song pointer ($0781/$0782) when idle" }
+"0x8074" = { name = "sound_read_note", comment = "fetch next note/event for a channel from its song-data ptr ($0751/$0752 -> $92/$93)" }
+"0x8104" = { name = "sound_decode_event", comment = "decode a channel note/command byte (nibble dispatch)" }
+"0x8141" = { name = "sound_tick_duration", comment = "decrement a channel note-duration counters ($0763/$0764); note-off at 0" }
+"0x8150" = { name = "sound_note_off", comment = "silence a channel: clear $0731/$0734, set rest flag $0733" }
+"0x82F6" = { name = "sound_store_pitch2", comment = "store computed pitch into channel-group-2 state ($0793/$0794)" }
+"0x8300" = { name = "sound_store_pitch", comment = "store computed pitch into channel state ($0783/$0784)" }
+"0x830A" = { name = "sound_apply_volume", comment = "apply volume/envelope via table tbl_volume_env ($83A2)" }
+"0x8321" = { name = "sound_pitch_divide", comment = "shift/rotate divide: pitch value -> APU timer" }
+"0x8339" = { name = "sound_set_frequency", comment = "compute+store a channel frequency/timer ($0751-$0753) via tbl_note_freq ($8392)" }
+"0x8356" = { name = "sound_load_track", comment = "load a channel track pointer from tbl_track_ptr ($83B0) into $0741/$0742; $0731=$FF" }
+"0x8450" = { name = "sound_start_requested", comment = "public entry (called direct from fixed region): if sound enabled ($07B3) and engine idle, start the requested song/SFX" }
+"0x8392" = { name = "tbl_note_freq", comment = "note -> APU frequency/timer value table" }
+"0x83A2" = { name = "tbl_volume_env", comment = "volume/envelope value table" }
+"0x83B0" = { name = "tbl_track_ptr", comment = "per-track song-data pointer table" }
