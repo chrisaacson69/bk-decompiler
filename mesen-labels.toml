@@ -2653,3 +2653,51 @@
 "0xB4D2" = { name = "cmd_recruit_defectors", comment = "recruit surrendered officers into your force (mode 9)" }
 "0xB6D1" = { name = "select_officer_paged", comment = "paged 13-row officer picker (for incite/move)" }
 "0xB800" = { name = "cmd_incite_officer", comment = "INCITE: turn an enemy officer to defect (return 13)" }
+
+[prg.bank3]
+# --- bank 3 FIGHT/SERVICE/MAKE/MOVE/SOLICIT ($A000): 5-command group + beast-hunt combat & supply transfer ---
+"0xA003" = { name = "cmd_dispatch", comment = "dispatch Fight/Service/Make/Move/Solicit via table $BAF6[mem_7AB4]" }
+"0xA020" = { name = "has_enemy_neighbor", comment = "any adjacent prefecture served by a different liege" }
+"0xA05D" = { name = "cmd_war", comment = "WAR: attack a neighbor prefecture officer, spend Food, start battle (mem_71FA=1)" }
+"0xA247" = { name = "cmd_hunt_beasts", comment = "FIGHT BEASTS: hunt wild beasts (flags +21&7) via an officer" }
+"0xA2BE" = { name = "cmd_fight", comment = "FIGHT menu: War / Beasts" }
+"0xA30E" = { name = "calc_casualties", comment = "casualty count from strength(arg1) and win-ratio(arg2)" }
+"0xA34A" = { name = "weighted_stat_avg", comment = "3-term weighted stat average (weights /50 /75 /20) * factor" }
+"0xA370" = { name = "add_char_field14", comment = "add to a char record +14 stat, cap 999" }
+"0xA389" = { name = "sub_char_field14", comment = "subtract from a char record +14 stat" }
+"0xA39F" = { name = "resolve_beast_fight", comment = "resolve a beast hunt: casualties, injury/flee, reward" }
+"0xA5A4" = { name = "apply_service_effect", comment = "apply a Service action effect (flood/farm/build) + result msg" }
+"0xA5DD" = { name = "cmd_service", comment = "SERVICE: Flood / Farm / Build via an officer (raise +15/16/17 stats)" }
+"0xA6F4" = { name = "list_filter_out", comment = "remove entries failing predicate arg2 from a pointer list" }
+"0xA73A" = { name = "count_unready_officers", comment = "count officers without the ready flag (+17 & 64)" }
+"0xA762" = { name = "all_officers_ready", comment = "true if all officers have the ready flag (+17 & 64)" }
+"0xA787" = { name = "can_buy_ship", comment = "ship-purchase predicate: recruitable, Food>=70, ship flag" }
+"0xA7F4" = { name = "can_make_weapons", comment = "weapon-make predicate: stats +8>=60 & +9>=50" }
+"0xA844" = { name = "ship_unit_cost", comment = "per-ship Gold cost from Rate + officer stat" }
+"0xA871" = { name = "pick_highest_stat_officer", comment = "officer with highest +8(+9) stat among a prefecture list" }
+"0xA8B7" = { name = "select_officer_filtered_paged", comment = "paged officer picker with a filter predicate (arg3)" }
+"0xA9F7" = { name = "cmd_make_ships", comment = "MAKE SHIPS: pick officer, pay Gold, assign ships to officers" }
+"0xABC7" = { name = "weapon_batch_cost", comment = "Metal cost for a batch of weapons (per Men)" }
+"0xABE5" = { name = "max_weapons_makeable", comment = "max weapons makeable given Metal and Arms deficit" }
+"0xAC18" = { name = "cmd_make_weapons", comment = "MAKE WEAPONS: raise Arms (+19) by consuming Metal (+10)" }
+"0xAD6E" = { name = "cmd_make", comment = "MAKE menu: Ships / Weapons" }
+"0xAE07" = { name = "count_own_prefectures", comment = "count of the 49 prefectures served by arg1 liege" }
+"0xAE2E" = { name = "count_ruled_prefectures", comment = "count prefectures a position-3 ruler holds (support>=40)" }
+"0xAE86" = { name = "prefecture_has_slots", comment = "true if prefecture officer count + arg2 <= castles*5" }
+"0xAEA4" = { name = "can_move_hero_to", comment = "valid Move-Hero destination (different, occupied by same liege)" }
+"0xAEC7" = { name = "check_not_captured", comment = "guard: fail if officer is captured (sub_932A)" }
+"0xAEEA" = { name = "can_receive_hero", comment = "destination can receive a hero (occupied by same liege)" }
+"0xAF0D" = { name = "prompt_gold_food_amounts", comment = "prompt Gold/Food amounts to transfer between prefectures" }
+"0xAF8E" = { name = "cmd_move_hero", comment = "MOVE HERO: relocate officers between prefectures + carry supplies" }
+"0xB1EA" = { name = "has_any_supply", comment = "true if prefecture has any Gold/Food/Fur/Metal" }
+"0xB220" = { name = "supplies_maxed", comment = "true if all supplies at cap (donor has nothing useful)" }
+"0xB261" = { name = "transfer_supplies", comment = "prompt + move Gold/Food/Fur/Metal between two prefectures" }
+"0xB38D" = { name = "neighbor_occupied", comment = "any adjacent prefecture is enemy-held (has occupant $7350)" }
+"0xB3D7" = { name = "check_can_move_out", comment = "guard: officer not captured and prefecture has >1 officer" }
+"0xB420" = { name = "cmd_move_supplies", comment = "MOVE SUPPLIES: transfer Gold/Food/Fur/Metal to a neighbor" }
+"0xB545" = { name = "dissolve_prefecture", comment = "exile: scatter a prefecture officers and clear its state" }
+"0xB7EA" = { name = "cmd_move_exile", comment = "MOVE TO EXILE: abandon a prefecture, flee officers elsewhere" }
+"0xB865" = { name = "cmd_move", comment = "MOVE menu: Hero / Supplies / To-Exile" }
+"0xB8CC" = { name = "solicit_gold", comment = "solicit Gold (+6) via an officer roll; return 16/17" }
+"0xB94B" = { name = "solicit_metal", comment = "solicit Metal (+10) via an officer roll; return 17" }
+"0xB9D6" = { name = "cmd_solicit", comment = "SOLICIT: Gold / Metal via an officer" }
