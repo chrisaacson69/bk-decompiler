@@ -1,0 +1,28 @@
+# Bandit Kings of Ancient China (USA) — KOEI game 6 — symbol table (the RE "linker output").
+# Sections: [ram] ($0000-$7FFF, address-authoritative), [prg.bankN] (18-bit key = bank*0x2000 +
+# cpu&0x1FFF for 8K banks), [prg.bank31] = the MMC5 fixed region ($C000-$FFFF) resolving in every bank.
+# Format the toolchain parses:  "0xADDR" = { name = "...", comment = "..." }
+#
+# SEED ONLY (first-contact recon, 2026-07-01). Just the VM machine anchors verified against the ROM;
+# the OS/native floor + per-bank symbols get filled by the walk (label-walk / data-walk / var-walk),
+# the NA2 sibling being the naming oracle. See docs/00-recon.md.
+
+[ram]
+# Shared KOEI VM zero-page registers (family-invariant: vm_sp=$02, vm_fp=$04, vm_ip=$06).
+"0x0002" = { name = "vm_sp", comment = "VM data-stack pointer (family-invariant)" }
+"0x0004" = { name = "vm_fp", comment = "VM frame pointer (family-invariant)" }
+"0x0006" = { name = "vm_ip", comment = "VM instruction pointer (family-invariant)" }
+"0x0050" = { name = "syscall_id", comment = "BIOS syscall id, read by dispatch $F8ED (asl -> table $F917)" }
+
+[prg.bank31]
+# --- fixed region ($E000-$FFFF) VM machine, verified first-contact (docs/00-recon.md) ---
+"0xE0E6" = { name = "os_main", comment = "OS main; itself bytecode (jsr vm_entry + inline operands); target of JMP $E000" }
+"0xE42A" = { name = "vm_entry", comment = "VM call prologue: pull inline-operand ptr, build 8-byte frame ($02 sp/$04 fp/$06 ip)" }
+"0xE46E" = { name = "vm_dispatch", comment = "opcode fetch/dispatch (= vm_entry+0x44); LDA handler_lo/hi $EC3F/$ED3F,X; jmp ($00)" }
+"0xEE3F" = { name = "syscall_invoke_struct", comment = "22-byte param copy ($02)->$004E then fake-BRK jmp ($FFF8) @ $EE52 (NA2 $EE29 analog)" }
+"0xEE71" = { name = "extop_dispatch_b7", comment = "$B7 ext-op sub-dispatcher: fetch subcode, index extop_table $EE8C, jmp handler" }
+"0xF500" = { name = "reset", comment = "RESET: SEI/CLD, PPU off, TXS, double-vblank warmup, init jsr chain" }
+"0xF641" = { name = "nmi", comment = "NMI handler (byte-identical entry to NA2 $F641)" }
+"0xF8ED" = { name = "syscall_dispatch", comment = "fake-BRK dispatch: save regs, id=$50 asl -> table $F917, jmp ($68); return $F911" }
+
+[prg.data]
