@@ -678,6 +678,20 @@
 [prg.data]
 
 [prg.bank0]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0x9397" = { name = "msg_player_choose_which_character", comment = "Player %d,  choose which character?" }
+"0x945E" = { name = "msg_c0game_level_c2", comment = "C0Game Level: C2%d" }
+"0x9479" = { name = "msg_c0start_year_c2_c0", comment = "C0Start Year: C2%4d %sC0" }
+"0x97F7" = { name = "msg_is_everything", comment = "Is everything" }
+"0x9852" = { name = "msg_koei_co_ltd", comment = "KOEI CO.,LTD" }
+"0x9869" = { name = "msg_made_in_japan", comment = "MADE IN JAPAN" }
+"0x992C" = { name = "msg_r_imprisonthe_emperor", comment = "R,Imprisonthe Emperor!" }
+"0x9949" = { name = "msg_the_empire_has_been_overrunby", comment = "The Empire has been overrunby the Northern Barbarians!" }
+"0x99A8" = { name = "msg_in_china_s_history_has", comment = "in China's history has" }
+"0x9A38" = { name = "msg_push_any_button", comment = "Push Any Button" }
+"0x9BA7" = { name = "msg_in_the_year", comment = "In the year %4d," }
+"0x9BC8" = { name = "msg_peace_to_the_country_by", comment = "peace to the country by" }
+"0x9BE4" = { name = "msg_defeating_the_evil_gao_qiu", comment = "defeating the Evil Gao Qiu." }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$8000; base to verify in walk) ---
 "0x936C" = { name = "msg_begin_a_new_game", comment = "Begin a New Game" }
 "0x937D" = { name = "msg_load_a_saved_game", comment = "Load a Saved Game" }
@@ -725,6 +739,24 @@
 "0x9BE5" = { name = "msg_8_defeating_the_evil_gao", comment = "=8'defeating the Evil Gao Qiu." }
 
 [prg.bank2]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xA7E3" = { name = "msg_canceled", comment = "Canceled" }
+"0xA7EF" = { name = "msg_namec2_position", comment = "NameC2/Position" }
+"0xA827" = { name = "msg_ship", comment = "Ship" }
+"0xA8B7" = { name = "msg_gold_food_heroesmen_arms_skill", comment = "Gold  %6dFood  %6dHeroes%6dMen   %6dArms  %6dSkill %6d" }
+"0xBE20" = { name = "msg_c3they_havetakenprisoner", comment = "C3They havetakenprisoner!" }
+"0xBE40" = { name = "msg_has_beentakenprisoner", comment = "has beentakenprisoner!" }
+"0xBE5B" = { name = "msg_brother", comment = "Brother         ," }
+"0xBE7A" = { name = "msg_it_s_apity_but", comment = "it's apity, but" }
+"0xBE8E" = { name = "msg_brother_be8e", comment = "Brother         ," }
+"0xBEA2" = { name = "msg_challengesto_a_duel_w", comment = "challengesto a duel.W" }
+"0xBEBF" = { name = "msg_action_decline_fight", comment = "action Decline Fight" }
+"0xBED9" = { name = "msg_hasrejectedthechallenge", comment = "hasrejectedthechallenge!" }
+"0xBEF7" = { name = "msg_hasacceptedthechallenge", comment = "hasacceptedthechallenge!" }
+"0xBF57" = { name = "msg_has_beendazzled_w", comment = "has beendazzled!W" }
+"0xBF6D" = { name = "msg_managed_toseethroughtheillusion_w", comment = "managed toseethroughtheillusion!W" }
+"0xBF96" = { name = "msg_c3wascapturedby", comment = "C3wascapturedby         !" }
+"0xBFB8" = { name = "msg_s_shiphas_beendestroyed_w", comment = "s shiphas beendestroyed.W" }
 # --- bank 2 BATTLE/COMMAND ACTION library bytecode (8 callers; co-resident bank 9 @ $8000) ---
 "0xA003" = { name = "calc_action_effect", comment = "apply an action effect: bump target stats via muldiv of officer arms(+7)/char stat, RNG" }
 "0xA069" = { name = "apply_recruit_gain", comment = "raise officer loyalty (char +13) from best-stat vs target stats (recruit/persuade)" }
@@ -835,6 +867,30 @@
 "0xBF4D" = { name = "msg_accepted", comment = "accepted." }
 
 [prg.bank3]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBB00" = { name = "msg_do_which", comment = "Do which?" }
+"0xBB12" = { name = "msg_beasts", comment = "Beasts" }
+"0xBB3B" = { name = "msg_go_to_war", comment = "Go to War" }
+"0xBB63" = { name = "msg_that_prefecture_isone_of_ours", comment = "That prefecture isone of ours!" }
+"0xBB85" = { name = "msg_we_are_alliedwith_that_prefecture", comment = "We are alliedwith that prefecture." }
+"0xBBAB" = { name = "msg_d_provisions_for_30_days", comment = "d provisions for 30 days." }
+"0xBC17" = { name = "msg_s_waseradicated_in_the_hunt", comment = "s waseradicated in the hunt.W" }
+"0xBC3A" = { name = "msg_s_wasseriously_woundedin_the_hunt", comment = "s wasseriously woundedin the hunt." }
+"0xBCB4" = { name = "msg_do_which_bcb4", comment = "Do which?" }
+"0xBD05" = { name = "msg_s_is_now", comment = "s is now %d." }
+"0xBD16" = { name = "msg_nothing_more_can_be_donehere", comment = "Nothing more can be donehere." }
+"0xBD38" = { name = "msg_do_which_bd38", comment = "Do which?" }
+"0xBD63" = { name = "msg_everyone_already_has_a_ship", comment = "Everyone already has a ship!" }
+"0xBD97" = { name = "msg_it_will_require_gold", comment = "It will require %d gold." }
+"0xBDB1" = { name = "msg_tremaining", comment = "TRemaining:%2d" }
+"0xBDD9" = { name = "msg_arms_is_now", comment = "Arms is now %d." }
+"0xBDEC" = { name = "msg_do_which_bdec", comment = "Do which?" }
+"0xBE48" = { name = "msg_there_are_too_many_heroesin", comment = "There are too many heroesin that prefecture." }
+"0xBE8B" = { name = "msg_going_into_exile", comment = "Going into exile." }
+"0xBEC0" = { name = "msg_do_which_bec0", comment = "Do which?" }
+"0xBEE7" = { name = "msg_you_have_already_reachedthe_limit", comment = "You have already reachedthe limit." }
+"0xBF0D" = { name = "msg_you_didn_t_receive_anything", comment = "You didn't receive anything." }
+"0xBF2D" = { name = "msg_you_received", comment = "You received %d %s." }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xBB08" = { name = "msg_do_which", comment = "Do which?" }
 "0xBB2F" = { name = "msg_expedition", comment = "expedition?" }
@@ -884,6 +940,37 @@
 "0xBF49" = { name = "msg_metal_bf49", comment = "metal" }
 
 [prg.bank4]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB7AA" = { name = "msg_do_which", comment = "Do which?" }
+"0xB7CC" = { name = "msg_heroes", comment = "Heroes" }
+"0xB7DB" = { name = "msg_heroes_b7db", comment = "Heroes" }
+"0xB7F3" = { name = "msg_brother_requests_gold_travellingexpenses", comment = "Brother %s,%s requests%d gold travellingexpenses.Send the gold" }
+"0xB836" = { name = "msg_d_gold_is_necessary", comment = "d gold is necessary." }
+"0xB87E" = { name = "msg_s_has_acceptedour_invitation", comment = "s has acceptedour invitation." }
+"0xB8A2" = { name = "msg_s_has_refusedour_invitation", comment = "s has refusedour invitation." }
+"0xB8C6" = { name = "msg_terr", comment = "Terr" }
+"0xB8D3" = { name = "msg_terr_b8d3", comment = "Terr" }
+"0xB8FD" = { name = "msg_such_an_alliance_ismeaningless", comment = "Such an alliance ismeaningless." }
+"0xB949" = { name = "msg_it_costs_gold", comment = "It costs %d gold." }
+"0xB95C" = { name = "msg_s_has_agreedto_ally_with", comment = "s has agreedto ally with us." }
+"0xB97D" = { name = "msg_brother_negotiations_havebroken_down", comment = "Brother %s,negotiations havebroken down." }
+"0xB9DF" = { name = "msg_choose_which", comment = "Choose which?" }
+"0xBB26" = { name = "msg_you_cannot_have_more_than", comment = "You cannot have more than%d sworn brothers." }
+"0xBB66" = { name = "msg_he_is_alreadyyour_sworn_brother", comment = "He is alreadyyour sworn brother." }
+"0xBB8A" = { name = "msg_she_is_already_your_sister", comment = "She is already your%s sister.W" }
+"0xBBBB" = { name = "msg_loyalty_is_too_low", comment = "Loyalty is too low." }
+"0xBBDF" = { name = "msg_s_isnot_interested", comment = "s isnot interested." }
+"0xBC04" = { name = "msg_s_and_have_w", comment = "s%s and%s have%s.W" }
+"0xBC83" = { name = "msg_do_you_really_wish_to", comment = "Do you really wish to exilethis hero" }
+"0xBCA9" = { name = "msg_s_has_beensent_into_exile", comment = "s has beensent into exile." }
+"0xBCEB" = { name = "msg_s_becamechieftain_w", comment = "s becamechieftain.W" }
+"0xBD09" = { name = "msg_you_cannot_issue_ordersto_a", comment = "You cannot issue ordersto a sworn brother.W" }
+"0xBD39" = { name = "msg_now_doing_c3c0", comment = "Now doing C3%sC0." }
+"0xBD56" = { name = "msg_entrust_develop_expandissue_what_orders", comment = "Entrust  Develop  ExpandIssue what orders?" }
+"0xBD8C" = { name = "msg_do_which_bd8c", comment = "Do which?" }
+"0xBE07" = { name = "msg_change", comment = "Change" }
+"0xBE12" = { name = "msg_tremaining", comment = "TRemaining:%4d" }
+"0xBE46" = { name = "msg_it_costs_goldfor_each_man", comment = "It costs %d.%d goldfor each man." }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB7B1" = { name = "msg_do_which", comment = "Do which?" }
 "0xB7BB" = { name = "msg_invite_to_lair", comment = "<Invite to Lair>" }
@@ -938,6 +1025,38 @@
 "0xBE26" = { name = "msg_change_who", comment = "Change who?" }
 
 [prg.bank5]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB284" = { name = "msg_return", comment = "Return%s%s" }
+"0xB29A" = { name = "msg_travel", comment = "Travel" }
+"0xB2A4" = { name = "msg_go_where", comment = "Go where?" }
+"0xB2B4" = { name = "msg_recruitdivinerumor", comment = "RecruitDivineRumor" }
+"0xB2C9" = { name = "msg_tchoose_which", comment = "TChoose which?" }
+"0xB2E3" = { name = "msg_sell_food_buy_food_sell", comment = "Sell  Food Buy  Food Sell  Fur Buy  Fur" }
+"0xB34D" = { name = "msg_arms_is_now", comment = "Arms is now %d." }
+"0xB38A" = { name = "msg_it_will_require_gold", comment = "It will require %d gold." }
+"0xB3B0" = { name = "msg_tremaining", comment = "TRemaining:%2d" }
+"0xB794" = { name = "msg_tthe_rate_is", comment = "TThe Rate is %d.%d" }
+"0xB7AC" = { name = "msg_d_people_total", comment = "d People Total" }
+"0xB7CC" = { name = "msg_rumor_has_it_that_thesepeople", comment = "Rumor has it that thesepeople are willing to joinyou." }
+"0xB805" = { name = "msg_namec2_position", comment = "NameC2/Position" }
+"0xB915" = { name = "msg_you_don_t_have_the", comment = "You don't have the money.W" }
+"0xB93F" = { name = "msg_cannot_sell_any_more_w", comment = "Cannot sell any more.W" }
+"0xB957" = { name = "msg_selling_would_be_a_waste", comment = "Selling would be a waste.W" }
+"0xBBED" = { name = "msg_the_bones_say", comment = "The Bones say:" }
+"0xBE26" = { name = "msg_d_goldwill_raiseyour_armsby_1", comment = "d.%d goldwill raiseyour Armsby 1." }
+"0xBE4C" = { name = "msg_welcome_1_ship_is_gold", comment = "Welcome!1 ship is%d gold." }
+"0xBE76" = { name = "msg_skill_is_now", comment = "Skill is now %d." }
+"0xBE8A" = { name = "msg_it_will_cost_gold", comment = "It will cost %d gold." }
+"0xBEA9" = { name = "msg_body_and_loyalty_haveboth_increased", comment = "Body and Loyalty haveboth increased." }
+"0xBED2" = { name = "msg_are_you_sure", comment = "Are you sure" }
+"0xBEE6" = { name = "msg_everyone_is_well_rested", comment = "Everyone is well rested." }
+"0xBF04" = { name = "msg_do_which", comment = "Do which?" }
+"0xBF15" = { name = "msg_you_cannot_raise_supportany_further", comment = "You cannot raise Supportany further." }
+"0xBF51" = { name = "msg_support_is_now", comment = "Support is now %d." }
+"0xBF82" = { name = "msg_i_thank_you_w", comment = "I thank you.W" }
+"0xBF91" = { name = "msg_loyalty_has_become", comment = "Loyalty has become %d." }
+"0xBFAB" = { name = "msg_citizens", comment = "Citizens" }
+"0xBFB7" = { name = "msg_hero", comment = "Hero" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB25E" = { name = "msg_market", comment = "Market" }
 "0xB265" = { name = "msg_downtown", comment = "Downtown" }
@@ -1026,6 +1145,34 @@
 "0xBF94" = { name = "msg_loyalty_has_become", comment = "Loyalty has become %d." }
 
 [prg.bank6]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB616" = { name = "msg_do_which", comment = "Do which?" }
+"0xB638" = { name = "msg_s_has_beenraised_by", comment = "s has beenraised by %d." }
+"0xB6E8" = { name = "msg_c0years", comment = "C0Years" }
+"0xB6FF" = { name = "msg_c0years_b6ff", comment = "C0Years" }
+"0xB717" = { name = "msg_name", comment = "Name" }
+"0xB729" = { name = "msg_position", comment = "Position" }
+"0xB73D" = { name = "msg_c3imperial_edictc0", comment = "C3Imperial EdictC0" }
+"0xB758" = { name = "msg_serves", comment = "Serves" }
+"0xB774" = { name = "msg_age", comment = "Age%3d" }
+"0xB98F" = { name = "msg_data_page_p", comment = "Data    Page       p.%d/%d" }
+"0xBA70" = { name = "msg_view_otherprefectures", comment = "View otherprefectures" }
+"0xBB36" = { name = "msg_c3saved_data_will_be_erased", comment = "C3Saved data will be erased!C0" }
+"0xBB95" = { name = "msg_sure_you_want_to_save", comment = "Sure you want to save" }
+"0xBBAC" = { name = "msg_finished_saving_data_w", comment = "Finished saving data.W" }
+"0xBBC4" = { name = "msg_hcurrent_state", comment = "HCurrent state %d" }
+"0xBBE0" = { name = "msg_fast_slow", comment = "Fast               Slow" }
+"0xBC12" = { name = "msg_koei_co_ltd", comment = "KOEI CO.,LTD" }
+"0xBC29" = { name = "msg_made_in_japan", comment = "MADE IN JAPAN" }
+"0xBC3B" = { name = "msg_do_you_really_want_toquit", comment = "Do you really want toquit" }
+"0xBC5F" = { name = "msg_the_game_is_overfor_w", comment = "The game is overfor %s.W" }
+"0xBC8E" = { name = "msg_thanks_for_playing", comment = "Thanks for Playing" }
+"0xBCB3" = { name = "msg_other", comment = "Other" }
+"0xBCBC" = { name = "msg_settle", comment = "Settle" }
+"0xBCC6" = { name = "msg_settle_in_this_prefecture", comment = "Settle in this prefecture" }
+"0xBCE1" = { name = "msg_this_prefecture_already_hasa_ruler", comment = "This prefecture already hasa ruler." }
+"0xBD0A" = { name = "msg_are_you_sure", comment = "Are you sure" }
+"0xBD1E" = { name = "msg_everyone_is_well_rested", comment = "Everyone is well rested." }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB61D" = { name = "msg_do_which", comment = "Do which?" }
 "0xB62B" = { name = "msg_food", comment = "<Food>" }
@@ -1075,6 +1222,37 @@
 "0xBD22" = { name = "msg_everyone_is_well_rested", comment = "Everyone is well rested." }
 
 [prg.bank10]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB6BA" = { name = "msg_you_areadjacentto_theenemy_attack", comment = "You areadjacentto theenemy.Attack" }
+"0xB6FF" = { name = "msg_remaining_c2c0", comment = "Remaining:C2%10dC0" }
+"0xB74F" = { name = "msg_regular_chargechoosewhich_typefor", comment = "Regular ChargeChoosewhich typefor         ?" }
+"0xB7B3" = { name = "msg_magic", comment = "Magic" }
+"0xB7BC" = { name = "msg_are_yousure", comment = "Are yousure" }
+"0xB7C9" = { name = "msg_c2volleysremaining_c0", comment = "C2VolleysRemaining:%10dC0" }
+"0xB80A" = { name = "msg_attack", comment = "Attack" }
+"0xB81F" = { name = "msg_c0_do_which", comment = "C0         ,do which?" }
+"0xB840" = { name = "msg_are_yousure_b840", comment = "Are yousure" }
+"0xB854" = { name = "msg_brother_placewhere", comment = "Brother         ,Placewhere?" }
+"0xB877" = { name = "msg_s_ispreparing", comment = "s ispreparing." }
+"0xB88F" = { name = "msg_rcall_whofor_help", comment = "R%cCall whofor help?" }
+"0xB8A6" = { name = "msg_are_yousure_b8a6", comment = "Are yousure" }
+"0xB911" = { name = "msg_special", comment = "Special" }
+"0xB927" = { name = "msg_c0_do_which_b927", comment = "C0         ,do which?" }
+"0xB9DA" = { name = "msg_rlook_atwho", comment = "R%cLook atwho?" }
+"0xB9EB" = { name = "msg_s_choosewhich", comment = "s %sChoosewhich?" }
+"0xBA09" = { name = "msg_finishedviewing", comment = "Finishedviewing" }
+"0xBA1A" = { name = "msg_are_yousure_ba1a", comment = "Are yousure" }
+"0xBA27" = { name = "msg_look_atanotherhero_y_n", comment = "Look atanotherhero(Y/N)?" }
+"0xBA42" = { name = "msg_are_yousure_y_n", comment = "Are yousure(Y/N)?" }
+"0xBA56" = { name = "msg_sis_forcedto_flee_flee_where", comment = "sis forcedto flee!Flee where" }
+"0xBA92" = { name = "msg_flee", comment = "Flee" }
+"0xBA9A" = { name = "msg_flee_toneighbor_ingprefecture", comment = "Flee toneighbor-ingprefecture" }
+"0xBABB" = { name = "msg_within", comment = "Within" }
+"0xBAC5" = { name = "msg_c3there_isnowhere_toflee_to", comment = "C3There isnowhere toflee to!" }
+"0xBAE6" = { name = "msg_neighbor", comment = "Neighbor" }
+"0xBAF2" = { name = "msg_brother_deploywhere", comment = "Brother         ,deploywhere?" }
+"0xBB16" = { name = "msg_send_whoto_battle", comment = "Send whoto battle?" }
+"0xBB2C" = { name = "msg_c3atk_c2defc0", comment = "C3Atk   C2DefC0" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB6D9" = { name = "msg_attack", comment = "Attack" }
 "0xB6F5" = { name = "msg_are_wild", comment = "are wild!" }
@@ -1117,6 +1295,14 @@
 "0xBBDC" = { name = "msg_view", comment = " View" }
 
 [prg.bank13]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBDA4" = { name = "msg_recruit_3_exile", comment = "Recruit   3:Exile" }
+"0xBDBC" = { name = "msg_imprison_4_execute", comment = "Imprison  4:Execute" }
+"0xBDF1" = { name = "msg_s_hasjoined_your_band", comment = "s hasjoined your band." }
+"0xBE0A" = { name = "msg_s_hasno_desire_to_join", comment = "s hasno desire to join us." }
+"0xBE27" = { name = "msg_s_hasbecome_a_prisoner", comment = "s hasbecome a prisoner." }
+"0xBE41" = { name = "msg_you_can_t_take_anymoreprisoners", comment = "You can't take anymoreprisoners!" }
+"0xBE63" = { name = "msg_s_hasbeen_exiled", comment = "s hasbeen exiled." }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB2A9" = { name = "msg_brother", comment = "Brother %s," }
 "0xB2B5" = { name = "msg_we_have_routed", comment = "we have routed" }
@@ -1225,6 +1411,40 @@
 "0xBECC" = { name = "msg_s_hands", comment = "%s's hands!" }
 
 [prg.bank15]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB0C3" = { name = "msg_s_ofprefecture_has_come_topower", comment = "s ofPrefecture %2d has come topower in %s." }
+"0xB0F4" = { name = "msg_gold_foodgive_which", comment = "Gold  FoodGive which?" }
+"0xB144" = { name = "msg_brother_the_citizens_are_rioting", comment = "Brother %s,the citizens are rioting!Give them something toappease them" }
+"0xB18E" = { name = "msg_there_is_nothing_to_give", comment = "There is nothing to give!W" }
+"0xB1AA" = { name = "msg_s_ofprefecture_got_caught_ina", comment = "s ofPrefecture %2d got caught ina riot and died." }
+"0xB1DE" = { name = "msg_brother_a_terrible_riot_hasoccurred", comment = "Brother %s,a terrible riot hasoccurred.W" }
+"0xB20A" = { name = "msg_a_riot_seems_to_havebroken", comment = "A riot seems to havebroken out in Prefecture %d.W" }
+"0xB23E" = { name = "msg_it_looks_like_we_wereable", comment = "It looks like we wereable to quiet them down.W" }
+"0xB349" = { name = "msg_brother_has_had_achange_of", comment = "Brother %s,%s has had achange of heart and hasleft you.W" }
+"0xB386" = { name = "msg_s_ofprefecture_seems_to_haveleft", comment = "s ofPrefecture %2d seems to haveleft master %s.W" }
+"0xB3BB" = { name = "msg_s_has_createda_mountain_lair", comment = "s has createda mountain lair atLian Shan Bo." }
+"0xB3EB" = { name = "msg_s_has_unitedthe_prefectures_ofji", comment = "s has unitedthe Prefectures ofJi and Jun and hasgathered the bandit ki" }
+"0xB812" = { name = "msg_the_northern_barbariansare_jealous_of", comment = "The Northern Barbariansare jealous of theEmpire's wealth." }
+"0xB84E" = { name = "msg_hordes_of_men_are_stirringon", comment = "Hordes of men are stirringon the northern borders." }
+"0xB882" = { name = "msg_the_northern_barbarianshave_invaded_the", comment = "The Northern Barbarianshave invaded the Empire!All is lost!" }
+"0xB8C0" = { name = "msg_the_emperor_hui_zhongspeaks", comment = "The Emperor Hui Zhongspeaks:" }
+"0xB8E6" = { name = "msg_i_hereby_give_you_theauthority", comment = "I hereby give you theauthority to challenge theImperial Minister EvilG" }
+"0xB94C" = { name = "msg_brother_we_have_received_theimperial", comment = "Brother %s,we have received theImperial Edict." }
+"0xB97D" = { name = "msg_brother_hasreceived_the_imperial_edict", comment = "Brother %s hasreceived the Imperial Edict." }
+"0xB9BF" = { name = "msg_brother_ofprefecture_was_forced_topay", comment = "Brother %s,%s ofPrefecture %d was forced topay %d %s as tributeto Evil" }
+"0xBA1D" = { name = "msg_ha_ha_ha_w", comment = "Ha Ha Ha!W" }
+"0xBA29" = { name = "msg_brother_the_prisoner_of_prefecture", comment = "Brother %s,the prisoner %sof Prefecture %d has beenset free by the age" }
+"0xBA87" = { name = "msg_ha_ha_ha_ha_ha", comment = "Ha Ha Ha Ha Ha!W" }
+"0xBAA1" = { name = "msg_the_citizens_have_starteda_festival", comment = "The citizens have starteda festival.Everyone is dancing!" }
+"0xBADF" = { name = "msg_this_year_s_heavy_snowfallhas", comment = "This year's heavy snowfallhas blocked the roads." }
+"0xBB14" = { name = "msg_summer_has_brought_typhoons_the", comment = "Summer has brought typhoons!The flood waters are rising!" }
+"0xBB51" = { name = "msg_a_mysterious_epidemicis_spreading_the", comment = "A mysterious epidemicis spreading.The people are dying!" }
+"0xBB8E" = { name = "msg_brother_a_isterrorizing_the_townspeople", comment = "Brother %s,a %s isterrorizing the townspeople.Something must be done!" }
+"0xBBD7" = { name = "msg_brother_s_areterrorizing_the_townspeople", comment = "Brother %s,%d %ss areterrorizing the townspeople.Something must be don" }
+"0xBC2C" = { name = "msg_brother_ofprefecture_wantsto_serve_you", comment = "Brother %s,%s ofPrefecture %2d wantsto serve you.Recruit" }
+"0xBCC3" = { name = "msg_s_hasjoined_your_band", comment = "s hasjoined your band." }
+"0xBCED" = { name = "msg_s_returnedhome_in_shame", comment = "s returnedhome in shame." }
+"0xBD19" = { name = "msg_s_ofprefecture_has_beenapprehended_by", comment = "s ofPrefecture %2d has beenapprehended by Evil Gao Qiu!" }
 # --- strings (pure_strings.py: oracle=decoded ASCII, base=$A000; base to verify in walk) ---
 "0xB0E4" = { name = "msg_power_in", comment = "power in %s." }
 "0xB109" = { name = "msg_give_which", comment = "Give which?" }
@@ -1281,6 +1501,8 @@
 "0xBD37" = { name = "msg_apprehended_by_evil_gao_qiu", comment = "apprehended by Evil Gao Qiu!" }
 
 [prg.bank16]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBDAF" = { name = "msg_s_which_prefecture", comment = "s which prefecture?" }
 # --- bank 16 APPLICATION LIBRARY bytecode (14 callers): UI selectors, officer/record ops, map render (walk) ---
 "0xA003" = { name = "get_prefecture_castles", comment = "bank27 $97EC prefecture record +11 = Castles (Max 7)" }
 "0xA029" = { name = "get_prefecture_terrain", comment = "bank27 $97EC prefecture record +26 (terrain/type byte)" }
@@ -2300,6 +2522,16 @@
 "0xBCAB" = { name = "msg_hong", comment = "Hong" }
 
 [prg.bank9]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0x9D02" = { name = "msg_yourorders_for", comment = "yourorders for" }
+"0x9D21" = { name = "msg_c3isexhausted", comment = "C3isexhausted!" }
+"0x9D35" = { name = "msg_c3isdazzled", comment = "C3isdazzled!" }
+"0x9D47" = { name = "msg_turn", comment = "turn" }
+"0x9D9A" = { name = "msg_wascaptured", comment = "wascaptured!" }
+"0x9DA9" = { name = "msg_wecaptured", comment = "wecaptured" }
+"0x9DCC" = { name = "msg_c2was_sweptdownriver", comment = "C2was sweptdownriver!" }
+"0x9EE5" = { name = "msg_direction", comment = "Direction?" }
+"0x9F7E" = { name = "msg_change", comment = "Change" }
 # --- bank 9 TACTICAL BATTLE ENGINE bytecode ($8000 lib; dispatches battle UI to banks 10/11) ---
 "0x8003" = { name = "enter_battle_ui", comment = "set battle_ui_arg=arg, banked-call bank10 routine 234" }
 "0x8016" = { name = "enter_battle_ui2", comment = "set battle_ui_arg=arg, banked-call bank10 routine 235" }
@@ -2444,6 +2676,9 @@
 "0xB66A" = { name = "scroll_battle_map", comment = "scroll the battle map horizontally per move_target_dir" }
 
 [prg.bank11]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBA6A" = { name = "msg_c2hasarrivedwithreinforce_ments", comment = "C2hasarrivedwithreinforce-ments." }
+"0xBAC8" = { name = "msg_tactics", comment = "tactics" }
 # --- bank 11 BATTLE AI + MAP SETUP ($A000, co-resident w/ bank 9 engine) ---
 "0xA003" = { name = "battle_ui_dispatch2", comment = "dispatch battle_ui_arg: AI-side move (9/0) / post-move (16) / threat query (17)" }
 "0xA047" = { name = "place_officer_random", comment = "place officer at a random free cell in its zone" }
@@ -2602,6 +2837,10 @@
 "0xB756" = { name = "cmd_organize", comment = "ORGANIZE menu: Hire Men / Give Men / Ships" }
 
 [prg.bank8]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xB1DC" = { name = "msg_brother_ofprefecture_has_beenordered_to", comment = "Brother %s,%s ofPrefecture %d has beenordered to pay a bribe toEvil Ga" }
+"0xB249" = { name = "msg_we_had_no_choice_but", comment = "We had no choice but to paythe bribe to Evil Gao Qiu!" }
+"0xB282" = { name = "msg_we_refused_to_pay_the", comment = "We refused to pay the bribe!He can't intimidate us!" }
 # --- bank 8 STRATEGIC AI ($A000): per-prefecture AI turn (develop/expand/diplomacy/attack); co-resident bank 1 ---
 "0xA003" = { name = "ai_turn_entry", comment = "strategic AI: process prefecture mem_7AB2 turn" }
 "0xA010" = { name = "officer_home_region", comment = "region index of an officer (C169 of subordinate char)" }
@@ -2683,6 +2922,22 @@
 "0xB5D7" = { name = "view_from_battle", comment = "VIEW a prefecture while in a battle context (mem_7AB0 guard)" }
 
 [prg.bank7]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xBAF9" = { name = "msg_entmc_dqqnqrii", comment = "entmc  dqqnqrII" }
+"0xBB80" = { name = "msg_c2_wascaptured_c0", comment = "C2%s wascaptured!C0" }
+"0xBBB0" = { name = "msg_go_where", comment = "Go where?" }
+"0xBCA1" = { name = "msg_heroes", comment = "Heroes" }
+"0xBCFF" = { name = "msg_brother_s_menhave_attacked", comment = "Brother %s,%s's menhave attacked!" }
+"0xBD25" = { name = "msg_fight_2_flee", comment = "Fight  2:Flee" }
+"0xBD3C" = { name = "msg_c3there_is_no_place_to", comment = "C3There is no place to run to!WC0" }
+"0xBD63" = { name = "msg_fleeing", comment = "Fleeing" }
+"0xBD6F" = { name = "msg_is_this_reallyall_right", comment = "Is this reallyall right" }
+"0xBDA8" = { name = "msg_s_ofprefecture", comment = "s ofPrefecture %d" }
+"0xBDBD" = { name = "msg_has_attacked_of_prefecture", comment = "has attacked %sof Prefecture %d." }
+"0xBDEE" = { name = "msg_flee", comment = "Flee" }
+"0xBE0E" = { name = "msg_recruit_hero", comment = "Recruit Hero" }
+"0xBF2F" = { name = "msg_change", comment = "Change" }
+"0xBF43" = { name = "msg_you_cannot_meet_this_person", comment = "You cannot meet this person." }
 # --- bank 7 STRATEGIC BATTLE / SIEGE ($A000): resolve prefecture attack, rout/capture, auto-battle sim, incite ---
 "0xA003" = { name = "cmd_dispatch", comment = "dispatch: 0=debug_menu 1=resolve_prefecture_battle 2=simulate_auto_battle 3+=table $B9F6" }
 "0xA051" = { name = "max_out_prefecture", comment = "DEBUG: set a prefecture gold/food/metal/stats to max" }
@@ -2940,6 +3195,23 @@
 "0x9F53" = { name = "place_defeated_wanderer", comment = "place a defeated wanderer officer" }
 
 [prg.bank1]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0x9BA8" = { name = "msg_s_stturn_in_exilet", comment = "s'sTturn in ExileT" }
+"0x9BC3" = { name = "msg_rotation", comment = "Rotation %2d" }
+"0x9BDD" = { name = "msg_push_any_button", comment = "Push Any Button" }
+"0x9BF5" = { name = "msg_men_bod", comment = "Men Bod" }
+"0x9C50" = { name = "msg_loyalty", comment = "Loyalty" }
+"0x9CAA" = { name = "msg_ruler", comment = "Ruler" }
+"0x9CB4" = { name = "msg_owner", comment = "Owner" }
+"0x9CBE" = { name = "msg_empty_prefecture", comment = "Empty Prefecture" }
+"0x9CED" = { name = "msg_c3_in_exile_c0", comment = "C3-In Exile-C0" }
+"0x9D48" = { name = "msg_please_accept_thispaltry_offering_of", comment = "Please accept thispaltry offering of%3d gold and allywith us." }
+"0x9DB2" = { name = "msg_bandit_vermin_if_you_give", comment = "Bandit Vermin!If you give me %d gold immediately,I will considerforgiv" }
+"0x9E1C" = { name = "msg_change", comment = "Change" }
+"0x9E23" = { name = "msg_war_funds_are_insufficient_w", comment = "War funds are insufficient.W" }
+"0x9E43" = { name = "msg_brother_ofprefecture_has_offeredto_form", comment = "Brother %s,%s ofPrefecture %d has offeredto form an alliance.Shall we " }
+"0x9EA7" = { name = "msg_we_have_allied_withbrother_w", comment = "We have allied withbrother %s.W" }
+"0x9EC9" = { name = "msg_we_didn_t_ally_with", comment = "We didn't ally with them.W" }
 # --- bank 1 CORE ENGINE ($8000-lib): world-turn loop, prefecture/officer display, universal officer picker,
 #     per-command stat/exp (8C51) + Body (8C89), init_battle (9102); coresident bank 8 (strategic AI) ---
 "0x8003" = { name = "pre_command_refresh", comment = "fade/refresh screen before running a command" }
@@ -3112,3 +3384,7 @@
 "0x9E74" = { name = "least_crowded_neighbor", comment = "adjacent prefecture with the fewest wanderers" }
 "0x9ECF" = { name = "relocate_prisoner", comment = "move a prisoner officer to a less-crowded prefecture" }
 "0x9F93" = { name = "prisoner_release_check", comment = "a prisoner past its term is released/aged" }
+
+[prg.bank30]
+# --- referenced strings (ref_strings.py: code-usage oracle, decoded from ROM) ---
+"0xDE3A" = { name = "msg_is_this_all_right", comment = "Is this all right" }
