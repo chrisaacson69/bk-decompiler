@@ -2443,3 +2443,18 @@
 "0xB7F2" = { name = "pick_fallback_target", comment = "pick a fallback move target toward a castle/zone" }
 "0xB862" = { name = "find_approach_cell", comment = "find best cell to approach target unit at (arg1,arg2)" }
 "0xB95C" = { name = "build_target_list", comment = "build target_cells within move range for pathfinding/sort" }
+
+[prg.bank26]
+# --- bank 26 TITLE / INTRO sequence (mode 6; KOEI logo + credits) ---
+"0x8003" = { name = "intro_entry", comment = "bank-26 entry -> intro_main" }
+"0x800C" = { name = "load_intro_palette", comment = "load 16-byte palette from bank 243[arg1], apply (save/restore working)" }
+"0x804C" = { name = "animate_palette_entry", comment = "cycle palette entry arg2 through 4 colors at [arg1] (logo shimmer)" }
+"0x806E" = { name = "wait_or_input", comment = "wait arg1*8 NMI frames or until a button is pressed (sets battle_ui_arg)" }
+"0x8099" = { name = "fade_palette_step", comment = "write masked bg palette entries 13/14/15 for fade step arg1" }
+"0x80D8" = { name = "draw_intro_element", comment = "blit an intro logo/graphic element arg1 (variant arg2)" }
+"0x8168" = { name = "set_sprite_palette", comment = "set the 4 sprite-palette entries for set arg1" }
+"0x81AA" = { name = "run_logo_animation", comment = "KOEI logo build-up animation loop (until input)" }
+"0x8270" = { name = "show_title_screen", comment = "draw the title screen (KOEI PRESENTS) + palette fade-in" }
+"0x82C1" = { name = "show_credits", comment = "intro credits sequence: KOEI PRESENTS / KOU SHIBUSAWA / Nintendo (timed reveals)" }
+"0x838C" = { name = "run_intro", comment = "run intro: show_credits then show_title_screen" }
+"0x839C" = { name = "intro_main", comment = "intro main: chr/palette setup, sprite alloc, run_intro, fade out" }
