@@ -9,10 +9,13 @@
 
 ## Status
 
-First-contact recon **done** (2026-07-01). The **bytecode VM transfers** — same machine as
-na1/ro3k/gk/na2/rot3k2, only the addresses moved; the family-invariant `dispatcher = vm_entry + 0x44`
-offset holds again. Every constant below was verified against the ROM (vectors, frame-pull prologue,
-dispatcher handler-table loads, syscall/ext-op dispatch), not assumed from NA2.
+**RE COMPLETE (2026-07-01).** All 20 bytecode banks named (988/988 subs, 0 anon), the native fixed-region
+floor, the data walk (RAM globals + ROM tables + ~1865 strings), and the one in-bank native routine (the
+bank-28 sound engine) — ~3356 symbols, 0 placeholder names. The **bytecode VM transfers** from NA2 with
+zero `koei-nes` code changes — same machine as na1/ro3k/gk/na2/rot3k2, only the addresses moved; the
+family-invariant `dispatcher = vm_entry + 0x44` offset holds again. Every constant below was verified
+against the ROM (vectors, frame-pull prologue, dispatcher handler-table loads, syscall/ext-op dispatch),
+not assumed from NA2. The 8-chapter walkthrough is below; method in [walk-method](docs/walk-method.md).
 
 | const | value | note |
 |---|---|---|
@@ -36,10 +39,20 @@ bank's bytecode VM-asm with the shared toolchain:
 cd ../koei-nes/tools && py -3 koei_vm.py disasm bk <bank>
 ```
 
-## Chapters (the standard family set — to be filled as the walk proceeds)
+## Chapters (the standard family set)
 - [00 — First-contact recon](docs/00-recon.md): header, MMC5 classification, vectors, VM fingerprint, syscall/ext-op, bank map. ✅
-- 01 — Boot & dispatch · 02 — Control flow · 03 — Player commands & record schema · 04 — AI architecture
-  · 05 — Events & lifecycle · 06 — Combat overview · 07 — Tactical engine *(pending the walk)*
+- [01 — Boot & dispatch](docs/01-boot-and-dispatch.md): the OS mode loop + utility library (bank 31). ✅
+- [02 — Control flow](docs/02-control-flow.md): the runtime spine — mode loop, annual cycle, `pending_event` signaling. ✅
+- [03 — Player commands](docs/03-player-commands.md): dispatch → the command groups (banks 3/4/5/6/7) → stat-effect + pickers. ✅
+- [04 — AI architecture](docs/04-ai-architecture.md): strategic (8) / economic (14) / tactical (9,11) AI layers. ✅
+- [05 — Events & lifecycle](docs/05-events-and-lifecycle.md): `advance_month`, census/migration, aging/defection, calamities, victory. ✅
+- [06 — Combat overview](docs/06-combat-overview.md): strategic siege vs tactical grid; trigger, roster, aftermath (12/13). ✅
+- [07 — Tactical engine](docs/07-tactical-engine.md): the 14×12 grid battle deep-dive (banks 9/10/11). ✅
+- [08 — Sound](docs/08-sound.md): the native music engine (bank 28) — the one in-bank native routine. ✅
+
+**Reference:** [MEMORY_MAP](docs/MEMORY_MAP.md) · [schema](docs/schema.md) (record fields) ·
+[data-map](docs/data-map.md) (RAM globals + ROM tables) · [bank-map](docs/bank-map.md) (call graph +
+walk order) · [walk-method](docs/walk-method.md) (how it was done).
 
 Cross-game record schemas: `koei-nes/tools/RECORD_SCHEMAS.md`. The ROM is **not committed**
 (copyright); it lives at `bk-decompiler/<rom>` per the local-paths resolver.
