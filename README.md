@@ -54,5 +54,12 @@ cd ../koei-nes/tools && py -3 koei_vm.py disasm bk <bank>
 [data-map](docs/data-map.md) (RAM globals + ROM tables) · [bank-map](docs/bank-map.md) (call graph +
 walk order) · [walk-method](docs/walk-method.md) (how it was done).
 
+## Source
+
+The rendered decompilation is committed under `source/`: `source/c/bankNN.c` (the fully-labeled
+decompiled C — the readable deliverable) and `source/asm/bankNN.asm` (the VM-bytecode disassembly) for
+all 20 bytecode banks, plus `source/asm/bank28.asm` (the native 6502 sound engine). Regenerate with the
+shared toolchain (`koei_vm.py disasm`/`decompile`) against `mesen-labels.toml`.
+
 Cross-game record schemas: `koei-nes/tools/RECORD_SCHEMAS.md`. The ROM is **not committed**
 (copyright); it lives at `bk-decompiler/<rom>` per the local-paths resolver.
