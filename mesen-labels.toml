@@ -8,6 +8,36 @@
 # (.70-.90, verify), 14 BK-specific (<.70, read). VM/table anchors below are recon-verified (docs/00).
 
 [ram]
+# --- bank-9 tactical battle engine state (walk 2026-07-01) ---
+"0x77DC" = { name = "battle_winner", comment = "winning side (0/1)" }
+"0x77DD" = { name = "battle_result", comment = "battle result: 255=ongoing, else decided" }
+"0x77DE" = { name = "battle_turn", comment = "tactical battle turn counter (max 30)" }
+"0x77DF" = { name = "battle_roster", comment = "battle roster: side0 slot @+0, side1 @+7 (7-byte entries)" }
+"0x7A64" = { name = "battle_ui_arg", comment = "arg passed to battle UI banked-routine (bank10)" }
+"0x7A6C" = { name = "battle_prefecture", comment = "the contested prefecture record ptr" }
+"0x7A76" = { name = "reinforce_list", comment = "ptr to reinforcement-prefecture list ($7A6E adjacency)" }
+"0x7A8E" = { name = "work_cell_y", comment = "working cell Y" }
+"0x7A8F" = { name = "work_cell_x", comment = "working cell X" }
+"0x7A90" = { name = "cur_officer", comment = "current acting officer record ptr" }
+"0x7A92" = { name = "cur_roster_node", comment = "current roster node (7-byte) of acting officer" }
+"0x7A94" = { name = "msg_win_y", comment = "battle message window Y" }
+"0x7A96" = { name = "msg_win_x", comment = "battle message window X (tiles)" }
+"0x7A98" = { name = "ai_strategy", comment = "AI battle strategy code 0-7 (ai_battle_strategy)" }
+"0x7A9C" = { name = "terrain_grid", comment = "battle terrain-type grid (14x12)" }
+"0x7C94" = { name = "cell_owner_grid", comment = "battle cell owner/zone grid (14x12)" }
+"0x7EFE" = { name = "dir_order", comment = "shuffled 6-direction order table" }
+"0x7F0A" = { name = "reinforce_cand", comment = "reinforcement candidate prefecture indices (255-term)" }
+"0x7F1A" = { name = "deploy_page", comment = "deploy-slot menu page" }
+"0x7F1C" = { name = "fire_mode", comment = "fire/event mode this turn" }
+"0x7F1E" = { name = "ai_action", comment = "selected AI battle action id" }
+"0x7F20" = { name = "ai_action_cat", comment = "AI action category (weighted-table index)" }
+"0x7F22" = { name = "unit_scr_x", comment = "unit sprite screen X" }
+"0x7F24" = { name = "unit_scr_y", comment = "unit sprite screen Y" }
+"0x7F2A" = { name = "deploy_win_x", comment = "deploy/list window X" }
+"0x7F2C" = { name = "deploy_win_y", comment = "deploy/list window Y" }
+"0x7F38" = { name = "cmd_window_open", comment = "battle command window visible" }
+"0x7F3A" = { name = "cursor_shown", comment = "battle cursor sprite visible" }
+"0x7F44" = { name = "move_target_dir", comment = "selected move-target direction" }
 # --- bank-2 battle/command state (walk 2026-07-01) ---
 "0x71F9" = { name = "difficulty", comment = "difficulty/player-count scaling factor" }
 "0x7350" = { name = "prefecture_alt", comment = "secondary prefecture record table (stride 24)" }
@@ -2195,3 +2225,105 @@
 "0xBC5A" = { name = "msg_jiang_ling", comment = "Jiang Ling" }
 "0xBC90" = { name = "msg_jiang", comment = "Jiang" }
 "0xBCAB" = { name = "msg_hong", comment = "Hong" }
+
+[prg.bank9]
+# --- bank 9 TACTICAL BATTLE ENGINE bytecode ($8000 lib; dispatches battle UI to banks 10/11) ---
+"0x8003" = { name = "enter_battle_ui", comment = "set battle_ui_arg=arg, banked-call bank10 routine 234" }
+"0x8016" = { name = "enter_battle_ui2", comment = "set battle_ui_arg=arg, banked-call bank10 routine 235" }
+"0x8029" = { name = "is_side_player", comment = "side arg1 leader is player-controlled (position 3/6/7)" }
+"0x8066" = { name = "run_battle_loop", comment = "main 30-turn battle loop: each side acts, check win/fire/events" }
+"0x80E5" = { name = "deploy_sides", comment = "per-side deployment: collect+sort officers, place on grid" }
+"0x8157" = { name = "run_battle", comment = "TOP-LEVEL tactical battle: init sides/adjacency, deploy, run loop, cleanup" }
+"0x81C8" = { name = "officer_action_menu", comment = "player officer action menu (battle modes 18/19/20)" }
+"0x8234" = { name = "ai_battle_strategy", comment = "AI: choose battle strategy 0-7 from troop/castle/officer comparisons" }
+"0x83BF" = { name = "apply_action_result", comment = "apply an officer action outcome (draw char, adjust HP/moves)" }
+"0x8426" = { name = "clear_moved_flag", comment = "clear officer roster-node +2 moved bit (&253)" }
+"0x8453" = { name = "process_side_turn", comment = "one side turn: AI (ai_battle_strategy) or player, per-officer actions" }
+"0x8579" = { name = "place_unit_cursor", comment = "set officer cell to cursor, redraw" }
+"0x8593" = { name = "clear_cell_marks", comment = "clear cell flag bits (&191/&224), refresh" }
+"0x85C1" = { name = "msg_attack", comment = "render attack message $9D9A" }
+"0x85CE" = { name = "msg_defend", comment = "render defend message $9DA9" }
+"0x85DB" = { name = "capture_defeated", comment = "capture a defeated officer on a castle/special tile" }
+"0x8698" = { name = "move_unit_cursor", comment = "move officer to cursor cell (updates work cell), redraw" }
+"0x86CD" = { name = "stat_tier", comment = "tier 4/5 from officer stat[+7+arg2] threshold" }
+"0x8726" = { name = "troops_to_units", comment = "arg1/30 + 1 (troop count -> unit blocks)" }
+"0x8731" = { name = "calc_attack_damage", comment = "damage = muldiv(officer_rating x rand85-115) x arg2/arg3 /3 +arg4+1" }
+"0x8760" = { name = "calc_combat_power", comment = "combat power from arms(+2)/skill(+1) scaling of arg1" }
+"0x8783" = { name = "calc_attack_strength", comment = "attack strength: combat_power + rating x (stat+20)/20" }
+"0x87B2" = { name = "calc_unit_strength", comment = "unit strength (arg5=capture mode uses People/mercy)" }
+"0x87F9" = { name = "calc_defense_strength", comment = "defense strength (rating x combat_power x Str)" }
+"0x882E" = { name = "find_side_free_officer", comment = "find a free (unrouted) officer of side arg1 in roster" }
+"0x885E" = { name = "lookup_9db8", comment = "byte table $9DB8[arg1]" }
+"0x886A" = { name = "roster_leader", comment = "officer-id of roster slot arg1 (list77df +3)" }
+"0x8877" = { name = "officer_side", comment = "which side (0/1) an officer/node is on (0 if in $77ED roster head)" }
+"0x8894" = { name = "unit_at_matches", comment = "unit at (arg2,arg3) == arg1 and alive" }
+"0x88B7" = { name = "unit_at_cell", comment = "find roster unit occupying cell (arg1,arg2)" }
+"0x88E0" = { name = "sum_adjacent_enemies", comment = "sum enemy troops(+16) in the 6 adjacent cells" }
+"0x8929" = { name = "enemy_unit_at", comment = "enemy unit occupying cell (arg1,arg2), else 0" }
+"0x8946" = { name = "enemy_in_dir", comment = "enemy unit in direction arg3 from cell, else 0" }
+"0x8978" = { name = "cell_terrain", comment = "terrain-type byte at cell (terrain_grid $7A9C)" }
+"0x8988" = { name = "terrain_move_cost", comment = "movement cost of a cell (table $9D74[terrain])" }
+"0x899A" = { name = "count_zone_cells", comment = "count cells in zone arg1 (grid $7C94), optionally free" }
+"0x89E7" = { name = "shuffle_dirs", comment = "randomize the 6-entry direction-order table $7EFE" }
+"0x8A16" = { name = "officer_stat", comment = "officer byte stat at +arg2+7 (+7 arms / +8 skill)" }
+"0x8A21" = { name = "ai_try_move_attack", comment = "AI: attempt move/attack in direction arg2 (case 16 attack / 255 advance)" }
+"0x8A83" = { name = "ai_officer_act", comment = "AI: one officer at (arg1,arg2) attacks adjacent enemies (1-3 tries)" }
+"0x8B26" = { name = "ai_scan_grid", comment = "scan the 14x12 grid running ai_officer_act; stop on win" }
+"0x8B60" = { name = "check_leader_gone", comment = "if a side leader has 0 troops set winner; else recompute unit blocks" }
+"0x8BB8" = { name = "spread_fire_from", comment = "spread fire from cell to the 6 adjacent (probability by terrain/scenario)" }
+"0x8C68" = { name = "ignite_cell", comment = "attempt to ignite cell (terrain + wind $7B44 based)" }
+"0x8CC9" = { name = "process_fire_spread", comment = "scan grid: ignite/spread fire on burning cells" }
+"0x8D29" = { name = "process_captures", comment = "scan grid: apply capture/defeat on target-flagged cells" }
+"0x8DB7" = { name = "clear_all_fire", comment = "clear the fire/target mark on every burning cell" }
+"0x8DE2" = { name = "maybe_start_fire", comment = "scenario-weighted RNG: set fire mode / start or clear fires" }
+"0x8E3C" = { name = "roll_ai_action", comment = "random AI action from weighted table (mem_7F20 category)" }
+"0x8E61" = { name = "reroll_ai_action", comment = "switch AI action category then roll a new action" }
+"0x8E7E" = { name = "pick_ai_action", comment = "choose AI battle action (mem_7F1E; sometimes reroll)" }
+"0x8EC0" = { name = "tick_officer_cooldown", comment = "decrement officer +4 high-nibble cooldown" }
+"0x8EF8" = { name = "tick_all_officers", comment = "tick_officer_cooldown over both roster lists" }
+"0x8F23" = { name = "draw_char_at", comment = "draw char arg2 portrait at (msg_win_x, msg_win_y+arg1)" }
+"0x8F3D" = { name = "toggle_cursor_sprite", comment = "battle cursor sprite on(arg1)/off (syscall 25)" }
+"0x8F66" = { name = "draw_prompt_2x", comment = "render 2x prompt string $9EDE" }
+"0x8F73" = { name = "msg_and_wait", comment = "draw message-row + render arg1 + abortable delay" }
+"0x8F86" = { name = "set_officer_cell", comment = "set officer cell to cursor, redraw (no work-cell update)" }
+"0x8FA5" = { name = "animate_clash", comment = "clash animation: flash both cells (7-arg5 frames)" }
+"0x8FDA" = { name = "msg_and_prompt", comment = "draw message-row + render $9EE5" }
+"0x8FEA" = { name = "anim_frame", comment = "battle animation frame (opaque native tick)" }
+"0x8FF0" = { name = "set_unit_screen_pos", comment = "compute unit screen pos (unit_scr_x/y) from cell; refresh cursor" }
+"0x9024" = { name = "draw_action_prompt", comment = "draw top action-prompt row (syscall 7 window + text)" }
+"0x9060" = { name = "draw_message_row", comment = "draw bottom message row (syscall 7 window + text)" }
+"0x909C" = { name = "flash_unit", comment = "flash the unit at officer cell 4 frames" }
+"0x90C1" = { name = "draw_deploy_label", comment = "draw a deploy-slot in/out label ($7E8C)" }
+"0x90EE" = { name = "draw_deploy_grid", comment = "draw the officer deploy grid (up to 10 per column)" }
+"0x915E" = { name = "refresh_cell", comment = "redraw unit-or-terrain at cell (arg1,arg2)" }
+"0x917D" = { name = "draw_hp_number", comment = "draw a 1-2 digit HP number as tiles (syscall 8)" }
+"0x9207" = { name = "draw_unit", comment = "draw a unit sprite + HP + captured mark on the grid" }
+"0x92DC" = { name = "draw_cell_terrain", comment = "draw a cell terrain tile (+ fire overlay)" }
+"0x9341" = { name = "erase_unit", comment = "redraw the terrain under an officer (erase its sprite)" }
+"0x9353" = { name = "draw_battle_status", comment = "draw both sides officer counts + troop totals" }
+"0x93FC" = { name = "hide_command_box", comment = "hide/restore the command window (mem_7F38)" }
+"0x9421" = { name = "hide_message_box", comment = "hide/restore the message window (mem_7F3A)" }
+"0x9445" = { name = "move_cursor_sprite", comment = "reposition the battle cursor metasprite (syscall 24/8)" }
+"0x9522" = { name = "highlight_zone", comment = "highlight all cells of zone arg2 (target select)" }
+"0x95A3" = { name = "officer_health", comment = "officer +4 low nibble (health/status)" }
+"0x95AE" = { name = "officer_charged", comment = "officer roster-node +2 &8 (charged/special)" }
+"0x95B9" = { name = "officer_captured", comment = "officer +17 &64 (captured flag)" }
+"0x95C7" = { name = "escape_check", comment = "retreat/escape chance from terrain (castle bonus)" }
+"0x962F" = { name = "is_overwhelmed", comment = "officer People(+16)/4 < adjacent enemy troops" }
+"0x964B" = { name = "can_reinforce", comment = "prefecture arg1 can send a reinforcing officer to arg2 (castle capacity)" }
+"0x96C5" = { name = "find_reinforcements", comment = "build reinforcement candidate list $7F0A from adjacency" }
+"0x9714" = { name = "cell_reachable", comment = "cell (arg1,arg2) flag bit7 (reachable/marked)" }
+"0x9728" = { name = "cell_targeted", comment = "cell flag bit6 (fire/target mark)" }
+"0x973B" = { name = "cell_side_occupied", comment = "cell occupied by side arg3 (flag bits 4-5)" }
+"0x9757" = { name = "officer_routed", comment = "officer roster-node +2 &16 (routed/defeated)" }
+"0x9763" = { name = "check_leader_routed", comment = "if either side leader routed set winner; return decided" }
+"0x9792" = { name = "check_side_empty", comment = "if a side has no officers left set winner; return decided" }
+"0x97CD" = { name = "check_castle_lost", comment = "true unless a castle tile (type 8) is still held by side 0" }
+"0x9801" = { name = "has_enemy_adjacent", comment = "any enemy unit in the 6 adjacent cells" }
+"0x982F" = { name = "cell_free", comment = "cell not occupied and not fire-marked" }
+"0x984D" = { name = "find_best_adjacent", comment = "find best adjacent target cell (highest move cost / capture)" }
+"0x98CC" = { name = "select_deploy_slot", comment = "paged deploy-slot selection menu (grid_select, 10/page)" }
+"0x99C8" = { name = "read_move_input", comment = "read D-pad -> direction (hex-grid odd/even adjust); return confirm" }
+"0x9A80" = { name = "select_move_target", comment = "cursor move-target direction selection (mem_7F44)" }
+"0x9BB5" = { name = "confirm_prompt", comment = "yes/no confirm prompt $9FB1" }
+"0x9BD8" = { name = "move_cursor_dir", comment = "move cursor from (arg1,arg2) in direction arg3; return new cell terrain/occupancy" }
