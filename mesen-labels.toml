@@ -56,11 +56,11 @@
 "0xCBA2" = { name = "poll_hook_stub", comment = "empty RETURN; per-poll hook called in blink_wait_input loop" }
 "0xCC07" = { name = "input_hook_stub", comment = "empty RETURN; input hook stub" }
 "0xCFCC" = { name = "refresh_text_window", comment = "calls native arg-bridges $DD7F + $DDA6 (text-window refresh)" }
-"0xCFFD" = { name = "officer_deref3", comment = "return byte at (officer arg1 linked-ptr)+3, else 255" }
-"0xD053" = { name = "officers_same_deref", comment = "CFFD(arg1)==CFFD(arg2): compare two officers deref-field+3" }
-"0xD066" = { name = "linked_is_type3", comment = "officer arg1 linked-record type/position (+17 &63) == 3" }
-"0xD081" = { name = "serves_a_player", comment = "true if officer field+3 matches any of the 7 player_slots" }
-"0xD0B0" = { name = "count_town_list", comment = "count linked list from arg1+2 (town/subordinate list)" }
+"0xCFFD" = { name = "subordinate_field3", comment = "return byte +3 of officer arg1 subordinate(+22), else 255" }
+"0xD053" = { name = "officers_same_sub3", comment = "subordinate_field3(arg1)==subordinate_field3(arg2)" }
+"0xD066" = { name = "sub_is_type3", comment = "officer arg1 subordinate(+22) position(+17 &63)==3" }
+"0xD081" = { name = "sub_matches_player", comment = "true if officer subordinate(+22)+3 matches any of 7 player_slots" }
+"0xD0B0" = { name = "count_list_next2", comment = "count linked list from arg1+2 (next2 chain)" }
 "0xD0C8" = { name = "record_list_has", comment = "load 8-byte assoc list (bank27 +97FE) for arg1, test membership of arg2 officer-index" }
 "0xD110" = { name = "get_scenario", comment = "scenario index 0-3 from mem_71F6/3" }
 "0xD134" = { name = "draw_officer_name_tiles", comment = "blit officer arg4 name (syscall 8; tiles bank 0xA2E8 + idx*10)" }
@@ -71,10 +71,10 @@
 "0xD1F7" = { name = "list_walk_77ed", comment = "walk 7-byte-stride list at 0x77ED to end; return tail slot" }
 "0xD218" = { name = "set_officer_type", comment = "officer+17: keep high 2 bits, set low bits = arg2 (position/type)" }
 "0xD234" = { name = "max_char_stat3", comment = "max of 3 stat bytes from char bank27 record +8018" }
-"0xD27F" = { name = "is_player_officer", comment = "true if officer field+3 matches any of 7 player_slots (fwd scan)" }
+"0xD27F" = { name = "sub_matches_player2", comment = "true if officer subordinate(+22)+3 matches any of 7 player_slots (fwd scan)" }
 "0xD2A3" = { name = "count_officers_in_city", comment = "count of 49 officers whose subordinate(+22)+3 == city idx of arg1" }
-"0xD2EA" = { name = "officer_next_town", comment = "return officer town-list ptr (NA2 schema ->town)" }
-"0xD2F3" = { name = "officer_next_debt", comment = "return officer debt-list ptr (NA2 schema ->debt)" }
+"0xD2EA" = { name = "officer_next4", comment = "return officer +4 list-next word (next4 chain; was mislabeled ->town)" }
+"0xD2F3" = { name = "officer_next2", comment = "return officer +2 list-next word (next2 chain; was mislabeled ->debt)" }
 "0xD2FC" = { name = "deref_word", comment = "return word at [arg1]" }
 "0xD304" = { name = "is_officer_free", comment = "officer present and position(+17 &63)==0 (free/available)" }
 "0xD32B" = { name = "sum_char_stats3", comment = "sum of 3 stat bytes from char bank27 record +8018" }
@@ -95,25 +95,25 @@
 "0xD76D" = { name = "is_recruitable", comment = "officer arg1 recruitable predicate (flags +17, city state)" }
 "0xD7C4" = { name = "clear_officer_lists", comment = "zero the first 6 bytes (list ptrs) of all 49 officer_array records" }
 "0xD7EB" = { name = "rebuild_officer_lists", comment = "relink 255 char records into officer_array head lists by flags (+17)" }
-"0xD8AE" = { name = "list_unlink_head0", comment = "unlink officer arg2 from list at arg1+0 (next-ptr chain)" }
-"0xD8DC" = { name = "list_unlink_plus2", comment = "unlink officer arg2 from list at arg1+2" }
-"0xD90B" = { name = "list_unlink_plus4", comment = "unlink officer arg2 from list at arg1+4" }
+"0xD8AE" = { name = "list_unlink_0", comment = "unlink officer arg2 from list at arg1+0 (next0 chain)" }
+"0xD8DC" = { name = "list_unlink_2", comment = "unlink officer arg2 from list at arg1+2 (next2 chain)" }
+"0xD90B" = { name = "list_unlink_4", comment = "unlink officer arg2 from list at arg1+4 (next4 chain)" }
 "0xD93A" = { name = "show_notice_de70", comment = "draw notice 0xDE70 with officer name (fmt), wait for input" }
-"0xD964" = { name = "try_unlink_head0", comment = "list_unlink_head0; return -1 if not found" }
-"0xD97A" = { name = "try_unlink_plus2", comment = "list_unlink_plus2; return -1 if not found" }
-"0xD990" = { name = "try_unlink_plus4", comment = "list_unlink_plus4; return -1 if not found" }
-"0xD9A6" = { name = "list_insert_head0", comment = "insert officer arg3 into list arg1 head0 after unlink; set serves(+4)/active(+17.7)" }
-"0xD9DA" = { name = "list_insert_debt_u0", comment = "unlink head0 then insert arg3 into arg2 debt-list" }
-"0xDA11" = { name = "list_insert_town_u0", comment = "unlink head0 then insert arg3 into arg2 town-list" }
-"0xDA48" = { name = "list_insert_debt_u2", comment = "unlink +2 then insert arg3 into arg2 debt-list" }
-"0xDA7F" = { name = "list_insert_head0_u2", comment = "unlink +2 then insert arg3 into arg2 head0" }
-"0xDAB3" = { name = "list_insert_town_u2", comment = "unlink +2 then insert arg3 into arg2 town-list" }
-"0xDAEA" = { name = "list_insert_town_u0b", comment = "unlink head0 then insert arg3 into arg2 town-list (variant)" }
-"0xDB21" = { name = "list_insert_head0_u4", comment = "unlink +4 then insert arg3 into arg2 head0 (notice on fail)" }
-"0xDB5E" = { name = "list_insert_debt_u4", comment = "unlink +4 then insert arg3 into arg2 debt-list" }
-"0xDB95" = { name = "list_prepend_head0", comment = "prepend officer arg2 to list arg1 head0; set serves/active" }
-"0xDBB9" = { name = "list_prepend_debt", comment = "prepend officer arg2 to arg1 debt-list" }
-"0xDBE0" = { name = "list_prepend_town", comment = "prepend officer arg2 to arg1 town-list" }
+"0xD964" = { name = "try_unlink_0", comment = "list_unlink_0; return -1 if not found" }
+"0xD97A" = { name = "try_unlink_2", comment = "list_unlink_2; return -1 if not found" }
+"0xD990" = { name = "try_unlink_4", comment = "list_unlink_4; return -1 if not found" }
+"0xD9A6" = { name = "list_relink_u0_i0", comment = "unlink arg3 from arg1+0, prepend to arg2+0; set serves(+4b)/active(+17.7)" }
+"0xD9DA" = { name = "list_relink_u2_i2", comment = "unlink arg3 from arg1+2, prepend to arg2+2 (next2); set serves/active" }
+"0xDA11" = { name = "list_relink_u4_i4", comment = "unlink arg3 from arg1+4, prepend to arg2+4 (next4); set serves/active" }
+"0xDA48" = { name = "list_relink_u0_i2", comment = "unlink arg3 from arg1+0, prepend to arg2+2; set serves/active" }
+"0xDA7F" = { name = "list_relink_u2_i0", comment = "unlink arg3 from arg1+2, prepend to arg2+0; set serves/active" }
+"0xDAB3" = { name = "list_relink_u2_i4", comment = "unlink arg3 from arg1+2, prepend to arg2+4; set serves/active" }
+"0xDAEA" = { name = "list_relink_u0_i4", comment = "unlink arg3 from arg1+0, prepend to arg2+4; set serves/active" }
+"0xDB21" = { name = "list_relink_u4_i0", comment = "unlink arg3 from arg1+4, prepend to arg2+0 (notice on fail); set serves/active" }
+"0xDB5E" = { name = "list_relink_u4_i2", comment = "unlink arg3 from arg1+4, prepend to arg2+2; set serves/active" }
+"0xDB95" = { name = "list_prepend_i0", comment = "prepend officer arg2 to list arg1+0; set serves/active" }
+"0xDBB9" = { name = "list_prepend_i2", comment = "prepend officer arg2 to list arg1+2 (next2); set serves/active" }
+"0xDBE0" = { name = "list_prepend_i4", comment = "prepend officer arg2 to list arg1+4 (next4); set serves/active" }
 "0xDC07" = { name = "draw_officer_box", comment = "draw officer arg3 info box at (arg1,arg2): name 0xDEAA + record + 0xDEAF" }
 "0xDC42" = { name = "get_scaled_stat", comment = "officer stat from bank27 +9D17, x85pct if position 2 (not 5)" }
 "0xDC97" = { name = "roll_percent", comment = "random: return rand_mod(100) < arg1 (arg1 pct chance)" }

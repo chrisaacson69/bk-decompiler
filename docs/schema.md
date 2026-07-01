@@ -69,6 +69,25 @@ bank 5 Market/Downtown/Smithy (Travel), bank 6 Food/Fur (Hunt/Give), bank 4 Invi
 (Ally/Heroes), bank 10 Attack (Fight), bank 13 event/battle messages, bank 24 Positions, bank 27 Names.
 Each command → a bytecode `cmd_*` sub in an app bank; the string a sub references names it.
 
+## Officer RAM record — WORD fields (code-walk verified, wired into the decompiler)
+
+The officer record (`$733A`, 49 × 24 bytes) word-pointer layout, from the bank-30/16 walk. These are
+now in the BK decompiler schema (`koeivm/vm_decompile.py` `BK_OFFICER_FIELDS`) so records annotate with
+BK names, **not** NA1's leaked econ names (`+2 "debt"`, `+4 "town"`, `+22 "arms"` were all wrong):
+
+| off | field | role |
+|---|---|---|
+| +0 | (raw `next0`) | intrusive list next-ptr / list-A head (left raw — overlaps econ `gold` on non-officer records) |
+| +2 | `next2` | intrusive list next-ptr / list-B head |
+| +4 | `next4` (word) **and** serves-idx (byte) | list-C link; low byte +4 = liege/serves officer-index `(ptr-733A)/24` |
+| +17 | (byte) flags | bit7 = active/recruited; bits0-5 = position/type (3 = a role; rebuild_officer_lists splits by `&160`) |
+| +22 | `subordinate` | subordinate/follower list head (walked in reorg_officer_subs, count_officers_in_city) |
+
+Officers live in **three intrusive singly-linked lists** (heads at a container's +0/+2/+4), categorized by
+the +17 status flags — see `rebuild_officer_lists $D7EB`, `list_relink_u<X>_i<Y>`, `list_prepend_i<N>`.
+The **byte stats** (+5, +13, +16 … = Strength/Dexterity/Wisdom/Men/etc. per the manual table above) stay
+raw pending the formal data-walk that maps each byte offset to its manual-named attribute.
+
 ## Next (data-walk, later)
 Map these fields to record **byte offsets**: find the officer-array and prefecture-array base addresses
 (RAM/SRAM) from the code, then decode the per-record layout — cross-checking field order against NA2's
