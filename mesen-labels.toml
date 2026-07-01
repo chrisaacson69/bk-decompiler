@@ -10,7 +10,7 @@
 [ram]
 # --- bank-16 app-lib state (walk 2026-07-01) ---
 "0x71F4" = { name = "turn_counter", comment = "turn/month counter" }
-"0x7290" = { name = "officer_flag_7290", comment = "per-officer (49) flag byte array" }
+"0x7290" = { name = "prefecture_flag", comment = "per-prefecture (49) flag byte, indexed (ptr-733A)/24" }
 "0x77DA" = { name = "status_active", comment = "officer status panel active (draw_status_panel)" }
 "0x79B8" = { name = "menu_cursor_col", comment = "grid_select cursor X" }
 "0x79BA" = { name = "menu_cursor_row", comment = "grid_select cursor Y" }
@@ -29,7 +29,7 @@
 "0x79E6" = { name = "palette_buf", comment = "32-byte working palette buffer (load_palette / fade)" }
 "0x7A06" = { name = "palette_loaded", comment = "flag: full palette loaded (fade_in/out)" }
 "0x7A08" = { name = "recruit_flag", comment = "flag_7a08 (recruitment/list-build gate)" }
-"0x733A" = { name = "officer_array", comment = "officer record array base (record stride 24 bytes); indexed by (ptr-733A)/24" }
+"0x733A" = { name = "prefecture_array", comment = "prefecture record array (49 x 24); +0/+2/+4 = officer-list heads (chars in prefecture by category), +17 flags, +22 ptr. Ext data bank27 $97EC (name+castles+adjacency)" }
 "0x799E" = { name = "cursor_x", comment = "text cursor column (0-63); set_cursor_xy/clamp_cursor" }
 "0x79A0" = { name = "cursor_y", comment = "text cursor row (0-29)" }
 "0x79A2" = { name = "margin_left", comment = "text left margin; newline resets cursor_x here ("R" ctrl code)" }
@@ -63,21 +63,21 @@
 "0xD0B0" = { name = "count_list_next2", comment = "count linked list from arg1+2 (next2 chain)" }
 "0xD0C8" = { name = "record_list_has", comment = "load 8-byte assoc list (bank27 +97FE) for arg1, test membership of arg2 officer-index" }
 "0xD110" = { name = "get_scenario", comment = "scenario index 0-3 from mem_71F6/3" }
-"0xD134" = { name = "draw_officer_name_tiles", comment = "blit officer arg4 name (syscall 8; tiles bank 0xA2E8 + idx*10)" }
-"0xD15E" = { name = "get_char_field", comment = "char[(arg1-6005)/18] bank27 record +arg2+20 (1 byte)" }
+"0xD134" = { name = "draw_prefecture_tiles", comment = "blit prefecture arg4 name tiles (syscall 8; from $A2E8 + idx*10)" }
+"0xD15E" = { name = "get_char_stat", comment = "char[(arg1-6005)/18] bank27 $8004 record +arg2+20 (stat block: +20/+21/+22 = Dex?/Wisdom/Strength)" }
 "0xD18C" = { name = "get_char_field23", comment = "char[(arg1-6005)/18] bank27 record +23 (1 byte)" }
 "0xD1B8" = { name = "load_char_record", comment = "load 16 bytes of char[(arg1-6005)/18] bank27 record -> 0x79D6" }
 "0xD1DE" = { name = "char_record_ptr20", comment = "address of char[(arg1-6005)/18] bank27 record +20" }
 "0xD1F7" = { name = "list_walk_77ed", comment = "walk 7-byte-stride list at 0x77ED to end; return tail slot" }
 "0xD218" = { name = "set_officer_type", comment = "officer+17: keep high 2 bits, set low bits = arg2 (position/type)" }
-"0xD234" = { name = "max_char_stat3", comment = "max of 3 stat bytes from char bank27 record +8018" }
+"0xD234" = { name = "max_char_stat3", comment = "max of the 3 char stats at bank27 $8004 record +20/+21/+22 (Dex?/Wisdom/Strength)" }
 "0xD27F" = { name = "sub_matches_player2", comment = "true if officer subordinate(+22)+3 matches any of 7 player_slots (fwd scan)" }
 "0xD2A3" = { name = "count_officers_in_city", comment = "count of 49 officers whose subordinate(+22)+3 == city idx of arg1" }
 "0xD2EA" = { name = "officer_next4", comment = "return officer +4 list-next word (next4 chain; was mislabeled ->town)" }
 "0xD2F3" = { name = "officer_next2", comment = "return officer +2 list-next word (next2 chain; was mislabeled ->debt)" }
 "0xD2FC" = { name = "deref_word", comment = "return word at [arg1]" }
 "0xD304" = { name = "is_officer_free", comment = "officer present and position(+17 &63)==0 (free/available)" }
-"0xD32B" = { name = "sum_char_stats3", comment = "sum of 3 stat bytes from char bank27 record +8018" }
+"0xD32B" = { name = "sum_char_stat3", comment = "sum of the 3 char stats at bank27 $8004 record +20/+21/+22" }
 "0xD36E" = { name = "sort_officers", comment = "sort officer-ptr array by is_officer_free then by sum_char_stats3 (desc)" }
 "0xD45B" = { name = "build_officer_list", comment = "build officer-ptr list via callback arg3 (filter D762/D76D) into arg2, then sort" }
 "0xD49F" = { name = "best_stat_index", comment = "index (0-2) of officer arg1 max stat among the 3" }
@@ -172,7 +172,7 @@
 "0xCF99" = { name = "draw_label_de6c_2", comment = "draw_labeled_de6c via render_text (variant)" }
 "0xCFA7" = { name = "at_saved_cursor", comment = "save_cursor_swap, set_cursor_xy(arg1,arg2), restore" }
 "0xCFB9" = { name = "clear_status_line", comment = "ppu transfer clear (2,3,28,17)" }
-"0xCFD8" = { name = "load_officer_name", comment = "memcpy officer[( arg1-733A)/24] name (11 bytes) from bank 27 -> $798F" }
+"0xCFD8" = { name = "load_prefecture_name", comment = "load prefecture[(arg1-733A)/24] name (11 bytes) from bank27 $97EC -> $798F" }
 "0xD014" = { name = "list_count", comment = "count nodes of linked list at *arg1 (next-ptr per node)" }
 "0xD035" = { name = "list_sum_field16", comment = "sum byte[node+16] over linked list at *arg1" }
 # --- OS bytecode subs (ground-layer walk, leaves-first 2026-07-01) + their bytecode-only natives ---
@@ -1116,9 +1116,9 @@
 
 [prg.bank16]
 # --- bank 16 APPLICATION LIBRARY bytecode (14 callers): UI selectors, officer/record ops, map render (walk) ---
-"0xA003" = { name = "officer_ext_11", comment = "bank27 officer[(arg1-733A)/24] extended byte +11" }
-"0xA029" = { name = "officer_ext_26", comment = "bank27 officer extended byte +26" }
-"0xA04F" = { name = "officer_ext_list", comment = "copy 8-byte list from bank27 officer +18 to [arg2]" }
+"0xA003" = { name = "get_prefecture_castles", comment = "bank27 $97EC prefecture record +11 = Castles (Max 7)" }
+"0xA029" = { name = "get_prefecture_terrain", comment = "bank27 $97EC prefecture record +26 (terrain/type byte)" }
+"0xA04F" = { name = "get_prefecture_adjacency", comment = "copy 8-byte neighbor-prefecture list from bank27 $97EC +18 to [arg2] (FF-terminated)" }
 "0xA06F" = { name = "resolve_recruit", comment = "resolve recruit/persuade of officer arg1 (from stats +5/+13), draw outcome; return success" }
 "0xA1A2" = { name = "recruit_officer_ui", comment = "recruit UI: save palette, prompt window, resolve_recruit, restore" }
 "0xA22F" = { name = "reorg_officer_subs", comment = "rebuild officer arg1 subordinate list; promote/demote (set_officer_type), handle succession" }

@@ -69,24 +69,36 @@ bank 5 Market/Downtown/Smithy (Travel), bank 6 Food/Fur (Hunt/Give), bank 4 Invi
 (Ally/Heroes), bank 10 Attack (Fight), bank 13 event/battle messages, bank 24 Positions, bank 27 Names.
 Each command → a bytecode `cmd_*` sub in an app bank; the string a sub references names it.
 
-## Officer RAM record — WORD fields (code-walk verified, wired into the decompiler)
+## Record arrays & layouts (code-walk + bank-27 data dump verified, 2026-07-01)
 
-The officer record (`$733A`, 49 × 24 bytes) word-pointer layout, from the bank-30/16 walk. These are
-now in the BK decompiler schema (`koeivm/vm_decompile.py` `BK_OFFICER_FIELDS`) so records annotate with
-BK names, **not** NA1's leaked econ names (`+2 "debt"`, `+4 "town"`, `+22 "arms"` were all wrong):
+**⚠ Correction from the first pass:** the two RAM arrays were mislabeled. Verified by decoding the
+bank-27 extended-record names (place names vs person names) + structure:
 
-| off | field | role |
-|---|---|---|
-| +0 | (raw `next0`) | intrusive list next-ptr / list-A head (left raw — overlaps econ `gold` on non-officer records) |
-| +2 | `next2` | intrusive list next-ptr / list-B head |
-| +4 | `next4` (word) **and** serves-idx (byte) | list-C link; low byte +4 = liege/serves officer-index `(ptr-733A)/24` |
-| +17 | (byte) flags | bit7 = active/recruited; bits0-5 = position/type (3 = a role; rebuild_officer_lists splits by `&160`) |
-| +22 | `subordinate` | subordinate/follower list head (walked in reorg_officer_subs, count_officers_in_city) |
+| RAM array | count × stride | identity | bank-27 ext table |
+|---|---|---|---|
+| **`$733A`** | 49 × 24 | **PREFECTURES** (map regions: "He Jian", "Da Ming", "Zhen Ding"…) | `$97EC` stride 27 |
+| **`$6005`** | 255 × 18 | **CHARACTERS / officers** ("Evil Gao Qiu", "Welcome Rain"=Song Jiang…) | `$8004` stride 24 |
 
-Officers live in **three intrusive singly-linked lists** (heads at a container's +0/+2/+4), categorized by
-the +17 status flags — see `rebuild_officer_lists $D7EB`, `list_relink_u<X>_i<Y>`, `list_prepend_i<N>`.
-The **byte stats** (+5, +13, +16 … = Strength/Dexterity/Wisdom/Men/etc. per the manual table above) stay
-raw pending the formal data-walk that maps each byte offset to its manual-named attribute.
+### Prefecture ext record (bank-27 `$97EC`, stride 27)
+`+0..10` name · **`+11` = Castles** (Max 7 ✓) · `+12..17` other stats (pending) · **`+18..25` = adjacency
+list** (neighbor prefecture indices, `$FF`-terminated) · `+26` = terrain/type. Accessors:
+`load_prefecture_name`, `get_prefecture_castles`, `get_prefecture_adjacency`.
+
+### Character ext record (bank-27 `$8004`, stride 24)
+`+0..` NUL-terminated name · **stat block at `+20/+21/+22`** (`max_char_stat3`/`sum_char_stat3` use these).
+Stat identity **inferred** from Water Margin archetypes (verify vs the officer-info display code):
+**`+22` = Strength** (Li Kui=100, Lu Zhishen=88, Song Jiang=62), **`+21` = Wisdom** (Song Jiang=100,
+Li Kui=24), `+20` = Dexterity? (81/59/63). `+19` = `$80`/`$C0` flag; `+23` = small field (loyalty/age?).
+
+### RAM record WORD fields (in `koeivm/vm_decompile.py`, generic-honest until specifics)
+`+0`(raw) / `+2` `next2` / `+4` `next4` — the three intrusive list-links; low byte `+4` = the container
+index `(ptr-733A)/24`. `+17` (byte) = flags (bit7 active, bits0-5 position/type). `+22` = `subordinate`
+ptr. A prefecture's +0/+2/+4 are heads of officer-lists (chars in that prefecture, split by status);
+see `rebuild_officer_lists $D7EB`, `list_relink_u<X>_i<Y>`, `list_prepend_i<N>`.
+
+**Still generic → next specific to chase:** the full character stat block and the exact `+20/+21/+22`
+labels need the **officer-info display code** (the `View` command in an app bank) — it draws each stat
+next to its label string, pinning the offset→name map directly.
 
 ## Next (data-walk, later)
 Map these fields to record **byte offsets**: find the officer-array and prefecture-array base addresses
